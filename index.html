@@ -1384,6 +1384,14 @@
     }
     </script>
     <script type="module">
+        window.ctoFirebase = {
+    categories: CTO_AWARD_CATEGORIES,
+    submitAwardVote,
+    submitTrainerRecognition,
+    submitAnecdote
+  };
+  window.dispatchEvent(new Event("cto-firebase-ready"));
+
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
   import {
     getFirestore,
