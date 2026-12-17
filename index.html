@@ -1286,6 +1286,36 @@
         });
       });
     }
+          document.querySelectorAll('.cto-db-vote-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const name = document.getElementById('voter-name')?.value.trim() || '';
+          const pin4 = document.getElementById('voter-pin')?.value.trim() || '';
+          const categoryId = btn.dataset.cat;
+          const nomineeIndex = Number(btn.dataset.idx);
+
+          if (!name || !/^\d{4}$/.test(pin4)) {
+            showToast('Escribe tu nombre y un PIN exacto de 4 números antes de votar.');
+            return;
+          }
+
+          btn.disabled = true;
+          try {
+            await window.ctoFirebase.submitAwardVote({ name, pin4, categoryId, nomineeIndex });
+            btn.classList.add('border-gold', 'bg-gold/20', 'text-gold');
+            showToast('¡Voto guardado en Firestore!');
+          } catch (err) {
+            btn.disabled = false;
+            showToast(err.message || 'No se pudo guardar el voto.');
+          }
+        });
+      });
+
+      if (!window.ctoFirebase) {
+        window.addEventListener("cto-firebase-ready", () => {
+          if (state.activeSection === "premios-cto") renderPremiosCTO();
+        }, { once: true });
+      }
+    }
     // 8. ANECDOTARIO (INTERACTIVA - MODO PROTOTIPO)
     function renderAnecdotario() {
       panelContent.innerHTML = `
