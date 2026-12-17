@@ -1190,114 +1190,102 @@
     }
 
     // 7. PREMIOS CTO (IDENTIDAD PROPIA EN NEGRO/DORADO/MARFIL)
+        // Nominados por categoría (edítalos con los nombres reales del equipo cuando quieras)
+    
+    const ctoNomineesByCategory = {
+      'el-mas-puntual': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-de-mejor-estilo': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-google-humano': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-adicto-a-la-ia': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mejor-imitador': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-rapido-en-responder': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-salvavidas-ultimo-minuto': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-dueno-microfono-apagado': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-fan-del-cafecito': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-experto-en-snacks': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-tetris-con-el-calendario': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-maestro-del-emoji': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-buena-onda': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-plot-twist-del-ano': ['Persona 1', 'Persona 2', 'Persona 3'],
+      'el-mas-alma-de-la-dinamica': ['Persona 1', 'Persona 2', 'Persona 3']
+    };
+
     function renderPremiosCTO() {
-      const revealed = state.awardsRevealed;
+      const fb = window.ctoFirebase;
+      const categories = (fb && fb.categories) ? fb.categories : state.awards;
+
       panelContent.innerHTML = `
-        <div class="space-y-10">
-          <!-- Emblema SVG inspirado en la identidad de Premios CTO -->
-          <div class="flex flex-col items-center text-center">
-            <div class="w-56 sm:w-64">
-              <svg viewBox="0 0 320 190" class="w-full h-auto" aria-label="Emblema Premios CTO">
-                <!-- Arco y marcas radiales -->
-                <path d="M55 110 A105 105 0 0 1 265 110" fill="none" stroke="#CBA14A" stroke-width="1.5" opacity="0.85" />
-                <path d="M75 110 A85 85 0 0 1 245 110" fill="none" stroke="#CBA14A" stroke-width="0.9" stroke-dasharray="2 8" opacity="0.65" />
-                <!-- Estrella dorada / rosa de los vientos -->
-                <path d="M160 12 L169 48 L205 56 L169 64 L160 100 L151 64 L115 56 L151 48 Z" fill="#CBA14A" />
-                <path d="M160 12 L169 48 L160 56 Z" fill="#F6EFE0" opacity="0.7" />
-                <!-- Franja marfil PREMIOS -->
-                <polygon points="62,78 258,78 272,108 48,108" fill="#F6EFE0" stroke="#CBA14A" stroke-width="1.5" />
-                <text x="160" y="99" text-anchor="middle" fill="#000000" font-family="Montserrat" font-size="18" font-weight="700" letter-spacing="8">PREMIOS</text>
-                <!-- Siglas CTO con ondas topográficas -->
-                <text x="160" y="168" text-anchor="middle" fill="#1A1815" stroke="#CBA14A" stroke-width="1.4" font-family="Montserrat" font-size="68" font-weight="800" letter-spacing="6">CTO</text>
-                <path d="M90 148 Q125 135 160 148 T230 148" fill="none" stroke="#F6EFE0" stroke-width="1" opacity="0.55" />
-                <path d="M95 157 Q130 144 165 157 T225 157" fill="none" stroke="#CBA14A" stroke-width="0.9" opacity="0.65" />
-              </svg>
-            </div>
-            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold mt-2">
-              Gala Interna · Votación en Prototipo Local
+        <div class="space-y-8">
+          <div class="text-center space-y-2">
+            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">
+              Gala Interna · 15 Categorías · Firestore
             </p>
-            <p class="text-xs sm:text-sm text-warmgray max-w-xl mt-2">
-              Selecciona un nominado por categoría. Los resultados permanecen ocultos hasta que pulses el botón de demostración para simular la premiación.
+            <h2 class="font-display text-3xl font-bold text-ivory">Premios CTO 2026</h2>
+            <p class="text-xs sm:text-sm text-warmgray max-w-2xl mx-auto">
+              Ingresa tu nombre y un PIN numérico de 4 dígitos para registrar un voto único por categoría.
             </p>
           </div>
 
-          <!-- Categorías y nominados -->
-          <div class="grid md:grid-cols-3 gap-6">
-            ${state.awards.map(cat => {
-              const chosenIdx = state.userVotes[cat.id];
-              const hasVoted = chosenIdx !== undefined;
-              const maxVotes = Math.max(...cat.votes);
-              const totalVotes = cat.votes.reduce((a, b) => a + b, 0);
+          <div class="rounded-2xl border border-gold/40 bg-[#0D0D0D] p-5 grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] font-display font-semibold uppercase tracking-wider text-gold mb-1.5">Tu nombre</label>
+              <input id="voter-name" type="text" placeholder="Ej. Carla López"
+                class="w-full rounded-xl border border-gold/40 bg-obsidian px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-display font-semibold uppercase tracking-wider text-gold mb-1.5">Código PIN (4 números)</label>
+              <input id="voter-pin" type="password" inputmode="numeric" maxlength="4" placeholder="Ej. 1234"
+                class="w-full rounded-xl border border-gold/40 bg-obsidian px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
+            </div>
+          </div>
 
+          <div class="grid md:grid-cols-3 gap-5">
+            ${categories.map(cat => {
+              const nominees = ctoNomineesByCategory[cat.id] || ['Nominado 1', 'Nominado 2', 'Nominado 3'];
               return `
-                <div class="rounded-2xl border border-gold/40 bg-[#0D0D0D] p-6 flex flex-col justify-between gap-5">
-                  <div>
-                    <h3 class="font-display text-base font-bold text-gold leading-snug">${cat.title}</h3>
-                    <p class="text-xs text-warmgray mt-2 leading-relaxed">${cat.subtitle}</p>
-                  </div>
-
-                  <div class="space-y-2.5">
-                    ${cat.nominees.map((nom, idx) => {
-                      const isChosen = chosenIdx === idx;
-                      const isWinner = revealed && cat.votes[idx] === maxVotes;
-                      const pct = Math.round((cat.votes[idx] / totalVotes) * 100);
-
-                      return `
-                        <button type="button"
-                          data-cat="${cat.id}"
-                          data-idx="${idx}"
-                          ${hasVoted || revealed ? 'disabled' : ''}
-                          class="award-vote-btn w-full text-left px-4 py-3 rounded-xl border text-xs transition-all relative overflow-hidden ${
-                            isWinner
-                              ? 'border-gold bg-gold/20 text-ivory winner-card-reveal'
-                              : isChosen
-                                ? 'border-gold bg-ivory/10 text-gold'
-                                : 'border-white/15 bg-white/5 text-ivory/90 hover:border-gold/70'
-                          } ${hasVoted || revealed ? 'cursor-default' : 'cursor-pointer'}">
-                          <div class="relative z-10 flex items-center justify-between gap-2">
-                            <span class="font-display font-semibold">${isWinner ? '★ ' : ''}${nom}</span>
-                            ${revealed ? `<span class="text-gold font-display font-bold">${pct}%</span>` : (isChosen ? '<span class="text-[10px] uppercase tracking-wider text-gold">Tu voto</span>' : '')}
-                          </div>
-                          ${revealed ? `<div class="absolute inset-y-0 left-0 bg-gold/15" style="width:${pct}%"></div>` : ''}
-                        </button>
-                      `;
-                    }).join('')}
+                <div class="rounded-2xl border border-gold/40 bg-[#0D0D0D] p-5 flex flex-col justify-between gap-4">
+                  <h3 class="font-display text-sm font-bold text-gold">${escapeHTML(cat.title)}</h3>
+                  <div class="space-y-2">
+                    ${nominees.map((nom, idx) => `
+                      <button type="button"
+                        data-cat="${escapeHTML(cat.id)}"
+                        data-idx="${idx}"
+                        class="cto-db-vote-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-xs text-ivory hover:border-gold transition-colors cursor-pointer">
+                        ${escapeHTML(nom)}
+                      </button>
+                    `).join('')}
                   </div>
                 </div>
               `;
             }).join('')}
           </div>
-
-          <!-- Botón de demostración para revelar ganadores -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <button id="btn-reveal-awards" type="button"
-              class="px-8 py-4 rounded-full bg-gold text-obsidian font-display text-xs font-bold tracking-[0.2em] uppercase hover:bg-ivory transition-colors cursor-pointer">
-              ${revealed ? 'Ocultar resultados (Volver a votación)' : 'Simular Revelación de Ganadores'}
-            </button>
-          </div>
         </div>
       `;
 
-      document.querySelectorAll('.award-vote-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const catId = btn.dataset.cat;
-          const idx = Number(btn.dataset.idx);
-          if (state.userVotes[catId] !== undefined) return;
-          state.userVotes[catId] = idx;
-          const cat = state.awards.find(c => c.id === catId);
-          if (cat) cat.votes[idx] += 1;
-          renderPremiosCTO();
-          showToast('Voto registrado (bloqueado para doble voto en este prototipo).');
+      document.querySelectorAll('.cto-db-vote-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const name = document.getElementById('voter-name')?.value.trim() || '';
+          const pin4 = document.getElementById('voter-pin')?.value.trim() || '';
+          const categoryId = btn.dataset.cat;
+          const nomineeIndex = Number(btn.dataset.idx);
+
+          if (!name || !/^\d{4}$/.test(pin4)) {
+            showToast('Escribe tu nombre y un PIN exacto de 4 números antes de votar.');
+            return;
+          }
+
+          btn.disabled = true;
+          try {
+            await window.ctoFirebase.submitAwardVote({ name, pin4, categoryId, nomineeIndex });
+            btn.classList.add('border-gold', 'bg-gold/20', 'text-gold');
+            showToast('¡Voto guardado en Firestore!');
+          } catch (err) {
+            btn.disabled = false;
+            showToast(err.message || 'No se pudo guardar el voto.');
+          }
         });
       });
-
-      document.getElementById('btn-reveal-awards').addEventListener('click', () => {
-        state.awardsRevealed = !state.awardsRevealed;
-        renderPremiosCTO();
-        if (state.awardsRevealed) showToast('Ganadores revelados (simulación de premiación).');
-      });
     }
-
     // 8. ANECDOTARIO (INTERACTIVA - MODO PROTOTIPO)
     function renderAnecdotario() {
       panelContent.innerHTML = `
