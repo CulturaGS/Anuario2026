@@ -925,42 +925,49 @@
         updateTourIndicator();
       }, 280);
     }
-
-    // 1. CARTA DE LA DIRECTORA
+     // 1. CARTA EDITORIAL (PUERTO DE RUMBO)
     function renderCarta() {
       panelContent.innerHTML = `
         <div class="max-w-3xl mx-auto">
-          <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Puerto de Rumbo · Apertura Institucional</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Carta de la Directora</h2>
+          <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Puerto de Rumbo · Cultura y Transformación</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Carta editorial</h2>
+          <p class="text-xs sm:text-sm text-warmgray mt-1 italic">Ciudad de México, Diciembre 2026</p>
           <div class="w-16 h-[1.5px] bg-gold my-6"></div>
 
-          <div class="editorial-frame rounded-2xl bg-white/75 p-6 sm:p-10 grid md:grid-cols-3 gap-8 items-start">
-            <div class="md:col-span-1 flex flex-col items-center text-center">
-              <div class="w-full aspect-[4/5] rounded-xl bg-champagne/40 border border-dashed border-warmgray flex flex-col items-center justify-center p-4">
-                <svg class="w-10 h-10 text-warmgray mb-2" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.118a7.5 7.5 0 0 1 15 0" />
-                </svg>
-                <span class="text-[10px] font-display uppercase tracking-widest text-obsidian/60">Espacio para retrato oficial</span>
-              </div>
-              <p class="mt-4 font-display text-xs font-bold uppercase tracking-wider text-obsidian">Dirección de Cultura y Transformación</p>
-              <p class="text-[11px] text-warmgray">Grupo Salinas · 2026</p>
-            </div>
-            <div class="md:col-span-2 space-y-4 text-sm sm:text-[15px] leading-relaxed text-obsidian/85">
-              <p class="italic text-obsidian/60 border-l-2 border-gold pl-4">
-                Espacio reservado para integrar el texto definitivo de la Carta de la Directora.
-              </p>
-              <p>
-                Este territorio funciona como el núcleo del atlas: conecta nuestra <strong>Filosofía</strong> (en qué creemos) con nuestra <strong>Gestión</strong> (cómo operamos) para recordarnos el sentido de todo lo que construimos juntos durante el año.
-              </p>
-              <div class="mt-6 pt-6 border-t border-champagne text-right">
-                <span class="font-display text-xs tracking-[0.2em] uppercase text-gold">Firma · Anuario CTO 2026</span>
-              </div>
+          <div class="editorial-frame rounded-2xl bg-white/85 p-6 sm:p-10 space-y-5 text-sm sm:text-[15px] leading-relaxed text-obsidian/85">
+            <p>
+              Cada vez que nuestra organización enfrenta nuevos desafíos, tenemos también la oportunidad de replantearnos la forma en la que contribuimos a su éxito. Hacer frente a los cambios y entregar resultados es parte de lo que nos corresponde, pero el momento que vive Grupo Salinas nos exige ir más allá, evolucionar como área y asumir un papel cada vez más estratégico dentro de la organización.
+            </p>
+            <p>
+              Como guardianes de la cultura, debemos empezar por nosotros mismos. Necesitamos ser un equipo alineado y culturizado, que entienda nuestra anatomía organizacional y tenga la capacidad de trabajar bajo una misma visión, independientemente del país, la unidad de negocio o el rol que desempeñemos. Solo así podremos ser congruentes con la cultura que tenemos la responsabilidad de transmitir.
+            </p>
+            <p>
+              Esto implica también evolucionar nuestro esquema de pensamiento y la forma en la que medimos nuestro éxito. No somos un área de capacitación ni el valor de nuestro trabajo está en los cursos que impartimos o en el número de personas que tocamos, sino en los resultados que estas alcanzan, en la transformación que somos capaces de generar en ellas y en la verdadera adopción de nuestra cultura.
+            </p>
+            <p>
+              Nuestro gran reto en 2027 será llevar esta visión a la práctica. La implementación del modelo de gestión y del modelo global, así como la automatización de procesos y la incorporación de agentes de inteligencia artificial, nos permitirán evolucionar nuestros roles y poner foco en lo verdaderamente importante. Para lograrlo, tendremos que fortalecer nuestras habilidades de planeación estratégica, asumir el ownership de nuestras funciones y ser especialmente rigurosos con la calidad y confidencialidad de la información, teniendo como premisa cero errores en los datos.
+            </p>
+            <p>
+              Y para ser agentes de transformación, debemos dejar de centrar nuestra atención en cómo nos afecta el cambio y reflexionar sobre cómo podemos estar más involucrados en el juego. Nuestra capacidad de anticiparnos, entender los choques culturales y gestionar la resistencia al cambio será determinante para contribuir a las prioridades estratégicas del Grupo.
+            </p>
+            <p>
+              La evolución del área dependerá, en gran medida, de lo que cada uno esté dispuesto a aportar. Cuidemos la calidad de nuestros entregables, mantengamos las ganas de aprender y no perdamos nuestro sello ni nuestro nivel de exigencia, sin dar cabida a la mediocridad. Involucremos a los demás en lo que hacemos y aprovechemos las fortalezas de quienes nos rodean para generar sinergia, porque el trabajo de cada uno nos representa a todos. Se vale no saber; lo que no se vale es no levantar la mano y ser recurrentes en el error.
+            </p>
+            <p>
+              Estemos agradecidos por estar vivos, por estar aquí y por tener la oportunidad de formar parte de Grupo Salinas. Aprovechemos esa oportunidad para seguir creciendo como individuos y como equipo, con el carácter, la convicción y el sentido de pertenencia que nos distinguen.
+            </p>
+            <p class="font-medium text-obsidian">
+              Que nuestra capacidad de transformarnos se refleje en los resultados de nuestra organización y, sobre todo, en las personas en quienes tenemos la responsabilidad de influir. De eso se trata nuestro trabajo y ahí radica el verdadero valor de lo que hacemos.
+            </p>
+
+            <div class="mt-8 pt-6 border-t border-champagne flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-warmgray">
+              <span class="font-display font-semibold tracking-[0.18em] uppercase text-gold">Anuario CTO 2026</span>
+              <span>Cultura y Transformación · Grupo Salinas</span>
             </div>
           </div>
         </div>
       `;
     }
-
     // 2. GRANDES LOGROS
     function renderGrandesLogros() {
       const units = ['BIG', 'Afore', 'Seguros', 'Afiliación', 'baz entregas', 'Préstamos y cobranza', 'Canales de cobranza', 'GS Motos', 'Capital humano'];
