@@ -1357,6 +1357,104 @@
         showToast('Anécdota añadida en modo prototipo local.');
       });
     }
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    addDoc,
+    getDoc,
+    collection,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCQLbXTwmaHNiMZ6HgZ_xgCncBe6e8s1DM",
+    authDomain: "anuario-cto-2026.firebaseapp.com",
+    projectId: "anuario-cto-2026",
+    storageBucket: "anuario-cto-2026.firebasestorage.app",
+    messagingSenderId: "419174626868",
+    appId: "1:419174626868:web:d2e75d1449abe42d8ffc61",
+    measurementId: "G-Y3DCD9YYMH"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // 15 categorías de Premios CTO
+  export const CTO_AWARD_CATEGORIES = [
+    { id: "el-mas-puntual", title: "El más puntual" },
+    { id: "el-de-mejor-estilo", title: "El de mejor estilo" },
+    { id: "el-mas-google-humano", title: "El más Google humano" },
+    { id: "el-mas-adicto-a-la-ia", title: "El más adicto a la IA" },
+    { id: "el-mejor-imitador", title: "El mejor imitador" },
+    { id: "el-mas-rapido-en-responder", title: "El más rápido en responder" },
+    { id: "el-mas-salvavidas-ultimo-minuto", title: "El más salvavidas de último minuto" },
+    { id: "el-mas-dueno-microfono-apagado", title: "El más dueño del micrófono apagado" },
+    { id: "el-mas-fan-del-cafecito", title: "El más fan del cafecito" },
+    { id: "el-mas-experto-en-snacks", title: "El más experto en snacks" },
+    { id: "el-mas-tetris-con-el-calendario", title: "El más tetris con el calendario" },
+    { id: "el-mas-maestro-del-emoji", title: "El más maestro del emoji" },
+    { id: "el-mas-buena-onda", title: "El más buena onda" },
+    { id: "el-mas-plot-twist-del-ano", title: "El más plot twist del año" },
+    { id: "el-mas-alma-de-la-dinamica", title: "El más alma de la dinámica" }
+  ];
+
+  // Valida nombre + código numérico exacto de 4 dígitos
+  export function buildParticipantKey(name, pin4) {
+    const cleanName = String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    const cleanPin = String(pin4 || "").trim();
+    if (!cleanName) throw new Error("Escribe tu nombre para continuar.");
+    if (!/^\d{4}$/.test(cleanPin)) throw new Error("El código debe tener exactamente 4 números.");
+    return `${cleanName}_${cleanPin}`;
+  }
+
+  // Reconocimiento: mensaje de un formador hacia alguien de su equipo (entra como "pending")
+  export async function submitTrainerRecognition({ trainerName, pin4, teamMember, message, tag = "Orgullo del equipo" }) {
+    const authorKey = buildParticipantKey(trainerName, pin4);
+    return addDoc(collection(db, "recognitions"), {
+      role: "formador",
+      from: trainerName.trim(),
+      to: String(teamMember || "").trim(),
+      message: String(message || "").trim(),
+      tag,
+      authorKey,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+  }
+
+  // Anécdota (entra como "pending")
+  export async function submitAnecdote({ name, pin4, title, story, tag = "Bitácora 2026" }) {
+    const authorKey = buildParticipantKey(name, pin4);
+    return addDoc(collection(db, "anecdotes"), {
+      title: String(title || "").trim(),
+      author: name.trim(),
+      story: String(story || "").trim(),
+      tag,
+      authorKey,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+  }
+
+  // Voto único por categoría y participante en Premios CTO
+  export async function submitAwardVote({ name, pin4, categoryId, nomineeIndex }) {
+    const voterKey = buildParticipantKey(name, pin4);
+    const voteDocId = `${categoryId}_${voterKey}`;
+    const voteRef = doc(db, "awardVotes", voteDocId);
+    const existing = await getDoc(voteRef);
+    if (existing.exists()) {
+      throw new Error("Ya registraste tu voto en esta categoría con este nombre y código.");
+    }
+    await setDoc(voteRef, {
+      categoryId,
+      nomineeIndex,
+      voterKey,
+      createdAt: serverTimestamp()
+    });
+  }
   </script>
 </body>
 </html>
