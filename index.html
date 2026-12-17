@@ -925,7 +925,8 @@
         updateTourIndicator();
       }, 280);
     }
-     // 1. CARTA EDITORIAL (PUERTO DE RUMBO)
+
+    // 1. CARTA EDITORIAL (PUERTO DE RUMBO)
     function renderCarta() {
       panelContent.innerHTML = `
         <div class="max-w-3xl mx-auto">
@@ -968,6 +969,7 @@
         </div>
       `;
     }
+
     // 2. GRANDES LOGROS
     function renderGrandesLogros() {
       const units = ['BIG', 'Afore', 'Seguros', 'Afiliación', 'baz entregas', 'Préstamos y cobranza', 'Canales de cobranza', 'GS Motos', 'Capital humano'];
@@ -1190,8 +1192,6 @@
     }
 
     // 7. PREMIOS CTO (IDENTIDAD PROPIA EN NEGRO/DORADO/MARFIL)
-        // Nominados por categoría (edítalos con los nombres reales del equipo cuando quieras)
-    
     const ctoNomineesByCategory = {
       'el-mas-puntual': ['Persona 1', 'Persona 2', 'Persona 3'],
       'el-de-mejor-estilo': ['Persona 1', 'Persona 2', 'Persona 3'],
@@ -1285,30 +1285,6 @@
           }
         });
       });
-    }
-          document.querySelectorAll('.cto-db-vote-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const name = document.getElementById('voter-name')?.value.trim() || '';
-          const pin4 = document.getElementById('voter-pin')?.value.trim() || '';
-          const categoryId = btn.dataset.cat;
-          const nomineeIndex = Number(btn.dataset.idx);
-
-          if (!name || !/^\d{4}$/.test(pin4)) {
-            showToast('Escribe tu nombre y un PIN exacto de 4 números antes de votar.');
-            return;
-          }
-
-          btn.disabled = true;
-          try {
-            await window.ctoFirebase.submitAwardVote({ name, pin4, categoryId, nomineeIndex });
-            btn.classList.add('border-gold', 'bg-gold/20', 'text-gold');
-            showToast('¡Voto guardado en Firestore!');
-          } catch (err) {
-            btn.disabled = false;
-            showToast(err.message || 'No se pudo guardar el voto.');
-          }
-        });
-      });
 
       if (!window.ctoFirebase) {
         window.addEventListener("cto-firebase-ready", () => {
@@ -1316,6 +1292,7 @@
         }, { once: true });
       }
     }
+
     // 8. ANECDOTARIO (INTERACTIVA - MODO PROTOTIPO)
     function renderAnecdotario() {
       panelContent.innerHTML = `
@@ -1382,113 +1359,114 @@
         showToast('Anécdota añadida en modo prototipo local.');
       });
     }
-    </script>
-    <script type="module">
-        window.ctoFirebase = {
-    categories: CTO_AWARD_CATEGORIES,
-    submitAwardVote,
-    submitTrainerRecognition,
-    submitAnecdote
-  };
-  window.dispatchEvent(new Event("cto-firebase-ready"));
+  </script>
 
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import {
-    getFirestore,
-    doc,
-    setDoc,
-    addDoc,
-    getDoc,
-    collection,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      getDoc,
+      collection,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCQLbXTwmaHNiMZ6HgZ_xgCncBe6e8s1DM",
-    authDomain: "anuario-cto-2026.firebaseapp.com",
-    projectId: "anuario-cto-2026",
-    storageBucket: "anuario-cto-2026.firebasestorage.app",
-    messagingSenderId: "419174626868",
-    appId: "1:419174626868:web:d2e75d1449abe42d8ffc61",
-    measurementId: "G-Y3DCD9YYMH"
-  };
+    const firebaseConfig = {
+      apiKey: "AIzaSyCQLbXTwmaHNiMZ6HgZ_xgCncBe6e8s1DM",
+      authDomain: "anuario-cto-2026.firebaseapp.com",
+      projectId: "anuario-cto-2026",
+      storageBucket: "anuario-cto-2026.firebasestorage.app",
+      messagingSenderId: "419174626868",
+      appId: "1:419174626868:web:d2e75d1449abe42d8ffc61",
+      measurementId: "G-Y3DCD9YYMH"
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-  // 15 categorías de Premios CTO
-  export const CTO_AWARD_CATEGORIES = [
-    { id: "el-mas-puntual", title: "El más puntual" },
-    { id: "el-de-mejor-estilo", title: "El de mejor estilo" },
-    { id: "el-mas-google-humano", title: "El más Google humano" },
-    { id: "el-mas-adicto-a-la-ia", title: "El más adicto a la IA" },
-    { id: "el-mejor-imitador", title: "El mejor imitador" },
-    { id: "el-mas-rapido-en-responder", title: "El más rápido en responder" },
-    { id: "el-mas-salvavidas-ultimo-minuto", title: "El más salvavidas de último minuto" },
-    { id: "el-mas-dueno-microfono-apagado", title: "El más dueño del micrófono apagado" },
-    { id: "el-mas-fan-del-cafecito", title: "El más fan del cafecito" },
-    { id: "el-mas-experto-en-snacks", title: "El más experto en snacks" },
-    { id: "el-mas-tetris-con-el-calendario", title: "El más tetris con el calendario" },
-    { id: "el-mas-maestro-del-emoji", title: "El más maestro del emoji" },
-    { id: "el-mas-buena-onda", title: "El más buena onda" },
-    { id: "el-mas-plot-twist-del-ano", title: "El más plot twist del año" },
-    { id: "el-mas-alma-de-la-dinamica", title: "El más alma de la dinámica" }
-  ];
+    // 15 categorías de Premios CTO
+    export const CTO_AWARD_CATEGORIES = [
+      { id: "el-mas-puntual", title: "El más puntual" },
+      { id: "el-de-mejor-estilo", title: "El de mejor estilo" },
+      { id: "el-mas-google-humano", title: "El más Google humano" },
+      { id: "el-mas-adicto-a-la-ia", title: "El más adicto a la IA" },
+      { id: "el-mejor-imitador", title: "El mejor imitador" },
+      { id: "el-mas-rapido-en-responder", title: "El más rápido en responder" },
+      { id: "el-mas-salvavidas-ultimo-minuto", title: "El más salvavidas de último minuto" },
+      { id: "el-mas-dueno-microfono-apagado", title: "El más dueño del micrófono apagado" },
+      { id: "el-mas-fan-del-cafecito", title: "El más fan del cafecito" },
+      { id: "el-mas-experto-en-snacks", title: "El más experto en snacks" },
+      { id: "el-mas-tetris-con-el-calendario", title: "El más tetris con el calendario" },
+      { id: "el-mas-maestro-del-emoji", title: "El más maestro del emoji" },
+      { id: "el-mas-buena-onda", title: "El más buena onda" },
+      { id: "el-mas-plot-twist-del-ano", title: "El más plot twist del año" },
+      { id: "el-mas-alma-de-la-dinamica", title: "El más alma de la dinámica" }
+    ];
 
-  // Valida nombre + código numérico exacto de 4 dígitos
-  export function buildParticipantKey(name, pin4) {
-    const cleanName = String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
-    const cleanPin = String(pin4 || "").trim();
-    if (!cleanName) throw new Error("Escribe tu nombre para continuar.");
-    if (!/^\d{4}$/.test(cleanPin)) throw new Error("El código debe tener exactamente 4 números.");
-    return `${cleanName}_${cleanPin}`;
-  }
-
-  // Reconocimiento: mensaje de un formador hacia alguien de su equipo (entra como "pending")
-  export async function submitTrainerRecognition({ trainerName, pin4, teamMember, message, tag = "Orgullo del equipo" }) {
-    const authorKey = buildParticipantKey(trainerName, pin4);
-    return addDoc(collection(db, "recognitions"), {
-      role: "formador",
-      from: trainerName.trim(),
-      to: String(teamMember || "").trim(),
-      message: String(message || "").trim(),
-      tag,
-      authorKey,
-      status: "pending",
-      createdAt: serverTimestamp()
-    });
-  }
-
-  // Anécdota (entra como "pending")
-  export async function submitAnecdote({ name, pin4, title, story, tag = "Bitácora 2026" }) {
-    const authorKey = buildParticipantKey(name, pin4);
-    return addDoc(collection(db, "anecdotes"), {
-      title: String(title || "").trim(),
-      author: name.trim(),
-      story: String(story || "").trim(),
-      tag,
-      authorKey,
-      status: "pending",
-      createdAt: serverTimestamp()
-    });
-  }
-
-  // Voto único por categoría y participante en Premios CTO
-  export async function submitAwardVote({ name, pin4, categoryId, nomineeIndex }) {
-    const voterKey = buildParticipantKey(name, pin4);
-    const voteDocId = `${categoryId}_${voterKey}`;
-    const voteRef = doc(db, "awardVotes", voteDocId);
-    const existing = await getDoc(voteRef);
-    if (existing.exists()) {
-      throw new Error("Ya registraste tu voto en esta categoría con este nombre y código.");
+    // Valida nombre + código numérico exacto de 4 dígitos
+    export function buildParticipantKey(name, pin4) {
+      const cleanName = String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const cleanPin = String(pin4 || "").trim();
+      if (!cleanName) throw new Error("Escribe tu nombre para continuar.");
+      if (!/^\d{4}$/.test(cleanPin)) throw new Error("El código debe tener exactamente 4 números.");
+      return `${cleanName}_${cleanPin}`;
     }
-    await setDoc(voteRef, {
-      categoryId,
-      nomineeIndex,
-      voterKey,
-      createdAt: serverTimestamp()
-    });
-  }
+
+    // Reconocimiento: mensaje de un formador hacia alguien de su equipo (entra como "pending")
+    export async function submitTrainerRecognition({ trainerName, pin4, teamMember, message, tag = "Orgullo del equipo" }) {
+      const authorKey = buildParticipantKey(trainerName, pin4);
+      return addDoc(collection(db, "recognitions"), {
+        role: "formador",
+        from: trainerName.trim(),
+        to: String(teamMember || "").trim(),
+        message: String(message || "").trim(),
+        tag,
+        authorKey,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+    }
+
+    // Anécdota (entra como "pending")
+    export async function submitAnecdote({ name, pin4, title, story, tag = "Bitácora 2026" }) {
+      const authorKey = buildParticipantKey(name, pin4);
+      return addDoc(collection(db, "anecdotes"), {
+        title: String(title || "").trim(),
+        author: name.trim(),
+        story: String(story || "").trim(),
+        tag,
+        authorKey,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+    }
+
+    // Voto único por categoría y participante en Premios CTO
+    export async function submitAwardVote({ name, pin4, categoryId, nomineeIndex }) {
+      const voterKey = buildParticipantKey(name, pin4);
+      const voteDocId = `${categoryId}_${voterKey}`;
+      const voteRef = doc(db, "awardVotes", voteDocId);
+      const existing = await getDoc(voteRef);
+      if (existing.exists()) {
+        throw new Error("Ya registraste tu voto en esta categoría con este nombre y código.");
+      }
+      await setDoc(voteRef, {
+        categoryId,
+        nomineeIndex,
+        voterKey,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    window.ctoFirebase = {
+      categories: CTO_AWARD_CATEGORIES,
+      submitAwardVote,
+      submitTrainerRecognition,
+      submitAnecdote
+    };
+    window.dispatchEvent(new Event("cto-firebase-ready"));
   </script>
 </body>
 </html>
