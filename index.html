@@ -504,13 +504,14 @@
               </g>
             </g>
 
-            <g class="territory-node" data-id="nuestra-gente" transform="translate(935,185)">
-              <circle class="node-halo" r="34" />
-              <circle class="node-ring" r="21" />
-              <circle class="node-dot" r="7" />
-              <g transform="translate(0, -44)">
-                <rect class="territory-label-bg" x="-108" y="-19" width="216" height="38" rx="19" />
-                <text class="territory-label-text" text-anchor="middle" y="5" font-family="Montserrat" font-size="13" font-weight="700" letter-spacing="1">NUESTRA GENTE</text>
+            <g class="territory-node is-interactive" data-id="nuestra-gente" transform="translate(935,185)">
+              <circle class="node-halo" r="36" />
+              <circle class="node-ring" r="23" />
+              <circle class="node-dot" r="7.5" />
+              <g transform="translate(0, -50)">
+                <rect class="territory-label-bg" x="-108" y="-20" width="216" height="40" rx="20" />
+                <text class="territory-label-text" text-anchor="middle" y="-1" font-family="Montserrat" font-size="12.5" font-weight="700" letter-spacing="1">NUESTRA GENTE</text>
+                <text text-anchor="middle" y="13" font-family="Montserrat" font-size="9" font-weight="700" letter-spacing="1.4" fill="#CBA14A">✦ PARTICIPA</text>
               </g>
             </g>
 
@@ -524,13 +525,14 @@
               </g>
             </g>
 
-            <g class="territory-node" data-id="libros" transform="translate(285,570)">
-              <circle class="node-halo" r="34" />
-              <circle class="node-ring" r="21" />
-              <circle class="node-dot" r="7" />
-              <g transform="translate(0, 44)">
-                <rect class="territory-label-bg" x="-140" y="-19" width="280" height="38" rx="19" />
-                <text class="territory-label-text" text-anchor="middle" y="5" font-family="Montserrat" font-size="12.5" font-weight="700" letter-spacing="0.8">RECOMENDACIONES DE LIBROS</text>
+            <g class="territory-node is-interactive" data-id="libros" transform="translate(285,570)">
+              <circle class="node-halo" r="36" />
+              <circle class="node-ring" r="23" />
+              <circle class="node-dot" r="7.5" />
+              <g transform="translate(0, 46)">
+                <rect class="territory-label-bg" x="-140" y="-20" width="280" height="40" rx="20" />
+                <text class="territory-label-text" text-anchor="middle" y="-1" font-family="Montserrat" font-size="12.5" font-weight="700" letter-spacing="0.8">RECOMENDACIONES DE LIBROS</text>
+                <text text-anchor="middle" y="13" font-family="Montserrat" font-size="9" font-weight="700" letter-spacing="1.4" fill="#CBA14A">✦ PARTICIPA</text>
               </g>
             </g>
 
@@ -610,17 +612,17 @@
           <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Territorio</span>
           <span class="block text-sm font-display font-bold mt-1 text-obsidian">Aprendizajes</span>
         </button>
-        <button type="button" data-open="nuestra-gente" class="quick-nav-btn text-left p-4 rounded-xl border border-champagne bg-white/70 hover:border-gold hover:bg-white transition-all cursor-pointer">
-          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Tripulación</span>
-          <span class="block text-sm font-display font-bold mt-1 text-obsidian">Nuestra Gente</span>
+        <button type="button" data-open="nuestra-gente" class="quick-nav-btn text-left p-4 rounded-xl border border-gold bg-obsidian text-ivory hover:bg-obsidian/90 transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">✦ Participa</span>
+          <span class="block text-sm font-display font-bold mt-1">Nuestra Gente</span>
         </button>
         <button type="button" data-open="lo-que-sigue" class="quick-nav-btn text-left p-4 rounded-xl border border-champagne bg-white/70 hover:border-gold hover:bg-white transition-all cursor-pointer">
           <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Horizonte</span>
           <span class="block text-sm font-display font-bold mt-1 text-obsidian">Lo que sigue</span>
         </button>
-        <button type="button" data-open="libros" class="quick-nav-btn text-left p-4 rounded-xl border border-champagne bg-white/70 hover:border-gold hover:bg-white transition-all cursor-pointer">
-          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Biblioteca</span>
-          <span class="block text-sm font-display font-bold mt-1 text-obsidian">Recomendaciones de libros</span>
+        <button type="button" data-open="libros" class="quick-nav-btn text-left p-4 rounded-xl border border-gold bg-obsidian text-ivory hover:bg-obsidian/90 transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">✦ Participa</span>
+          <span class="block text-sm font-display font-bold mt-1">Recomendaciones de libros</span>
         </button>
         <button type="button" data-open="reconocimientos" class="quick-nav-btn text-left p-4 rounded-xl border border-gold bg-obsidian text-ivory hover:bg-obsidian/90 transition-all cursor-pointer">
           <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">✦ Participa</span>
@@ -683,29 +685,32 @@
       'carta': { badge: 'Puerto de Rumbo', kicker: 'Núcleo · Apertura', title: 'Carta editorial', desc: 'Mensaje de apertura que marca el rumbo, la unidad y la transformación de nuestra área en 2026.', theme: 'light' },
       'grandes-logros': { badge: 'Grandes Logros', kicker: 'Cordillera · Gestión', title: 'Grandes Logros', desc: 'Hitos estratégicos y evolución de nuestro camino durante el año.', theme: 'light' },
       'aprendizajes': { badge: 'Aprendizajes', kicker: 'Valle · Reflexión', title: 'Aprendizajes', desc: 'Lo que nos dejó huella y las lecciones que nos fortalecieron como equipo.', theme: 'light' },
-      'nuestra-gente': { badge: 'Nuestra Gente', kicker: 'Tripulación · Flota CTO', title: 'Nuestra Gente', desc: 'Los que llegaron, quienes mantuvieron la flota y una huella imborrable.', theme: 'light' },
+      'nuestra-gente': { badge: '✦ Participa · Tripulación', kicker: 'Tripulación · Flota CTO', title: 'Nuestra Gente', desc: 'Los que llegaron, quienes mantuvieron la flota y una huella imborrable.', theme: 'light' },
       'lo-que-sigue': { badge: 'Lo que sigue', kicker: 'Horizonte · Futuro', title: 'Lo que sigue', desc: 'Ocho frentes estratégicos que guiarán nuestra travesía hacia el próximo año.', theme: 'light' },
-      'libros': { badge: 'Biblioteca del Navío', kicker: 'Recomendaciones · Lecturas', title: 'Recomendaciones de libros', desc: 'Lecturas que inspiran nuestra visión, criterio y transformación.', theme: 'light' },
+      'libros': { badge: '✦ Participa · Biblioteca', kicker: 'Recomendaciones · Lecturas', title: 'Recomendaciones de libros', desc: 'Lecturas que inspiran nuestra visión, criterio y transformación.', theme: 'light' },
       'reconocimientos': { badge: '✦ Participa · Muro', kicker: 'Faro · Interactivo', title: 'Reconocimientos', desc: 'Espacio para reconocer aportaciones, cualidades y acciones del equipo.', theme: 'light' },
       'premios-cto': { badge: '✦ Participa · Gala', kicker: 'Cabo · Votación', title: 'Premios CTO', desc: 'Premiación interna con 22 categorías, votación única y revelación en vivo.', theme: 'dark' },
       'ganadores-cto': { badge: 'Gala en Vivo · Resultados', kicker: 'Cabo · Revelación', title: 'Ganadores CTO 2026', desc: 'Revelación categoría por categoría de los resultados registrados.', theme: 'dark' },
       'anecdotario': { badge: '✦ Participa · Bitácora', kicker: 'Cuaderno de Rutas', title: 'Anecdotario', desc: 'Historias memorables y palabras célebres de nuestra tripulación.', theme: 'light' }
     };
 
-    const state = {
-      activeSection: null,
-      recognitions: [
+    // Registros de ejemplo del anuario (siempre visibles, debajo de lo que publique el equipo).
+    const SEED_RECOGNITIONS = [
         { from: 'Dirección de Cultura', to: 'Todo el equipo CTO', message: 'Gracias por sostener la transformación con rigor, cercanía y valentía en cada intervención durante el año.' },
         { from: 'Equipo de Cultura', to: 'Tripulación CTO', message: 'Su capacidad para traducir retos complejos en acuerdos claros hizo la diferencia en cada unidad.' },
         { from: 'Formación', to: 'Equipo de Implementación', message: 'Por mantener la calma, el sentido del humor y la calidad impecable incluso en los cierres más intensos.' }
-      ],
-      anecdotes: [
-        { author: 'Equipo CTO', title: 'El micrófono fantasma', story: 'Cuando todo el panel estaba listo para empezar la grabación y descubrimos que el audio llevaba cinco minutos en silencio… y aun así sacamos el “cómo sí” en tiempo récord.', tag: 'Detrás de cámaras' },
-        { author: 'Equipo CTO', title: 'La ruta del café eterno', story: 'Ese taller de viernes donde juramos que terminábamos a las 2:00 p. m. y terminamos armando el plan estratégico completo alrededor de la cafetera.', tag: 'Vida de equipo' }
-      ],
-      aidaMessages: [
+      ];
+
+    const SEED_AIDA = [
         { from: 'Toda la flota CTO', message: 'Gracias por tu luz, tu calidez y por haber sido faro en tantas travesías. Tu huella queda para siempre en este puerto.' }
-      ],
+      ];
+
+    const state = {
+      activeSection: null,
+      recognitions: [],
+      anecdotes: [],
+      books: [],
+      aidaMessages: [],
       awards: [],
       awardResultsData: null,
       revealedCategories: {}
@@ -728,12 +733,13 @@
       { id: 'el-mas-lector', title: 'El más lector', nominees: ['Luci', 'Dani González', 'Mich'] },
       { id: 'el-proveedor-de-stickers-del-ano', title: 'El proveedor de stickers del año', nominees: ['Regina', 'Samuel', 'Ana Gabriela', 'Toño'] },
       { id: 'la-pareja-mas-dispareja', title: 'La pareja más dispareja', nominees: ['Sofi y Erick', 'Dani y Luis Fe', 'Caro y Luis Fe', 'Luci y Adizes', 'Richie y Juanpa'] },
-      { id: 'la-muletilla-del-ano', title: 'La muletilla del año', nominees: ['Luis Fe ("me lo llevo")'] },
       { id: 'el-artista-del-ano', title: 'El artista del año', nominees: ['Mau', 'Erick', 'Fer Tavarez', 'Toño'] },
       { id: 'el-mas-p', title: 'El más P', nominees: ['Enrique', 'Dani Moreno', 'María Mora', 'Toño', 'Juanpa'] },
       { id: 'el-mas-a', title: 'El más A', nominees: ['Mich', 'Nicole', 'Sasha', 'Richie'] },
       { id: 'el-mas-e', title: 'El más E', nominees: ['Luci', 'Charlie', 'Dani Moreno', 'Erick'] },
-      { id: 'el-mas-i', title: 'El más I', nominees: ['Charlie', 'Luis Fe'] }
+      { id: 'el-mas-i', title: 'El más I', nominees: ['Charlie', 'Luis Fe', 'Dani González'] },
+      { id: 'el-clic-mas-rapido', title: 'El clic más rápido', nominees: ['Adrián', 'Daniel', 'Poli', 'Natanael', 'Dani Moreno'] },
+      { id: 'el-mas-espontaneo-del-ano', title: 'El más espontáneo del año', nominees: ['Dani Moreno', 'Diane Caroline', 'Juan Pablo', 'Samuel', 'Enrique'] }
     ];
 
     const ctoNomineesByCategory = {};
@@ -804,52 +810,172 @@
       if (fallback) fallback.classList.remove('hidden');
     }
 
-    function renderAvatar(person, fallbackClass) {
-      if (!person.photo) return `<span class="${fallbackClass}">Retrato</span>`;
-      const slug = slugify(person.name);
-      PHOTO_REGISTRY[slug] = photoCandidates(slug, person.photo);
-      return `<img src="${PHOTO_REGISTRY[slug][0]}" data-slug="${slug}" data-step="0" alt="${escapeHTML(person.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover" onerror="photoRetry(this)" /><span class="hidden ${fallbackClass}">Retrato</span>`;
+    /* ---------- Retratos ----------
+       Carpeta: img/gente/. Orden de búsqueda: 1) nombre en slug con varias extensiones,
+       2) nombre original del archivo tal como se subió. Si nada carga, se muestran las iniciales. */
+    function initialsOf(name) {
+      return String(name || '').trim().split(/\s+/).slice(0, 2)
+        .map(w => w.charAt(0).toUpperCase()).join('');
     }
 
-    document.getElementById('btn-explore').addEventListener('click', () => {
-      coverOverlay.classList.add('view-hidden');
-      atlasShell.classList.remove('view-hidden');
-      document.body.style.backgroundColor = '#F6EFE0';
-    });
+    function renderAvatar(person, wrapClass) {
+      const initials = initialsOf(person.name);
+      if (!person.photo) return `<span class="${wrapClass}">${initials}</span>`;
+      const slug = slugify(person.name);
+      PHOTO_REGISTRY[slug] = photoCandidates(slug, person.photo);
+      return `<img src="${PHOTO_REGISTRY[slug][0]}" data-slug="${slug}" data-step="0" alt="${escapeHTML(person.name)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" onerror="photoRetry(this)" /><span class="hidden ${wrapClass}">${initials}</span>`;
+    }
 
-    const tooltip = document.getElementById('map-tooltip');
-    const tooltipKicker = document.getElementById('tooltip-kicker');
-    const tooltipTitle = document.getElementById('tooltip-title');
-    const tooltipDesc = document.getElementById('tooltip-desc');
+    // Solo se muestran fotos con formato de imagen válido (evita inyección en atributos).
+    function safePhoto(p) {
+      return (typeof p === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p)) ? p : '';
+    }
 
-    document.querySelectorAll('.territory-node').forEach(node => {
-      const id = node.dataset.id;
-      const route = document.getElementById('route-' + id);
+    function photoBlock(p, heightClass) {
+      const src = safePhoto(p);
+      return src ? `<img src="${src}" alt="" class="w-full ${heightClass} object-cover" />` : '';
+    }
 
-      node.addEventListener('mouseenter', () => {
-        node.classList.add('is-active');
-        if (route) route.classList.add('active');
-        const meta = territoryMeta[id];
-        if (meta) {
-          tooltipKicker.textContent = meta.kicker;
-          tooltipTitle.textContent = meta.title;
-          tooltipDesc.textContent = meta.desc;
-          tooltip.style.opacity = '1';
-        }
+    function emptyWall(classes, title) {
+      return `<div class="${classes} rounded-2xl border border-dashed border-gold/50 bg-champagne/25 p-10 text-center space-y-2">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.22em] text-gold">${title}</p>
+          <p class="text-sm text-obsidian/70">Próximamente · En construcción con la tripulación</p>
+        </div>`;
+    }
+
+    function recognitionWallHtml() {
+      return [...state.recognitions, ...SEED_RECOGNITIONS].map(r => `
+        <article class="rounded-2xl border border-champagne bg-white shadow-sm overflow-hidden flex flex-col">
+          ${photoBlock(r.photo, 'h-44')}
+          <div class="p-5 flex flex-col justify-between gap-4 flex-1">
+            <div>
+              <span class="text-[10px] font-display font-bold tracking-[0.18em] uppercase text-gold">Para: ${escapeHTML(r.to || '')}</span>
+              <p class="text-sm text-obsidian/85 mt-3 leading-relaxed">“${escapeHTML(r.message || '')}”</p>
+            </div>
+            <div class="pt-3 border-t border-champagne/60 text-[11px] font-display font-semibold text-warmgray">— ${escapeHTML(r.from || '')}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function anecdoteWallHtml() {
+      if (!state.anecdotes.length) return emptyWall('md:col-span-2', 'Bitácora compartida');
+      return state.anecdotes.map(a => `
+        <article class="rounded-2xl border border-champagne bg-white overflow-hidden shadow-sm flex flex-col">
+          ${photoBlock(a.photo, 'h-56')}
+          <div class="p-6 flex flex-col gap-4 flex-1">
+            <div>
+              <span class="text-[10px] font-display font-bold tracking-[0.18em] uppercase text-gold">${escapeHTML(a.tag || 'Bitácora 2026')}</span>
+              <h3 class="font-display text-lg font-bold mt-1 text-obsidian">${escapeHTML(a.title || '')}</h3>
+              <p class="text-sm text-obsidian/80 mt-2 leading-relaxed">${escapeHTML(a.story || '')}</p>
+            </div>
+            <div class="pt-3 mt-auto border-t border-champagne/60 text-[11px] font-display font-semibold text-warmgray">— ${escapeHTML(a.author || '')}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function bookWallHtml() {
+      if (!state.books.length) return emptyWall('sm:col-span-2 lg:col-span-3', 'Biblioteca del Navío');
+      return state.books.map(b => `
+        <article class="rounded-2xl border border-champagne bg-white overflow-hidden shadow-sm flex flex-col">
+          ${safePhoto(b.photo) ? photoBlock(b.photo, 'h-64') : '<div class="w-full h-64 bg-champagne/40 flex items-center justify-center text-gold text-2xl">✦</div>'}
+          <div class="p-5 space-y-2 flex-1">
+            <h3 class="font-display text-base font-bold text-obsidian">${escapeHTML(b.title || '')}</h3>
+            <p class="text-sm text-obsidian/80 leading-relaxed">${escapeHTML(b.desc || '')}</p>
+            ${b.from ? `<p class="text-[10px] font-display font-semibold uppercase tracking-wider text-gold pt-1">— ${escapeHTML(b.from)}</p>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function aidaWallHtml() {
+      return [...state.aidaMessages, ...SEED_AIDA].map(m => `
+        <article class="rounded-xl border border-gold/25 bg-white/5 p-4 space-y-2">
+          <p class="text-xs text-ivory/90 leading-relaxed">“${escapeHTML(m.message || '')}”</p>
+          <p class="text-[10px] font-display font-semibold uppercase tracking-wider text-gold">— ${escapeHTML(m.from || '')}</p>
+        </article>
+      `).join('');
+    }
+
+    function refreshWalls() {
+      const walls = {
+        'rec-wall': recognitionWallHtml,
+        'anec-wall': anecdoteWallHtml,
+        'book-wall': bookWallHtml,
+        'aida-wall': aidaWallHtml
+      };
+      Object.entries(walls).forEach(([id, build]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = build();
       });
+    }
 
-      node.addEventListener('mouseleave', () => {
-        node.classList.remove('is-active');
-        if (route) route.classList.remove('active');
-        tooltip.style.opacity = '0';
+    // Llega desde Firebase cada vez que alguien publica o cambia un registro.
+    window.addEventListener('cto-data', (e) => {
+      const { name, items } = e.detail;
+      const target = { recognitions: 'recognitions', anecdotes: 'anecdotes', books: 'books', aida: 'aidaMessages' }[name];
+      if (!target) return;
+      state[target] = items;
+      refreshWalls();
+    });
+
+    async function publishEntry(name, data, successMsg) {
+      if (!window.ctoFirebase || !window.ctoFirebase.saveEntry) {
+        showToast('Conectando con la base de datos… intenta de nuevo en unos segundos.');
+        return false;
+      }
+      try {
+        await window.ctoFirebase.saveEntry(name, data);
+        showToast(successMsg);
+        return true;
+      } catch (err) {
+        console.error(err);
+        showToast('No se pudo guardar. Revisa tu conexión e intenta de nuevo.');
+        return false;
+      }
+    }
+
+    function photoFieldHtml(id, label) {
+      return `
+        <div>
+          <label class="block text-[11px] font-display font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">${label}</label>
+          <input id="${id}" type="file" accept="image/*" class="block w-full text-xs text-obsidian/75" />
+        </div>`;
+    }
+
+    // Reduce la foto en el navegador (máx. 900 px) para que la página siga ligera.
+    // Reduce la foto en el navegador hasta que quepa en un registro de Firestore (~700 KB).
+    function readImageFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve('');
+        if (!file.type.startsWith('image/')) return reject(new Error('Sube un archivo de imagen (JPG, PNG o WEBP).'));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('No se pudo abrir la imagen.'));
+          img.onload = () => {
+            const attempts = [[900, 0.85], [800, 0.75], [640, 0.6]];
+            for (const [max, quality] of attempts) {
+              const scale = Math.min(1, max / Math.max(img.width, img.height));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              const dataUrl = canvas.toDataURL('image/jpeg', quality);
+              if (dataUrl.length <= 700000) return resolve(dataUrl);
+            }
+            reject(new Error('La foto es muy pesada. Intenta con una imagen más pequeña.'));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
       });
-
-      node.addEventListener('click', () => openSection(id));
-    });
-
-    document.querySelectorAll('.quick-nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => openSection(btn.dataset.open));
-    });
+    }
 
     function updateTourIndicator() {
       if (state.activeSection) {
@@ -1017,20 +1143,20 @@
     }
 
     function renderCrewCard(person, dark = false) {
-      const avatarBoxClass = `w-20 h-20 rounded-full ${dark ? 'bg-gold/15 border-gold/50' : 'bg-champagne/40 border-warmgray/70'} border border-dashed flex items-center justify-center shrink-0 overflow-hidden`;
-      const fallbackClass = `text-[9px] font-display uppercase tracking-wider ${dark ? 'text-gold' : 'text-obsidian/55'}`;
-      const imgHtml = renderAvatar(person, fallbackClass);
-
+      const frame = dark ? 'border-gold/40 bg-obsidian text-ivory' : 'border-champagne bg-white/85 text-obsidian';
+      const placeholder = dark
+        ? 'absolute inset-0 flex items-center justify-center font-display text-3xl font-bold tracking-wider text-gold bg-gold/10'
+        : 'absolute inset-0 flex items-center justify-center font-display text-3xl font-bold tracking-wider text-obsidian/60 bg-champagne/50';
       return `
-        <article class="rounded-2xl border ${dark ? 'border-gold/40 bg-obsidian text-ivory' : 'border-champagne bg-white/85 text-obsidian'} p-5 flex flex-col items-center text-center gap-3 shadow-sm">
-          <div class="${avatarBoxClass}">
-            ${imgHtml}
+        <article class="rounded-2xl border ${frame} overflow-hidden flex flex-col shadow-sm">
+          <div class="relative w-full aspect-[4/5] overflow-hidden">
+            ${renderAvatar(person, placeholder)}
           </div>
-          <div class="space-y-1">
+          <div class="p-5 flex flex-col items-center text-center gap-2">
             <h4 class="font-display text-sm font-bold leading-snug ${dark ? 'text-gold' : 'text-obsidian'}">${escapeHTML(person.name)}</h4>
             <p class="text-[11px] font-display font-semibold tracking-wide ${dark ? 'text-champagne' : 'text-gold'}">${escapeHTML(person.rank)}</p>
+            <p class="text-xs italic leading-relaxed ${dark ? 'text-warmgray' : 'text-obsidian/75'}">“${escapeHTML(person.quote)}”</p>
           </div>
-          <p class="text-xs italic leading-relaxed ${dark ? 'text-warmgray' : 'text-obsidian/75'}">“${escapeHTML(person.quote)}”</p>
         </article>
       `;
     }
@@ -1083,7 +1209,7 @@
       panelContent.innerHTML = `
         <div class="space-y-12">
           <div>
-            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Tripulación · Nuestra Gente</p>
+            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">✦ Tripulación · Nuestra Gente</p>
             <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">La tripulación de nuestra flota</h2>
             <p class="text-sm text-obsidian/75 mt-2">Cada rol, cada rango y cada talento hacen posible que el navío mantenga el rumbo.</p>
           </div>
@@ -1093,7 +1219,7 @@
               <span class="text-[10px] font-display font-bold tracking-[0.22em] uppercase text-gold">Cadetes</span>
               <h3 class="font-display text-2xl font-bold text-obsidian">Los que llegaron</h3>
             </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               ${cadetes.map(p => renderCrewCard(p, false)).join('')}
             </div>
           </section>
@@ -1104,40 +1230,28 @@
               <h3 class="font-display text-2xl font-bold text-obsidian">Los que mantuvieron la flota</h3>
             </div>
 
-            <div class="space-y-3">
-              <h4 class="font-display text-xs font-bold tracking-[0.2em] uppercase text-gold">Dirección General · Almirante</h4>
-              <div class="max-w-md mx-auto">
-                ${almirante.map(p => renderCrewCard(p, true)).join('')}
-              </div>
+            <div class="max-w-sm mx-auto">
+              ${almirante.map(p => renderCrewCard(p, true)).join('')}
             </div>
 
-            <div class="space-y-3">
-              <h4 class="font-display text-xs font-bold tracking-[0.2em] uppercase text-gold">Formadores · Capitanes</h4>
-              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                ${capitanes.map(p => renderCrewCard(p, true)).join('')}
-              </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${capitanes.map(p => renderCrewCard(p, true)).join('')}
             </div>
 
-            <div class="space-y-3">
-              <h4 class="font-display text-xs font-bold tracking-[0.2em] uppercase text-gold">Gerentes · Tenientes</h4>
-              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                ${tenientes.map(p => renderCrewCard(p, false)).join('')}
-              </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${tenientes.map(p => renderCrewCard(p, false)).join('')}
             </div>
 
-            <div class="space-y-3">
-              <h4 class="font-display text-xs font-bold tracking-[0.2em] uppercase text-gold">Consultores · Maestres / Marineros</h4>
-              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                ${maestres.map(p => renderCrewCard(p, false)).join('')}
-              </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${maestres.map(p => renderCrewCard(p, false)).join('')}
             </div>
           </section>
 
           <section class="rounded-2xl bg-obsidian text-ivory border border-gold p-6 sm:p-10 space-y-6">
             <div class="text-center space-y-2">
               <span class="text-[11px] font-display font-bold tracking-[0.28em] uppercase text-gold">✦ Huella Imborrable</span>
-              <div class="w-28 h-28 mx-auto rounded-full bg-gold/15 border-2 border-dashed border-gold/60 flex items-center justify-center my-4 overflow-hidden">
-                ${renderAvatar({ name: 'Aida Araceli Alvarado Araiza', photo: true }, 'text-[10px] font-display uppercase tracking-widest text-gold')}
+              <div class="relative mx-auto w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-2 border-gold/60 bg-gold/10 my-4">
+                ${renderAvatar({ name: 'Aida Araceli Alvarado Araiza', photo: true }, 'absolute inset-0 flex items-center justify-center font-display text-3xl font-bold tracking-wider text-gold')}
               </div>
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-gold">Aida Araceli Alvarado Araiza</h3>
               <p class="text-xs sm:text-sm font-display font-semibold tracking-wider uppercase text-champagne">
@@ -1165,27 +1279,22 @@
                 </button>
               </form>
 
-              <div class="grid sm:grid-cols-2 gap-3">
-                ${state.aidaMessages.map(m => `
-                  <article class="rounded-xl border border-gold/25 bg-white/5 p-4 space-y-2">
-                    <p class="text-xs text-ivory/90 leading-relaxed">“${escapeHTML(m.message)}”</p>
-                    <p class="text-[10px] font-display font-semibold uppercase tracking-wider text-gold">— ${escapeHTML(m.from)}</p>
-                  </article>
-                `).join('')}
+              <div id="aida-wall" class="grid sm:grid-cols-2 gap-3">
+                ${aidaWallHtml()}
               </div>
             </div>
           </section>
         </div>
       `;
 
-      document.getElementById('aida-form')?.addEventListener('submit', (e) => {
+      document.getElementById('aida-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const form = e.target;
         const from = document.getElementById('aida-from').value.trim();
         const message = document.getElementById('aida-msg').value.trim();
         if (!from || !message) return;
-        state.aidaMessages.unshift({ from, message });
-        renderNuestraGente();
-        showToast('¡Tu mensaje para Aida quedó guardado en el muro!');
+        const ok = await publishEntry('aida', { from, message }, '¡Tu mensaje para Aida quedó guardado en el muro!');
+        if (ok) form.reset();
       });
     }
 
@@ -1203,14 +1312,17 @@
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             ${topics.map((topic, idx) => `
-              <article class="editorial-frame rounded-2xl bg-white/85 p-6 flex flex-col justify-between gap-4 min-h-[175px]">
-                <div class="space-y-2">
-                  <span class="text-[10px] font-display font-bold tracking-[0.2em] uppercase text-gold">0${idx + 1}</span>
-                  <h3 class="font-display text-lg font-bold text-obsidian leading-snug">${escapeHTML(topic)}</h3>
+              <article class="editorial-frame rounded-2xl bg-white/85 flex flex-col overflow-hidden">
+                <div class="h-28 bg-champagne/30 border-b border-dashed border-warmgray/50 flex items-center justify-center text-gold text-xl">✦</div>
+                <div class="p-6 flex flex-col justify-between gap-4 flex-1 min-h-[175px]">
+                  <div class="space-y-2">
+                    <span class="text-[10px] font-display font-bold tracking-[0.2em] uppercase text-gold">0${idx + 1}</span>
+                    <h3 class="font-display text-lg font-bold text-obsidian leading-snug">${escapeHTML(topic)}</h3>
+                  </div>
+                  <p class="text-[10px] font-display uppercase tracking-[0.16em] text-warmgray border-t border-champagne pt-3">
+                    Próximamente · En construcción con la tripulación
+                  </p>
                 </div>
-                <p class="text-[10px] font-display uppercase tracking-[0.16em] text-warmgray border-t border-champagne pt-3">
-                  Próximamente · En construcción con la tripulación
-                </p>
               </article>
             `).join('')}
           </div>
@@ -1222,21 +1334,52 @@
       panelContent.innerHTML = `
         <div class="space-y-8">
           <div>
-            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Biblioteca del Navío · Lecturas</p>
+            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">✦ Participa · Biblioteca del Navío</p>
             <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Recomendaciones de libros</h2>
-            <p class="text-sm text-obsidian/75 mt-2 max-w-2xl">Lecturas que han inspirado conversaciones, ideas y nuevas formas de mirar nuestro trabajo.</p>
+            <p class="text-sm text-obsidian/75 mt-2 max-w-2xl">Lecturas que han inspirado conversaciones, ideas y nuevas formas de mirar nuestro trabajo. Comparte la tuya.</p>
           </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${[1, 2, 3].map(() => `
-              <article class="editorial-frame rounded-2xl bg-white/85 p-6 flex flex-col items-center text-center justify-center min-h-[220px] gap-3">
-                <span class="text-gold text-2xl">✦</span>
-                <h3 class="font-display text-sm font-bold text-obsidian">Título destacado</h3>
-                <p class="text-[11px] font-display uppercase tracking-[0.18em] text-warmgray">Próximamente · En construcción con la tripulación</p>
-              </article>
-            `).join('')}
+
+          <form id="book-form" class="editorial-frame rounded-2xl bg-white/85 p-6 space-y-4">
+            <h3 class="font-display text-sm font-bold uppercase tracking-wider text-obsidian">Recomendar un libro</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-display font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Título del libro</label>
+                <input id="book-title" type="text" required placeholder="Ej. El arte de la pregunta" class="w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-display font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Quién la recomienda (opcional)</label>
+                <input id="book-from" type="text" placeholder="Ej. Ana García" class="w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-display font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Descripción</label>
+              <textarea id="book-desc" rows="3" required placeholder="¿Por qué vale la pena leerlo?" class="w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm focus:outline-none focus:border-gold"></textarea>
+            </div>
+            ${photoFieldHtml('book-photo', 'Foto de portada (opcional)')}
+            <button type="submit" class="px-6 py-3 rounded-full bg-obsidian text-ivory font-display text-xs font-semibold tracking-[0.18em] uppercase hover:bg-gold hover:text-obsidian transition-colors cursor-pointer">Publicar recomendación</button>
+          </form>
+
+          <div id="book-wall" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${bookWallHtml()}
           </div>
         </div>
       `;
+
+      document.getElementById('book-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const title = document.getElementById('book-title').value.trim();
+        const from = document.getElementById('book-from').value.trim();
+        const desc = document.getElementById('book-desc').value.trim();
+        if (!title || !desc) return;
+        try {
+          const photo = await readImageFile(document.getElementById('book-photo').files[0]);
+          const ok = await publishEntry('books', { title, from, desc, photo }, 'Recomendación publicada.');
+          if (ok) form.reset();
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
     }
 
     function renderReconocimientos() {
@@ -1266,32 +1409,30 @@
               <label class="block text-[11px] font-display font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Mensaje de reconocimiento</label>
               <textarea id="rec-msg" rows="3" required placeholder="Destaca sus aportaciones, cualidades o acciones durante el año..." class="w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm focus:outline-none focus:border-gold"></textarea>
             </div>
+            ${photoFieldHtml('rec-photo', 'Foto (opcional)')}
             <button type="submit" class="px-6 py-3 rounded-full bg-obsidian text-ivory font-display text-xs font-semibold tracking-[0.18em] uppercase hover:bg-gold hover:text-obsidian transition-colors cursor-pointer">Publicar en el muro</button>
           </form>
 
           <div id="rec-wall" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            ${state.recognitions.map(r => `
-              <article class="rounded-2xl border border-champagne bg-white p-5 shadow-sm flex flex-col justify-between gap-4">
-                <div>
-                  <span class="text-[10px] font-display font-bold tracking-[0.18em] uppercase text-gold">Para: ${escapeHTML(r.to)}</span>
-                  <p class="text-sm text-obsidian/85 mt-3 leading-relaxed">“${escapeHTML(r.message)}”</p>
-                </div>
-                <div class="pt-3 border-t border-champagne/60 text-[11px] font-display font-semibold text-warmgray">— ${escapeHTML(r.from)}</div>
-              </article>
-            `).join('')}
+            ${recognitionWallHtml()}
           </div>
         </div>
       `;
 
-      document.getElementById('rec-form').addEventListener('submit', (e) => {
+      document.getElementById('rec-form').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const form = e.target;
         const from = document.getElementById('rec-from').value.trim();
         const to = document.getElementById('rec-to').value.trim();
         const message = document.getElementById('rec-msg').value.trim();
         if (!from || !to || !message) return;
-        state.recognitions.unshift({ from, to, message });
-        renderReconocimientos();
-        showToast('Reconocimiento publicado en el muro.');
+        try {
+          const photo = await readImageFile(document.getElementById('rec-photo').files[0]);
+          const ok = await publishEntry('recognitions', { from, to, message, tag: 'Reconocimiento', photo }, 'Reconocimiento publicado en el muro.');
+          if (ok) form.reset();
+        } catch (err) {
+          showToast(err.message);
+        }
       });
     }
 
@@ -1321,11 +1462,11 @@
             </div>
           </div>
 
-          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
             ${categories.map(cat => {
               const nominees = ctoNomineesByCategory[cat.id] || cat.nominees || [];
               return `
-                <div class="rounded-2xl border border-gold/40 bg-[#0D0D0D] p-5 flex flex-col justify-between gap-4">
+                <div class="rounded-2xl border border-gold/40 bg-[#0D0D0D] p-5 flex flex-col gap-4">
                   <h3 class="font-display text-sm font-bold text-gold">${escapeHTML(cat.title)}</h3>
                   <div class="space-y-2">
                     ${nominees.map((nom, idx) => `
@@ -1491,17 +1632,35 @@
     }
 
     function renderAnecdotario() {
-      const celebratedQuotes = [
-        'Hoy haremos un reflejeo profundo con enfoque apoyativo para llegar al implementamiento... y lo que falte, me lo llevo.',
-        'Con total completitud y agendamiento, ya quedó hacido el resumen más resumidor de la flota.',
-        'Antes de replicar la replicación, hagamos un breve reflejeo y, si urge, me lo llevo.'
+      const palabrasDomingueras = [
+        { term: 'Completitud', author: 'Luisfe', def: 'Condición en la que una tarea se da por cumplida con el solo hecho de haber sido mencionada en voz alta.', how: 'Úsese al cierre de la junta, cuando el acuerdo flota en el aire y nadie quiere ser el primero en escribirlo.' },
+        { term: 'Agendamiento', author: 'Luisfe', def: 'Acto ritual mediante el cual un compromiso se traslada, con gran solemnidad, a una fecha posterior.', how: 'Colóquese en el calendario antes de discutir si el tema merecía una fecha; así el debate queda programado y, con suerte, olvidado.' },
+        { term: 'Resumidor', author: 'Toño', def: 'Dícese de quien condensa en tres palabras una discusión de cuarenta minutos, sin que nadie lo haya solicitado.', how: 'En juntas largas, intervenga con una síntesis tan breve que parezca conclusión; el grupo asentirá por gratitud.' },
+        { term: 'Replicación', author: 'Luisfe', def: 'Proceso de repetir una idea con la convicción de que, en la segunda ocasión, adquirirá un sentido nuevo.', how: 'Úsese cuando una propuesta ya fue aprobada dos veces y aun así se presenta como novedad, con la seriedad de la primera vez.' },
+        { term: 'Reflejeo', author: 'Erick', def: 'Ejercicio de contemplación en el que la pregunta regresa, con mayor profundidad, al mismo punto de partida.', how: 'úsese tras una junta densa para fingir que el caos fue, en realidad, un ejercicio de introspección colectiva.' },
+        { term: 'Apoyativo', author: 'Dani Moreno', def: 'Adjetivo que describe un respaldo tan entusiasta que no compromete a nadie.', how: 'Póngalo en práctica cuando la respuesta deba sonar a apoyo sin serlo: «Totalmente de acuerdo, con matices por definir».' },
+        { term: 'Implementamiento', author: 'Dani Moreno', def: 'Etapa en la que un plan se pone en marcha con la solemnidad de un inicio y la energía de un trámite.', how: 'Al presentar un avance, anúncielo como «en implementamiento» y muestre el documento de la semana anterior, pero con más convicción.' },
+        { term: 'Hacido', author: 'Toño', def: 'Participio del verbo hacer, empleado cuando la acción aún no ocurre pero ya se da por sentada.', how: 'En el reporte de avance, márquelo como hacido; la carta de la flota lo verá con buenos ojos.' }
       ];
+
+      const glossaryCards = palabrasDomingueras.map(p => `
+        <article class="rounded-xl border border-gold/30 bg-white/5 p-5 space-y-2">
+          <div class="flex items-baseline justify-between gap-3">
+            <h4 class="font-display text-lg font-bold text-gold">${escapeHTML(p.term)}</h4>
+            <span class="text-[10px] font-display uppercase tracking-wider text-warmgray">${escapeHTML(p.author)}</span>
+          </div>
+          <p class="text-sm italic text-champagne leading-relaxed">${escapeHTML(p.def)}</p>
+          <p class="text-xs text-ivory/85 leading-relaxed"><strong class="text-gold font-semibold">Cómo aplicarlo:</strong> ${escapeHTML(p.how)}</p>
+        </article>
+      `).join('');
+
       panelContent.innerHTML = `
         <div class="space-y-10">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Cuaderno de Rutas · Bitácora</p>
               <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Anecdotario</h2>
+              <p class="text-sm text-obsidian/75 mt-2 max-w-2xl">Comparte una historia de la flota y, si quieres, una foto.</p>
             </div>
             <span class="text-[10px] font-display font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-obsidian text-gold border border-gold">✦ Participa</span>
           </div>
@@ -1522,51 +1681,49 @@
               <label class="block text-[11px] font-display font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Historia</label>
               <textarea id="anec-story" rows="3" required placeholder="Cuéntanos esa anécdota divertida o memorable del año..." class="w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm focus:outline-none focus:border-gold"></textarea>
             </div>
+            ${photoFieldHtml('anec-photo', 'Foto (opcional)')}
             <button type="submit" class="px-6 py-3 rounded-full bg-obsidian text-ivory font-display text-xs font-semibold tracking-[0.18em] uppercase hover:bg-gold hover:text-obsidian transition-colors cursor-pointer">Añadir a la bitácora</button>
           </form>
 
-          <div class="grid md:grid-cols-2 gap-6">
-            ${state.anecdotes.map(a => `
-              <article class="rounded-2xl border border-champagne bg-white p-6 flex flex-col gap-4">
-                <div class="w-full h-36 rounded-xl bg-champagne/30 border border-dashed border-warmgray flex items-center justify-center text-[10px] font-display uppercase tracking-widest text-obsidian/55">Próximamente · En construcción con la tripulación</div>
-                <div>
-                  <span class="text-[10px] font-display font-bold tracking-[0.18em] uppercase text-gold">${escapeHTML(a.tag || 'Bitácora 2026')}</span>
-                  <h3 class="font-display text-lg font-bold mt-1 text-obsidian">${escapeHTML(a.title)}</h3>
-                  <p class="text-sm text-obsidian/80 mt-2 leading-relaxed">${escapeHTML(a.story)}</p>
-                </div>
-                <div class="pt-3 border-t border-champagne/60 text-[11px] font-display font-semibold text-warmgray">— ${escapeHTML(a.author)}</div>
-              </article>
-            `).join('')}
+          <div id="anec-wall" class="grid md:grid-cols-2 gap-6">
+            ${anecdoteWallHtml()}
           </div>
 
-          <section class="rounded-2xl bg-obsidian text-ivory border border-gold/50 p-6 sm:p-8 space-y-5">
+          <section class="rounded-2xl bg-obsidian text-ivory border border-gold/50 p-6 sm:p-8 space-y-6">
             <div>
               <span class="text-[10px] font-display font-bold tracking-[0.24em] uppercase text-gold">✦ Diccionario oficial del navío</span>
-              <h3 class="font-display text-2xl font-bold text-ivory mt-1">Palabras célebres</h3>
+              <h3 class="font-display text-2xl font-bold text-ivory mt-1">Palabras domingueras</h3>
+              <p class="text-sm text-warmgray mt-1">Glosario de la flota, con su autor y su modo de uso en junta.</p>
             </div>
-            <div class="grid md:grid-cols-3 gap-4">
-              ${celebratedQuotes.map(q => `<blockquote class="rounded-xl border border-gold/30 bg-white/5 p-5 text-sm italic text-champagne leading-relaxed">“${escapeHTML(q)}”</blockquote>`).join('')}
+            <div class="grid md:grid-cols-2 gap-4">
+              ${glossaryCards}
             </div>
           </section>
         </div>
       `;
 
-      document.getElementById('anec-form').addEventListener('submit', (e) => {
+      document.getElementById('anec-form').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const form = e.target;
         const title = document.getElementById('anec-title').value.trim();
         const author = document.getElementById('anec-author').value.trim();
         const story = document.getElementById('anec-story').value.trim();
         if (!title || !author || !story) return;
-        state.anecdotes.unshift({ title, author, story, tag: 'Recién añadida' });
-        renderAnecdotario();
-        showToast('Anécdota añadida a la bitácora.');
+        try {
+          const photo = await readImageFile(document.getElementById('anec-photo').files[0]);
+          const ok = await publishEntry('anecdotes', { title, author, story, tag: 'Bitácora 2026', photo }, 'Anécdota añadida a la bitácora.');
+          if (ok) form.reset();
+        } catch (err) {
+          showToast(err.message);
+        }
       });
     }
+
   </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, doc, setDoc, addDoc, getDoc, getDocs, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, addDoc, getDoc, getDocs, collection, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCQLbXTwmaHNiMZ6HgZ_xgCncBe6e8s1DM",
@@ -1598,12 +1755,13 @@
       { id: "el-mas-lector", title: "El más lector" },
       { id: "el-proveedor-de-stickers-del-ano", title: "El proveedor de stickers del año" },
       { id: "la-pareja-mas-dispareja", title: "La pareja más dispareja" },
-      { id: "la-muletilla-del-ano", title: "La muletilla del año" },
       { id: "el-artista-del-ano", title: "El artista del año" },
       { id: "el-mas-p", title: "El más P" },
       { id: "el-mas-a", title: "El más A" },
       { id: "el-mas-e", title: "El más E" },
-      { id: "el-mas-i", title: "El más I" }
+      { id: "el-mas-i", title: "El más I" },
+      { id: "el-clic-mas-rapido", title: "El clic más rápido" },
+      { id: "el-mas-espontaneo-del-ano", title: "El más espontáneo del año" }
     ];
 
     export function buildParticipantKey(name, pin4) {
@@ -1646,7 +1804,35 @@
       return snap.docs.map(d => d.data());
     }
 
-    window.ctoFirebase = { categories: CTO_AWARD_CATEGORIES, submitAwardVote, fetchAwardResults, submitTrainerRecognition, submitAnecdote };
+    /* ---------- Registros permanentes y en vivo ----------
+       recognitions y anecdotes son las colecciones que ya existían; se conservan los mismos campos.
+       Las fotos viajan dentro del propio registro (ya reducidas en el navegador). */
+    const LIVE_COLLECTIONS = {
+      recognitions: 'recognitions',
+      anecdotes: 'anecdotes',
+      books: 'recomendacionesLibros',
+      aida: 'aidaMessages'
+    };
+
+    function millis(ts) {
+      return ts && typeof ts.toMillis === 'function' ? ts.toMillis() : Date.now();
+    }
+
+    export async function saveEntry(name, data) {
+      const col = LIVE_COLLECTIONS[name];
+      if (!col) throw new Error('Sección no válida.');
+      return addDoc(collection(db, col), { ...data, status: 'publicado', createdAt: serverTimestamp() });
+    }
+
+    Object.entries(LIVE_COLLECTIONS).forEach(([name, col]) => {
+      onSnapshot(collection(db, col), (snap) => {
+        const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        items.sort((a, b) => millis(b.createdAt) - millis(a.createdAt));
+        window.dispatchEvent(new CustomEvent('cto-data', { detail: { name, items } }));
+      }, (err) => console.error('Firestore ' + col, err));
+    });
+
+    window.ctoFirebase = { categories: CTO_AWARD_CATEGORIES, submitAwardVote, fetchAwardResults, submitTrainerRecognition, submitAnecdote, saveEntry };
     window.dispatchEvent(new Event("cto-firebase-ready"));
   </script>
 </body>
