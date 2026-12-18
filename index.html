@@ -119,7 +119,7 @@
     /* Estilos de rutas y nodos del mapa SVG */
     .map-route {
       stroke: #B9B2A7;
-      stroke-width: 1.6;
+      stroke-width: 1.8;
       stroke-dasharray: 6 7;
       fill: none;
       opacity: 0.65;
@@ -128,7 +128,7 @@
 
     .map-route.active {
       stroke: #CBA14A;
-      stroke-width: 2.5;
+      stroke-width: 2.8;
       opacity: 1;
       animation: routeDash 1.4s linear infinite;
     }
@@ -141,8 +141,14 @@
     .territory-node .node-ring {
       fill: #F6EFE0;
       stroke: #B9B2A7;
-      stroke-width: 1.5;
+      stroke-width: 2;
       transition: stroke 0.3s ease, fill 0.3s ease, stroke-width 0.3s ease;
+    }
+
+    .territory-node.is-interactive .node-ring {
+      fill: #000000;
+      stroke: #CBA14A;
+      stroke-width: 2.4;
     }
 
     .territory-node .node-halo {
@@ -158,16 +164,26 @@
       transition: fill 0.3s ease;
     }
 
+    .territory-node.is-interactive .node-dot {
+      fill: #CBA14A;
+    }
+
     .territory-node:hover .node-ring,
     .territory-node.is-active .node-ring {
       stroke: #CBA14A;
-      stroke-width: 2.5;
+      stroke-width: 3;
       fill: #FFFFFF;
+    }
+
+    .territory-node.is-interactive:hover .node-ring,
+    .territory-node.is-interactive.is-active .node-ring {
+      fill: #CBA14A;
+      stroke: #000000;
     }
 
     .territory-node:hover .node-halo,
     .territory-node.is-active .node-halo {
-      opacity: 0.35;
+      opacity: 0.38;
       animation: pulsePin 2s ease-in-out infinite;
     }
 
@@ -176,11 +192,25 @@
       fill: #CBA14A;
     }
 
+    .territory-node.is-interactive:hover .node-dot,
+    .territory-node.is-interactive.is-active .node-dot {
+      fill: #000000;
+    }
+
     .territory-label-bg {
       fill: #F6EFE0;
       stroke: #E6D6B3;
-      stroke-width: 1;
+      stroke-width: 1.4;
       transition: stroke 0.3s ease, fill 0.3s ease;
+    }
+
+    .territory-node.is-interactive .territory-label-bg {
+      fill: #000000;
+      stroke: #CBA14A;
+    }
+
+    .territory-node.is-interactive .territory-label-text {
+      fill: #F6EFE0;
     }
 
     .territory-node:hover .territory-label-bg,
@@ -192,6 +222,17 @@
     .territory-node:hover .territory-label-text,
     .territory-node.is-active .territory-label-text {
       fill: #F6EFE0;
+    }
+
+    .territory-node.is-interactive:hover .territory-label-bg,
+    .territory-node.is-interactive.is-active .territory-label-bg {
+      fill: #CBA14A;
+      stroke: #000000;
+    }
+
+    .territory-node.is-interactive:hover .territory-label-text,
+    .territory-node.is-interactive.is-active .territory-label-text {
+      fill: #000000;
     }
 
     .territory-label-text {
@@ -286,9 +327,7 @@
             <circle class="draw-line" cx="110" cy="110" r="76" stroke-width="1" opacity="0.6" />
             <circle class="draw-line" cx="110" cy="110" r="22" stroke-width="1.2" />
             <circle class="draw-line" cx="110" cy="110" r="6" stroke-width="1.4" />
-            <!-- Ejes cardinales -->
             <path class="draw-line" stroke-width="1.3" d="M110 14 L122 98 L206 110 L122 122 L110 206 L98 122 L14 110 L98 98 Z" />
-            <!-- Puntas diagonales -->
             <path class="draw-line" stroke-width="0.9" opacity="0.8" d="M110 110 L158 62 M110 110 L158 158 M110 110 L62 158 M110 110 L62 62" />
             <path class="draw-line" stroke-width="0.9" opacity="0.8" d="M110 42 L110 178 M42 110 L178 110" />
           </g>
@@ -322,7 +361,7 @@
       </button>
 
       <p class="fade-up fade-up-delay-3 mt-6 text-[10px] tracking-[0.2em] uppercase text-warmgray/70">
-        Atlas Cultural Interactivo · Prototipo v1
+        Atlas Cultural Interactivo · Edición 2026
       </p>
     </div>
   </div>
@@ -336,17 +375,17 @@
     <header class="sticky top-0 z-30 w-full bg-ivory/95 backdrop-blur-md border-b border-champagne px-4 sm:px-8 py-3.5">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <button id="btn-home-logo" type="button" class="flex items-center gap-3 text-left group cursor-pointer">
-          <span class="w-9 h-9 rounded-full bg-obsidian flex items-center justify-center border border-gold/60 shrink-0">
+          <span class="w-10 h-10 rounded-full bg-obsidian flex items-center justify-center border border-gold/60 shrink-0">
             <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z" />
               <circle cx="12" cy="12" r="2" fill="currentColor" />
             </svg>
           </span>
           <div>
-            <div class="font-display text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-obsidian group-hover:text-gold transition-colors">
+            <div class="font-display text-sm sm:text-base font-bold tracking-[0.14em] uppercase text-obsidian group-hover:text-gold transition-colors">
               Anuario CTO 2026
             </div>
-            <div class="text-[10px] tracking-[0.15em] uppercase text-warmgray hidden sm:block">
+            <div class="text-[11px] tracking-[0.15em] uppercase text-warmgray hidden sm:block">
               Mapa Cultural · Grupo Salinas
             </div>
           </div>
@@ -355,14 +394,14 @@
         <!-- Navegación rápida / Recorrido sugerido -->
         <div class="flex items-center gap-2 sm:gap-3">
           <button id="btn-tour-prev" type="button" title="Territorio anterior"
-            class="px-3 py-2 rounded-full border border-champagne bg-white/70 text-obsidian text-xs font-display font-medium tracking-wider hover:border-gold hover:text-gold transition-colors cursor-pointer">
+            class="px-3.5 py-2 rounded-full border border-champagne bg-white/70 text-obsidian text-xs font-display font-medium tracking-wider hover:border-gold hover:text-gold transition-colors cursor-pointer">
             ← <span class="hidden sm:inline">Anterior</span>
           </button>
-          <span id="tour-indicator" class="text-[11px] font-display font-semibold tracking-[0.12em] uppercase text-gold px-2">
+          <span id="tour-indicator" class="text-xs font-display font-semibold tracking-[0.12em] uppercase text-gold px-2">
             Atlas
           </span>
           <button id="btn-tour-next" type="button" title="Siguiente territorio"
-            class="px-3 py-2 rounded-full border border-gold bg-obsidian text-ivory text-xs font-display font-medium tracking-wider hover:bg-gold hover:text-obsidian transition-colors cursor-pointer">
+            class="px-3.5 py-2 rounded-full border border-gold bg-obsidian text-ivory text-xs font-display font-medium tracking-wider hover:bg-gold hover:text-obsidian transition-colors cursor-pointer">
             <span class="hidden sm:inline">Recorrido</span> →
           </button>
         </div>
@@ -374,165 +413,178 @@
       <!-- Encabezado sutil del atlas -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-champagne pb-4">
         <div>
-          <p class="text-[11px] font-display font-semibold tracking-[0.28em] uppercase text-gold">
+          <p class="text-xs font-display font-semibold tracking-[0.26em] uppercase text-gold">
             Navegador Cultural · Cartografía Interactiva
           </p>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-obsidian mt-1">
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-obsidian mt-1">
             Explora los territorios de nuestro año
           </h2>
         </div>
-        <p class="text-xs sm:text-sm text-obsidian/70 max-w-md">
-          Selecciona un territorio en el mapa para acercarte a su contenido o utiliza el botón de <strong>Recorrido</strong> para avanzar en orden sugerido.
+        <p class="text-sm text-obsidian/75 max-w-md">
+          Selecciona un territorio en el mapa para entrar a su contenido. Los nodos en <strong class="text-obsidian">negro con dorado</strong> son espacios para que participes.
         </p>
       </div>
 
       <!-- Contenedor SVG del Mapa Interactivo -->
       <div class="relative w-full rounded-2xl border border-champagne bg-[#F6EFE0] shadow-sm overflow-hidden">
         <!-- Ejes conceptuales del Navegador Cultural -->
-        <div class="hidden sm:flex items-center justify-between px-6 py-3 border-b border-champagne/70 bg-ivory/80 text-[10px] font-display font-semibold tracking-[0.22em] uppercase">
+        <div class="hidden sm:flex items-center justify-between px-6 py-3 border-b border-champagne/70 bg-ivory/80 text-[11px] font-display font-semibold tracking-[0.2em] uppercase">
           <span class="text-obsidian/75">← FILOSOFÍA · En qué creemos</span>
           <span class="text-gold">19.4326° N · 99.1332° O</span>
           <span class="text-obsidian/75">GESTIÓN · Cómo operamos →</span>
         </div>
 
-        <div class="relative w-full aspect-[4/3] sm:aspect-[16/9] min-h-[420px]">
-          <svg id="atlas-svg" viewBox="0 0 1200 680" class="w-full h-full select-none" role="img" aria-label="Mapa cultural interactivo del Anuario CTO 2026">
+        <div class="relative w-full aspect-[4/3] sm:aspect-[16/9] min-h-[440px]">
+          <svg id="atlas-svg" viewBox="0 0 1200 720" class="w-full h-full select-none" role="img" aria-label="Mapa cultural interactivo del Anuario CTO 2026">
             <defs>
-              <!-- Patrón de retícula cartográfica sutil -->
               <pattern id="carto-grid" width="80" height="80" patternUnits="userSpaceOnUse">
                 <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#E6D6B3" stroke-width="0.6" opacity="0.7" />
               </pattern>
             </defs>
 
             <!-- Fondo con retícula -->
-            <rect width="1200" height="680" fill="#F6EFE0" />
-            <rect width="1200" height="680" fill="url(#carto-grid)" />
+            <rect width="1200" height="720" fill="#F6EFE0" />
+            <rect width="1200" height="720" fill="url(#carto-grid)" />
 
-            <!-- Curvas topográficas y masa territorial abstracta (estilo brandbook) -->
+            <!-- Curvas topográficas -->
             <g fill="none" stroke="#E6D6B3" stroke-width="1.2" opacity="0.85">
-              <path d="M90,260 C160,120 350,80 560,115 C740,145 920,90 1060,210 C1140,280 1130,450 1000,530 C840,630 560,590 360,600 C180,610 50,480 90,260 Z" fill="#EFE5CF" fill-opacity="0.45" stroke="#CBA14A" stroke-width="0.9" opacity="0.55" />
-              <path d="M135,280 C200,155 370,118 560,150 C730,178 890,125 1015,235 C1085,295 1075,435 960,505 C815,595 565,555 385,565 C220,575 100,460 135,280 Z" />
-              <path d="M190,300 C250,200 400,165 565,192 C715,215 855,175 955,265 C1015,318 1005,418 910,475 C785,550 575,515 415,525 C280,532 155,445 190,300 Z" opacity="0.65" />
+              <path d="M80,280 C150,120 350,80 560,115 C740,145 930,85 1075,215 C1155,290 1145,480 1010,565 C840,670 560,630 355,640 C175,650 40,510 80,280 Z" fill="#EFE5CF" fill-opacity="0.45" stroke="#CBA14A" stroke-width="0.9" opacity="0.55" />
+              <path d="M130,300 C195,160 370,120 560,152 C730,180 895,125 1020,240 C1090,305 1080,455 965,530 C815,625 565,585 385,595 C220,605 95,485 130,300 Z" />
+              <path d="M185,320 C245,205 400,168 565,195 C715,220 855,180 960,275 C1020,330 1010,435 915,495 C785,575 575,540 415,550 C280,558 150,468 185,320 Z" opacity="0.65" />
             </g>
 
-            <!-- Líneas radiales concéntricas desde la rosa de los vientos central -->
+            <!-- Líneas radiales concéntricas -->
             <g fill="none" stroke="#B9B2A7" stroke-width="0.7" opacity="0.35">
-              <circle cx="600" cy="340" r="110" stroke-dasharray="3 5" />
-              <circle cx="600" cy="340" r="210" />
-              <circle cx="600" cy="340" r="320" stroke-dasharray="4 8" />
-              <line x1="600" y1="20" x2="600" y2="660" />
-              <line x1="40" y1="340" x2="1160" y2="340" />
+              <circle cx="600" cy="360" r="115" stroke-dasharray="3 5" />
+              <circle cx="600" cy="360" r="225" />
+              <circle cx="600" cy="360" r="340" stroke-dasharray="4 8" />
+              <line x1="600" y1="20" x2="600" y2="700" />
+              <line x1="40" y1="360" x2="1160" y2="360" />
             </g>
 
-            <!-- Rutas punteadas conectando territorios hacia el núcleo central -->
+            <!-- Rutas punteadas -->
             <g id="map-routes">
-              <path id="route-grandes-logros" class="map-route" d="M600,340 Q420,270 280,185" />
-              <path id="route-aprendizajes" class="map-route" d="M600,340 Q400,390 245,445" />
-              <path id="route-nuestra-gente" class="map-route" d="M600,340 Q760,255 910,185" />
-              <path id="route-reconocimientos" class="map-route" d="M600,340 Q790,345 965,365" />
-              <path id="route-premios-cto" class="map-route" d="M600,340 Q730,455 835,540" />
-              <path id="route-anecdotario" class="map-route" d="M600,340 Q490,460 395,555" />
-              <path id="route-lo-que-sigue" class="map-route" d="M600,340 Q600,205 600,110" />
+              <path id="route-grandes-logros" class="map-route" d="M600,360 Q415,275 265,185" />
+              <path id="route-aprendizajes" class="map-route" d="M600,360 Q385,375 190,390" />
+              <path id="route-nuestra-gente" class="map-route" d="M600,360 Q775,265 935,185" />
+              <path id="route-libros" class="map-route" d="M600,360 Q430,480 285,570" />
+              <path id="route-reconocimientos" class="map-route" d="M600,360 Q805,365 1005,380" />
+              <path id="route-premios-cto" class="map-route" d="M600,360 Q745,485 875,580" />
+              <path id="route-anecdotario" class="map-route" d="M600,360 Q575,495 555,610" />
+              <path id="route-lo-que-sigue" class="map-route" d="M600,360 Q600,220 600,105" />
             </g>
 
-            <!-- Rosa de los vientos central (decorativa + botón Puerto de Rumbo) -->
-            <g id="center-compass-art" transform="translate(600,340)" pointer-events="none">
-              <circle r="54" fill="#F6EFE0" stroke="#CBA14A" stroke-width="1" opacity="0.95" />
-              <circle r="44" fill="none" stroke="#E6D6B3" stroke-width="0.9" stroke-dasharray="2 4" />
-              <path d="M0 -64 L10 -10 L64 0 L10 10 L0 64 L-10 10 L-64 0 L-10 -10 Z" fill="#000000" stroke="#CBA14A" stroke-width="1.2" />
-              <path d="M0 -64 L10 -10 L0 0 Z" fill="#CBA14A" />
-              <path d="M64 0 L10 10 L0 0 Z" fill="#CBA14A" />
-              <path d="M0 64 L-10 10 L0 0 Z" fill="#CBA14A" />
-              <path d="M-64 0 L-10 -10 L0 0 Z" fill="#CBA14A" />
-              <circle r="9" fill="#F6EFE0" stroke="#CBA14A" stroke-width="1.5" />
-              <circle r="3.5" fill="#000000" />
+            <!-- Rosa de los vientos central -->
+            <g id="center-compass-art" transform="translate(600,360)" pointer-events="none">
+              <circle r="60" fill="#F6EFE0" stroke="#CBA14A" stroke-width="1.2" opacity="0.95" />
+              <circle r="48" fill="none" stroke="#E6D6B3" stroke-width="1" stroke-dasharray="2 4" />
+              <path d="M0 -72 L12 -12 L72 0 L12 12 L0 72 L-12 12 L-72 0 L-12 -12 Z" fill="#000000" stroke="#CBA14A" stroke-width="1.3" />
+              <path d="M0 -72 L12 -12 L0 0 Z" fill="#CBA14A" />
+              <path d="M72 0 L12 12 L0 0 Z" fill="#CBA14A" />
+              <path d="M0 72 L-12 12 L0 0 Z" fill="#CBA14A" />
+              <path d="M-72 0 L-12 -12 L0 0 Z" fill="#CBA14A" />
+              <circle r="10" fill="#F6EFE0" stroke="#CBA14A" stroke-width="1.6" />
+              <circle r="4" fill="#000000" />
             </g>
 
-            <!-- Nodos interactivos (8 territorios) -->
-            <!-- 1. Puerto de Rumbo (Centro) -->
-            <g class="territory-node" data-id="carta" transform="translate(600,340)">
+            <!-- 1. Carta editorial (Centro) -->
+            <g class="territory-node" data-id="carta" transform="translate(600,360)">
+              <circle class="node-halo" r="40" />
+              <circle r="74" fill="transparent" />
+              <g transform="translate(0, 92)">
+                <rect class="territory-label-bg" x="-112" y="-19" width="224" height="38" rx="19" />
+                <text class="territory-label-text" text-anchor="middle" y="5" font-family="Montserrat" font-size="13.5" font-weight="700" letter-spacing="1.2">CARTA EDITORIAL</text>
+              </g>
+            </g>
+
+            <!-- 2. Grandes Logros -->
+            <g class="territory-node" data-id="grandes-logros" transform="translate(265,185)">
               <circle class="node-halo" r="34" />
-              <circle r="66" fill="transparent" />
-              <g transform="translate(0, 86)">
-                <rect class="territory-label-bg" x="-106" y="-16" width="212" height="32" rx="16" />
-                <text class="territory-label-text" text-anchor="middle" y="4" font-family="Montserrat" font-size="11" font-weight="700" letter-spacing="1.2">PUERTO DE RUMBO</text>
+              <circle class="node-ring" r="21" />
+              <circle class="node-dot" r="7" />
+              <g transform="translate(0, -44)">
+                <rect class="territory-label-bg" x="-114" y="-19" width="228" height="38" rx="19" />
+                <text class="territory-label-text" text-anchor="middle" y="5" font-family="Montserrat" font-size="13" font-weight="700" letter-spacing="1">GRANDES LOGROS</text>
               </g>
             </g>
 
-            <!-- 2. Cordillera de Grandes Logros -->
-            <g class="territory-node" data-id="grandes-logros" transform="translate(280,185)">
-              <circle class="node-halo" r="28" />
-              <circle class="node-ring" r="16" />
-              <circle class="node-dot" r="5" />
-              <g transform="translate(0, -34)">
-                <rect class="territory-label-bg" x="-108" y="-15" width="216" height="30" rx="15" />
-                <text class="territory-label-text" text-anchor="middle" y="4" font-family="Montserrat" font-size="10.5" font-weight="700" letter-spacing="1">II. GRANDES LOGROS</text>
+            <!-- 3. Aprendizajes -->
+            <g class="territory-node" data-id="aprendizajes" transform="translate(190,390)">
+              <circle class="node-halo" r="34" />
+              <circle class="node-ring" r="21" />
+              <circle class="node-dot" r="7" />
+              <g transform="translate(0, 44)">
+                <rect class="territory-label-bg" x="-102" y="-19" width="204" height="38" rx="19" />
+                <text class="territory-label-text" text-anchor="middle" y="5" font-family="Montserrat" font-size="13" font-weight="700" letter-spacing="1">APRENDIZAJES</text>
               </g>
             </g>
 
-            <!-- 3. Valle de Aprendizajes -->
-            <g class="territory-node" data-id="aprendizajes" transform="translate(245,445)">
-              <circle class="node-halo" r="28" />
-              <circle class="node-ring" r="16" />
-              <circle class="node-dot" r="5" />
-              <g transform="translate(0, 34)">
-                <rect class="territory-label-bg" x="-96" y="-15" width="192" height="30" rx="15" />
-                <text class="territory-label-text" text-anchor="middle" y="4" font-family="Montserrat" font-size="10.5" font-weight="700" letter-spacing="1">III. APRENDIZAJES</text>
+            <!-- 4. Nuestra Gente -->
+            <g class="territory-node" data-id="nuestra-gente" transform="translate(935,185)">
+              <circle class="node-halo" r="34" />
+              <circle class="node-ring" r="21" />
+              <circle class="node-dot" r="7" />
+              <g transform="translate(0, -44)">
+                <rect class="territory-label-bg" x="-108" y="-19" width="216" height="38" rx="19" />
+                <text class="territory-label-text" text-anchor="middle" y="5" font-family="Montserrat" font-size="13" font-weight="700" letter-spacing="1">NUESTRA GENTE</text>
               </g>
             </g>
 
-            <!-- 4. Archipiélago de Nuestra Gente -->
-            <g class="territory-node" data-id="nuestra-gente" transform="translate(910,185)">
-              <circle class="node-halo" r="28" />
-              <circle class="node-ring" r="16" />
-              <circle class="node-dot" r="5" />
-              <g transform="translate(0, -34)">
-                <rect class="territory-label-bg" x="-104" y="-15" width="208" height="30" rx="15" />
-                <text class="territory-label-text" text-anchor="middle" y="4" font-family="Montserrat" font-size="10.5" font-weight="700" letter-spacing="1">IV. NUESTRA GENTE</text>
+            <!-- 5. Lo que sigue -->
+            <g class="territory-node" data-id="lo-que-sigue" transform="translate(600,105)">
+              <circle class="node-halo" r="32" />
+              <circle class="node-ring" r="20" />
+              <circle class="node-dot" r="7" />
+              <g transform="translate(0, -42)">
+                <rect class="territory-label-bg" x="-98" y="-19" width="196" height="38" rx="19" />
+                <text class="territory-label-text" text-anchor="middle" y="5" font-family="Montserrat" font-size="13" font-weight="700" letter-spacing="1">LO QUE SIGUE</text>
               </g>
             </g>
 
-            <!-- 5. Horizonte de Lo Que Sigue -->
-            <g class="territory-node" data-id="lo-que-sigue" transform="translate(600,110)">
-              <circle class="node-halo" r="26" />
-              <circle class="node-ring" r="15" />
-              <circle class="node-dot" r="5" />
-              <g transform="translate(0, -32)">
-                <rect class="territory-label-bg" x="-94" y="-15" width="188" height="30" rx="15" />
-                <text class="territory-label-text" text-anchor="middle" y="4" font-family="Montserrat" font-size="10.5" font-weight="700" letter-spacing="1">V. LO QUE SIGUE</text>
+            <!-- 6. Recomendaciones de libros -->
+            <g class="territory-node" data-id="libros" transform="translate(285,570)">
+              <circle class="node-halo" r="34" />
+              <circle class="node-ring" r="21" />
+              <circle class="node-dot" r="7" />
+              <g transform="translate(0, 44)">
+                <rect class="territory-label-bg" x="-140" y="-19" width="280" height="38" rx="19" />
+                <text class="territory-label-text" text-anchor="middle" y="5" font-family="Montserrat" font-size="12.5" font-weight="700" letter-spacing="0.8">RECOMENDACIONES DE LIBROS</text>
               </g>
             </g>
 
-            <!-- 6. Faro de Reconocimientos (NUEVA) -->
-            <g class="territory-node" data-id="reconocimientos" transform="translate(965,365)">
-              <circle class="node-halo" r="28" />
-              <circle class="node-ring" r="16" />
-              <circle class="node-dot" r="5" />
-              <g transform="translate(0, 34)">
-                <rect class="territory-label-bg" x="-98" y="-15" width="196" height="30" rx="15" />
-                <text class="territory-label-text" text-anchor="middle" y="4" font-family="Montserrat" font-size="10.5" font-weight="700" letter-spacing="1">RECONOCIMIENTOS</text>
+            <!-- 7. Reconocimientos (INTERACTIVA) -->
+            <g class="territory-node is-interactive" data-id="reconocimientos" transform="translate(1005,380)">
+              <circle class="node-halo" r="36" />
+              <circle class="node-ring" r="23" />
+              <circle class="node-dot" r="7.5" />
+              <g transform="translate(0, 46)">
+                <rect class="territory-label-bg" x="-118" y="-20" width="236" height="40" rx="20" />
+                <text class="territory-label-text" text-anchor="middle" y="-1" font-family="Montserrat" font-size="12.5" font-weight="700" letter-spacing="1">RECONOCIMIENTOS</text>
+                <text text-anchor="middle" y="13" font-family="Montserrat" font-size="9" font-weight="700" letter-spacing="1.4" fill="#CBA14A">✦ PARTICIPA</text>
               </g>
             </g>
 
-            <!-- 7. Cabo de Premios CTO (NUEVA) -->
-            <g class="territory-node" data-id="premios-cto" transform="translate(835,540)">
-              <circle class="node-halo" r="28" />
-              <circle class="node-ring" r="16" />
-              <circle class="node-dot" r="5" />
-              <g transform="translate(0, 34)">
-                <rect class="territory-label-bg" x="-86" y="-15" width="172" height="30" rx="15" />
-                <text class="territory-label-text" text-anchor="middle" y="4" font-family="Montserrat" font-size="10.5" font-weight="700" letter-spacing="1">PREMIOS CTO</text>
+            <!-- 8. Premios CTO (INTERACTIVA) -->
+            <g class="territory-node is-interactive" data-id="premios-cto" transform="translate(875,580)">
+              <circle class="node-halo" r="36" />
+              <circle class="node-ring" r="23" />
+              <circle class="node-dot" r="7.5" />
+              <g transform="translate(0, 46)">
+                <rect class="territory-label-bg" x="-102" y="-20" width="204" height="40" rx="20" />
+                <text class="territory-label-text" text-anchor="middle" y="-1" font-family="Montserrat" font-size="12.5" font-weight="700" letter-spacing="1">PREMIOS CTO</text>
+                <text text-anchor="middle" y="13" font-family="Montserrat" font-size="9" font-weight="700" letter-spacing="1.4" fill="#CBA14A">✦ PARTICIPA</text>
               </g>
             </g>
 
-            <!-- 8. Cuaderno de Rutas / Anecdotario (NUEVA) -->
-            <g class="territory-node" data-id="anecdotario" transform="translate(395,555)">
-              <circle class="node-halo" r="28" />
-              <circle class="node-ring" r="16" />
-              <circle class="node-dot" r="5" />
-              <g transform="translate(0, 34)">
-                <rect class="territory-label-bg" x="-84" y="-15" width="168" height="30" rx="15" />
-                <text class="territory-label-text" text-anchor="middle" y="4" font-family="Montserrat" font-size="10.5" font-weight="700" letter-spacing="1">ANECDOTARIO</text>
+            <!-- 9. Anecdotario (INTERACTIVA) -->
+            <g class="territory-node is-interactive" data-id="anecdotario" transform="translate(555,610)">
+              <circle class="node-halo" r="36" />
+              <circle class="node-ring" r="23" />
+              <circle class="node-dot" r="7.5" />
+              <g transform="translate(0, 46)">
+                <rect class="territory-label-bg" x="-100" y="-20" width="200" height="40" rx="20" />
+                <text class="territory-label-text" text-anchor="middle" y="-1" font-family="Montserrat" font-size="12.5" font-weight="700" letter-spacing="1">ANECDOTARIO</text>
+                <text text-anchor="middle" y="13" font-family="Montserrat" font-size="9" font-weight="700" letter-spacing="1.4" fill="#CBA14A">✦ PARTICIPA</text>
               </g>
             </g>
           </svg>
@@ -546,51 +598,60 @@
         </div>
 
         <!-- Leyenda del atlas (responsive) -->
-        <div class="px-6 py-3.5 border-t border-champagne/70 bg-ivory/90 flex flex-wrap items-center justify-between gap-4 text-[11px] text-obsidian/75">
-          <div class="flex flex-wrap items-center gap-4">
-            <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-gold"></span> Territorio interactivo</span>
+        <div class="px-6 py-4 border-t border-champagne/70 bg-ivory/90 flex flex-wrap items-center justify-between gap-4 text-xs text-obsidian/80">
+          <div class="flex flex-wrap items-center gap-5">
+            <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-ivory border-2 border-warmgray"></span> Territorio editorial</span>
+            <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-obsidian border-2 border-gold"></span> Sección interactiva · Participa</span>
             <span class="inline-flex items-center gap-2"><span class="w-5 border-t-2 border-dashed border-warmgray"></span> Ruta cultural</span>
-            <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-obsidian"></span> Núcleo: Carta de la Directora</span>
+            <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-gold"></span> Núcleo: Carta editorial</span>
           </div>
-          <span class="text-[10px] font-display uppercase tracking-[0.16em] text-warmgray">
-            Prototipo local · Datos de demostración
+          <span class="text-[11px] font-display uppercase tracking-[0.16em] text-warmgray">
+            Anuario CTO 2026
           </span>
         </div>
       </div>
 
-      <!-- Acceso rápido en lista (muy útil en móvil) -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <button type="button" data-open="carta" class="quick-nav-btn text-left p-3.5 rounded-xl border border-champagne bg-white/60 hover:border-gold hover:bg-white transition-all cursor-pointer">
-          <span class="block text-[9px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Núcleo</span>
-          <span class="block text-xs font-display font-bold mt-0.5 text-obsidian">Carta de la Directora</span>
+      <!-- Acceso rápido en lista -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <button type="button" data-open="carta" class="quick-nav-btn text-left p-4 rounded-xl border border-champagne bg-white/70 hover:border-gold hover:bg-white transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Núcleo</span>
+          <span class="block text-sm font-display font-bold mt-1 text-obsidian">Carta editorial</span>
         </button>
-        <button type="button" data-open="grandes-logros" class="quick-nav-btn text-left p-3.5 rounded-xl border border-champagne bg-white/60 hover:border-gold hover:bg-white transition-all cursor-pointer">
-          <span class="block text-[9px] font-display font-semibold tracking-[0.18em] uppercase text-gold">II · Territorio</span>
-          <span class="block text-xs font-display font-bold mt-0.5 text-obsidian">Grandes Logros</span>
+        <button type="button" data-open="grandes-logros" class="quick-nav-btn text-left p-4 rounded-xl border border-champagne bg-white/70 hover:border-gold hover:bg-white transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Territorio</span>
+          <span class="block text-sm font-display font-bold mt-1 text-obsidian">Grandes Logros</span>
         </button>
-        <button type="button" data-open="aprendizajes" class="quick-nav-btn text-left p-3.5 rounded-xl border border-champagne bg-white/60 hover:border-gold hover:bg-white transition-all cursor-pointer">
-          <span class="block text-[9px] font-display font-semibold tracking-[0.18em] uppercase text-gold">III · Territorio</span>
-          <span class="block text-xs font-display font-bold mt-0.5 text-obsidian">Aprendizajes</span>
+        <button type="button" data-open="aprendizajes" class="quick-nav-btn text-left p-4 rounded-xl border border-champagne bg-white/70 hover:border-gold hover:bg-white transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Territorio</span>
+          <span class="block text-sm font-display font-bold mt-1 text-obsidian">Aprendizajes</span>
         </button>
-        <button type="button" data-open="nuestra-gente" class="quick-nav-btn text-left p-3.5 rounded-xl border border-champagne bg-white/60 hover:border-gold hover:bg-white transition-all cursor-pointer">
-          <span class="block text-[9px] font-display font-semibold tracking-[0.18em] uppercase text-gold">IV · Territorio</span>
-          <span class="block text-xs font-display font-bold mt-0.5 text-obsidian">Nuestra Gente</span>
+        <button type="button" data-open="nuestra-gente" class="quick-nav-btn text-left p-4 rounded-xl border border-champagne bg-white/70 hover:border-gold hover:bg-white transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Tripulación</span>
+          <span class="block text-sm font-display font-bold mt-1 text-obsidian">Nuestra Gente</span>
         </button>
-        <button type="button" data-open="lo-que-sigue" class="quick-nav-btn text-left p-3.5 rounded-xl border border-champagne bg-white/60 hover:border-gold hover:bg-white transition-all cursor-pointer">
-          <span class="block text-[9px] font-display font-semibold tracking-[0.18em] uppercase text-gold">V · Horizonte</span>
-          <span class="block text-xs font-display font-bold mt-0.5 text-obsidian">Lo que sigue</span>
+        <button type="button" data-open="lo-que-sigue" class="quick-nav-btn text-left p-4 rounded-xl border border-champagne bg-white/70 hover:border-gold hover:bg-white transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Horizonte</span>
+          <span class="block text-sm font-display font-bold mt-1 text-obsidian">Lo que sigue</span>
         </button>
-        <button type="button" data-open="reconocimientos" class="quick-nav-btn text-left p-3.5 rounded-xl border border-gold/50 bg-champagne/25 hover:border-gold hover:bg-champagne/45 transition-all cursor-pointer">
-          <span class="block text-[9px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Nueva · Interactiva</span>
-          <span class="block text-xs font-display font-bold mt-0.5 text-obsidian">Reconocimientos</span>
+        <button type="button" data-open="libros" class="quick-nav-btn text-left p-4 rounded-xl border border-champagne bg-white/70 hover:border-gold hover:bg-white transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Biblioteca</span>
+          <span class="block text-sm font-display font-bold mt-1 text-obsidian">Recomendaciones de libros</span>
         </button>
-        <button type="button" data-open="premios-cto" class="quick-nav-btn text-left p-3.5 rounded-xl border border-gold bg-obsidian text-ivory hover:bg-obsidian/90 transition-all cursor-pointer">
-          <span class="block text-[9px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Nueva · Votación</span>
-          <span class="block text-xs font-display font-bold mt-0.5">Premios CTO</span>
+        <button type="button" data-open="reconocimientos" class="quick-nav-btn text-left p-4 rounded-xl border border-gold bg-obsidian text-ivory hover:bg-obsidian/90 transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">✦ Participa</span>
+          <span class="block text-sm font-display font-bold mt-1">Reconocimientos</span>
         </button>
-        <button type="button" data-open="anecdotario" class="quick-nav-btn text-left p-3.5 rounded-xl border border-gold/50 bg-champagne/25 hover:border-gold hover:bg-champagne/45 transition-all cursor-pointer">
-          <span class="block text-[9px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Nueva · Bitácora</span>
-          <span class="block text-xs font-display font-bold mt-0.5 text-obsidian">Anecdotario</span>
+        <button type="button" data-open="premios-cto" class="quick-nav-btn text-left p-4 rounded-xl border border-gold bg-obsidian text-ivory hover:bg-obsidian/90 transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">✦ Participa</span>
+          <span class="block text-sm font-display font-bold mt-1">Premios CTO</span>
+        </button>
+        <button type="button" data-open="anecdotario" class="quick-nav-btn text-left p-4 rounded-xl border border-gold bg-obsidian text-ivory hover:bg-obsidian/90 transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">✦ Participa</span>
+          <span class="block text-sm font-display font-bold mt-1">Anecdotario</span>
+        </button>
+        <button type="button" data-open="ganadores-cto" class="quick-nav-btn text-left p-4 rounded-xl border border-gold/60 bg-gold/15 text-obsidian hover:bg-gold/30 transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Gala</span>
+          <span class="block text-sm font-display font-bold mt-1">Ganadores CTO</span>
         </button>
       </div>
     </main>
@@ -600,7 +661,6 @@
          ======================================================== -->
     <div id="section-modal" class="view-layer view-hidden fixed inset-0 z-40 bg-obsidian/60 backdrop-blur-sm flex items-center justify-center p-0 sm:p-6 overflow-hidden">
       <div id="section-panel" class="section-panel w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-5xl sm:rounded-2xl overflow-y-auto shadow-2xl flex flex-col">
-        <!-- Barra sticky dentro del panel -->
         <div id="panel-topbar" class="sticky top-0 z-20 flex items-center justify-between px-5 sm:px-8 py-4 border-b">
           <button id="btn-back-map" type="button" class="inline-flex items-center gap-2 text-xs font-display font-semibold tracking-[0.16em] uppercase cursor-pointer transition-colors">
             <span>← Volver al Atlas</span>
@@ -608,10 +668,8 @@
           <span id="panel-badge" class="text-[10px] font-display font-semibold tracking-[0.22em] uppercase px-3 py-1 rounded-full border"></span>
         </div>
 
-        <!-- Contenido dinámico inyectado aquí -->
         <div id="panel-content" class="flex-1 px-6 sm:px-10 py-8 sm:py-10"></div>
 
-        <!-- Pie de navegación dentro de la sección -->
         <div id="panel-footer" class="px-6 sm:px-10 py-5 border-t flex items-center justify-between gap-4">
           <button id="btn-panel-prev" type="button" class="text-xs font-display font-semibold tracking-[0.14em] uppercase cursor-pointer">← Anterior</button>
           <button id="btn-panel-next" type="button" class="text-xs font-display font-semibold tracking-[0.14em] uppercase cursor-pointer">Siguiente →</button>
@@ -620,12 +678,12 @@
     </div>
   </div>
 
-  <!-- Notificación sutil (toast) para reemplazar alert() -->
+  <!-- Notificación sutil (toast) -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-sm rounded-xl bg-obsidian text-ivory border border-gold px-5 py-3.5 shadow-2xl text-xs font-medium"></div>
 
   <script>
     /* ============================================================
-       DATOS DE DEMOSTRACIÓN Y ESTRUCTURA DE TERRITORIOS
+       ESTRUCTURA DE TERRITORIOS
        ============================================================ */
     const territoriesOrder = [
       'carta',
@@ -633,6 +691,7 @@
       'aprendizajes',
       'nuestra-gente',
       'lo-que-sigue',
+      'libros',
       'reconocimientos',
       'premios-cto',
       'ganadores-cto',
@@ -643,72 +702,77 @@
       'carta': {
         badge: 'Puerto de Rumbo',
         kicker: 'Núcleo · Apertura',
-        title: 'Carta de la Directora',
-        desc: 'Mensaje institucional de apertura que marca el rumbo, la unidad y la transformación del equipo en 2026.',
+        title: 'Carta editorial',
+        desc: 'Mensaje de apertura que marca el rumbo, la unidad y la transformación de nuestra área en 2026.',
         theme: 'light'
       },
       'grandes-logros': {
-        badge: 'II · Grandes Logros',
+        badge: 'Grandes Logros',
         kicker: 'Cordillera · Gestión',
         title: 'Grandes Logros',
-        desc: 'Hitos estratégicos, cultura en acción y la evolución del rol de nuestra área.',
+        desc: 'Hitos estratégicos y evolución de nuestro camino durante el año.',
         theme: 'light'
       },
       'aprendizajes': {
-        badge: 'III · Aprendizajes',
+        badge: 'Aprendizajes',
         kicker: 'Valle · Reflexión',
         title: 'Aprendizajes',
-        desc: 'Lo que no salió como esperábamos y las lecciones que nos fortalecieron como equipo.',
+        desc: 'Lo que nos dejó huella y las lecciones que nos fortalecieron como equipo.',
         theme: 'light'
       },
       'nuestra-gente': {
-        badge: 'IV · Nuestra Gente',
-        kicker: 'Archipiélago · Equipo',
+        badge: 'Nuestra Gente',
+        kicker: 'Tripulación · Flota CTO',
         title: 'Nuestra Gente',
-        desc: 'Los que llegaron y los que fueron promovidos durante el año.',
+        desc: 'Los que llegaron, quienes mantuvieron la flota y una huella imborrable.',
         theme: 'light'
       },
       'lo-que-sigue': {
-        badge: 'V · Lo que sigue',
+        badge: 'Lo que sigue',
         kicker: 'Horizonte · Futuro',
         title: 'Lo que sigue',
-        desc: 'Proyección hacia adelante conectada con nuestra filosofía y modelo de gestión.',
+        desc: 'Ocho frentes estratégicos que guiarán nuestra travesía hacia el próximo año.',
+        theme: 'light'
+      },
+      'libros': {
+        badge: 'Biblioteca del Navío',
+        kicker: 'Recomendaciones · Lecturas',
+        title: 'Recomendaciones de libros',
+        desc: 'Títulos que inspiran nuestra visión, criterio y transformación.',
         theme: 'light'
       },
       'reconocimientos': {
-        badge: 'Nueva Sección · Prototipo',
-        kicker: 'Faro · Participación',
+        badge: '✦ Participa · Muro',
+        kicker: 'Faro · Interactivo',
         title: 'Reconocimientos',
-        desc: 'Muro interactivo donde los formadores reconocen aportaciones, cualidades y acciones del equipo.',
+        desc: 'Espacio para reconocer aportaciones, cualidades y acciones del equipo.',
         theme: 'light'
       },
       'premios-cto': {
-        badge: 'Nueva Sección · Gala',
+        badge: '✦ Participa · Gala',
         kicker: 'Cabo · Votación',
         title: 'Premios CTO',
-        desc: 'Premiación interna con categorías humorísticas, votación única y revelación animada.',
+        desc: 'Premiación interna con 22 categorías, votación única y revelación en vivo.',
         theme: 'dark'
       },
       'ganadores-cto': {
         badge: 'Gala en Vivo · Resultados',
         kicker: 'Cabo · Revelación',
         title: 'Ganadores CTO 2026',
-        desc: 'Revelación categoría por categoría de los resultados registrados en Firestore.',
+        desc: 'Revelación categoría por categoría de los resultados registrados.',
         theme: 'dark'
       },
       'anecdotario': {
-        badge: 'Nueva Sección · Bitácora',
+        badge: '✦ Participa · Bitácora',
         kicker: 'Cuaderno de Rutas',
         title: 'Anecdotario',
-        desc: 'Colección colectiva de historias divertidas y memorables del año.',
+        desc: 'Historias memorables y palabras célebres de nuestra tripulación.',
         theme: 'light'
       }
     };
 
-    // Estado en memoria del prototipo local
     const state = {
       activeSection: null,
-      tourIndex: -1,
       recognitions: [
         {
           from: 'Dirección de Cultura',
@@ -716,59 +780,71 @@
           message: 'Gracias por sostener la transformación con rigor, cercanía y valentía en cada intervención durante el año.'
         },
         {
-          from: 'Formador de Equipo (Ejemplo)',
-          to: 'Integrante Destacado',
-          message: 'Tu capacidad para traducir retos complejos en acuerdos claros hizo la diferencia en las sesiones con las unidades.'
+          from: 'Equipo de Cultura',
+          to: 'Tripulación CTO',
+          message: 'Su capacidad para traducir retos complejos en acuerdos claros hizo la diferencia en cada unidad.'
         },
         {
-          from: 'Formador de Equipo (Ejemplo)',
+          from: 'Formación',
           to: 'Equipo de Implementación',
           message: 'Por mantener la calma, el sentido del humor y la calidad impecable incluso en los cierres más intensos.'
         }
       ],
       anecdotes: [
         {
-          author: 'Ejemplo · Equipo CTO',
+          author: 'Equipo CTO',
           title: 'El micrófono fantasma',
           story: 'Cuando todo el panel estaba listo para empezar la grabación y descubrimos que el audio llevaba cinco minutos en silencio… y aun así sacamos el “cómo sí” en tiempo récord.',
           tag: 'Detrás de cámaras'
         },
         {
-          author: 'Ejemplo · Equipo CTO',
+          author: 'Equipo CTO',
           title: 'La ruta del café eterno',
           story: 'Ese taller de viernes donde juramos que terminábamos a las 2:00 p. m. y terminamos armando el plan estratégico completo alrededor de la cafetera.',
           tag: 'Vida de equipo'
         }
       ],
-      // Premios CTO (categorías de ejemplo humorísticas)
-      awards: [
+      aidaMessages: [
         {
-          id: 'cat-1',
-          title: 'Premio “Yo tengo un archivo para eso”',
-          subtitle: 'Para quien siempre encuentra la versión final_v3_definitiva en menos de diez segundos.',
-          nominees: ['Nominado A (Ejemplo)', 'Nominado B (Ejemplo)', 'Nominado C (Ejemplo)'],
-          votes: [4, 7, 5]
-        },
-        {
-          id: 'cat-2',
-          title: 'Premio “El Cómo Sí Oficial”',
-          subtitle: 'Capacidad sobrehumana para resolver imprevistos antes de que alguien note el problema.',
-          nominees: ['Nominado D (Ejemplo)', 'Nominado E (Ejemplo)', 'Nominado F (Ejemplo)'],
-          votes: [8, 3, 6]
-        },
-        {
-          id: 'cat-3',
-          title: 'Premio “Estrella del Reflector”',
-          subtitle: 'Quien pasó más horas frente a cámara que en su propio escritorio este año.',
-          nominees: ['Nominado G (Ejemplo)', 'Nominado H (Ejemplo)', 'Nominado I (Ejemplo)'],
-          votes: [2, 9, 4]
+          from: 'Toda la flota CTO',
+          message: 'Gracias por tu luz, tu calidez y por haber sido faro en tantas travesías. Tu huella queda para siempre en este puerto.'
         }
       ],
-      userVotes: {}, // { catId: nomineeIndex }
-      awardsRevealed: false,
+      awards: [],
       awardResultsData: null,
       revealedCategories: {}
     };
+
+    /* ============================================================
+       NOMINADOS DE LAS 22 CATEGORÍAS DE PREMIOS CTO
+       ============================================================ */
+    const ctoAwardsCatalog = [
+      { id: 'el-mas-adicto-a-la-ia', title: 'El más adicto a la IA', nominees: ['Luci', 'Dani Moreno', 'Erick'] },
+      { id: 'el-que-tiene-juntitis', title: 'El que tiene juntitis', nominees: ['Luci', 'Dani Moreno', 'María Mora'] },
+      { id: 'el-mas-fashion-icon', title: 'El más fashion icon', nominees: ['Regina', 'Sofi', 'Sasha', 'Fer Tavarez', 'Erick'] },
+      { id: 'el-mas-tecnologico', title: 'El más tecnológico', nominees: ['Luis Fe', 'Charlie', 'Richie', 'Samuel'] },
+      { id: 'el-mas-fifas', title: 'El más fifas', nominees: ['Luci', 'Dani Moreno', 'Richie', 'Juanpa'] },
+      { id: 'la-girly-pop-del-ano', title: 'La girly pop del año', nominees: ['Mich', 'Richie', 'Nicole', 'Sasha', 'Dani González'] },
+      { id: 'la-top-model-del-ano', title: 'La top model del año', nominees: ['Diana Carolina', 'Diane Caroline', 'Diana Botero', 'Caro Silva'] },
+      { id: 'la-duena-de-los-tacones', title: 'La dueña de los tacones', nominees: ['María Mora', 'Ale Rafael', 'Dani Moreno'] },
+      { id: 'el-deportista-del-ano', title: 'El deportista del año', nominees: ['María Mora', 'Poli', 'Juanpa', 'Natanael', 'Nicole'] },
+      { id: 'la-risa-mas-contagiosa', title: 'La risa más contagiosa', nominees: ['Mayra', 'Sofi', 'Dani Moreno', 'Diane Caroline', 'Ale Rafael'] },
+      { id: 'el-comediante-del-ano', title: 'El comediante del año', nominees: ['Toño', 'Dani Moreno', 'Kevin', 'Diana Carolina'] },
+      { id: 'el-mas-intrepido', title: 'El más intrépido', nominees: ['Luci', 'Carlos Guerra', 'Kevin'] },
+      { id: 'palabra-dominguera-del-ano', title: 'Palabra dominguera del año', nominees: ['Luis Fe (Completitud – agendamiento – replicación)', 'Toño (resumidor – hacido)', 'Erick (reflejeo)', 'Dani Moreno (apoyativo – implementamiento)'] },
+      { id: 'el-mas-lector', title: 'El más lector', nominees: ['Luci', 'Dani González', 'Mich'] },
+      { id: 'el-proveedor-de-stickers-del-ano', title: 'El proveedor de stickers del año', nominees: ['Regina', 'Samuel', 'Ana Gabriela', 'Toño'] },
+      { id: 'la-pareja-mas-dispareja', title: 'La pareja más dispareja', nominees: ['Sofi y Erick', 'Dani y Luis Fe', 'Caro y Luis Fe', 'Luci y Adizes', 'Richie y Juanpa'] },
+      { id: 'la-muletilla-del-ano', title: 'La muletilla del año', nominees: ['Luis Fe ("me lo llevo")'] },
+      { id: 'el-artista-del-ano', title: 'El artista del año', nominees: ['Mau', 'Erick', 'Fer Tavarez', 'Toño'] },
+      { id: 'el-mas-p', title: 'El más P', nominees: ['Enrique', 'Dani Moreno', 'María Mora', 'Toño', 'Juanpa'] },
+      { id: 'el-mas-a', title: 'El más A', nominees: ['Mich', 'Nicole', 'Sasha', 'Richie'] },
+      { id: 'el-mas-e', title: 'El más E', nominees: ['Luci', 'Charlie', 'Dani Moreno', 'Erick'] },
+      { id: 'el-mas-i', title: 'El más I', nominees: ['Charlie', 'Luis Fe'] }
+    ];
+
+    const ctoNomineesByCategory = {};
+    ctoAwardsCatalog.forEach(c => { ctoNomineesByCategory[c.id] = c.nominees; });
 
     /* ============================================================
        UTILIDADES UI
@@ -913,12 +989,12 @@
         isDark ? 'border-gold/60 text-gold bg-gold/10' : 'border-gold/50 text-gold bg-white/60'
       }`;
 
-      // Inyectar contenido específico
       if (id === 'carta') renderCarta();
       else if (id === 'grandes-logros') renderGrandesLogros();
       else if (id === 'aprendizajes') renderAprendizajes();
       else if (id === 'nuestra-gente') renderNuestraGente();
       else if (id === 'lo-que-sigue') renderLoQueSigue();
+      else if (id === 'libros') renderLibros();
       else if (id === 'reconocimientos') renderReconocimientos();
       else if (id === 'premios-cto') renderPremiosCTO();
       else if (id === 'ganadores-cto') renderGanadoresCTO();
@@ -937,7 +1013,7 @@
       }, 280);
     }
 
-    // 1. CARTA EDITORIAL (PUERTO DE RUMBO)
+    // 1. CARTA EDITORIAL
     function renderCarta() {
       panelContent.innerHTML = `
         <div class="max-w-3xl mx-auto">
@@ -983,56 +1059,32 @@
 
     // 2. GRANDES LOGROS
     function renderGrandesLogros() {
-      const units = ['BIG', 'Afore', 'Seguros', 'Afiliación', 'baz entregas', 'Préstamos y cobranza', 'Canales de cobranza', 'GS Motos', 'Capital humano'];
       panelContent.innerHTML = `
-        <div class="space-y-10">
+        <div class="space-y-8">
           <div>
-            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Cordillera · II. Grandes Logros</p>
+            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Cordillera · Grandes Logros</p>
             <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Hitos estratégicos y evolución</h2>
-            <p class="text-sm text-obsidian/75 mt-3 max-w-2xl">Conservando la estructura del Anuario 2025: pasos decisivos que fortalecieron nuestra estructura, nuestro rol estratégico y nuestra influencia en las unidades.</p>
+            <p class="text-sm text-obsidian/75 mt-3 max-w-2xl">
+              Un espacio dedicado a celebrar los momentos que impulsaron nuestro impacto, fortalecieron nuestra estructura y elevaron el vuelo de la flota.
+            </p>
           </div>
 
           <div class="grid md:grid-cols-2 gap-6">
-            <div class="editorial-frame rounded-2xl bg-white/80 p-6">
-              <span class="text-[10px] font-display font-bold tracking-[0.2em] uppercase text-gold">Hito 01</span>
-              <h3 class="font-display text-xl font-bold mt-2">Nueva estructura autorizada</h3>
-              <p class="text-sm text-obsidian/80 mt-3 leading-relaxed">Reorganización y definición de funciones para acompañar el cambio de estrategia e impulsar el éxito de todas las unidades del Grupo.</p>
+            <div class="editorial-frame rounded-2xl bg-white/80 p-8 flex flex-col items-center justify-center text-center min-h-[210px] space-y-3">
+              <span class="text-gold text-2xl">✦</span>
+              <h3 class="font-display text-base font-bold text-obsidian">Galería de hitos</h3>
+              <p class="text-xs font-display uppercase tracking-[0.2em] text-warmgray">Próximamente · En construcción con la tripulación</p>
             </div>
-            <div class="editorial-frame rounded-2xl bg-white/80 p-6">
-              <span class="text-[10px] font-display font-bold tracking-[0.2em] uppercase text-gold">Hito 02</span>
-              <h3 class="font-display text-xl font-bold mt-2">Creación del sistema MGAD</h3>
-              <p class="text-sm text-obsidian/80 mt-3 leading-relaxed">Plataforma clave para integrar, construir y difundir los modelos de gestión de la organización, asegurando la adopción del MGAD.</p>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-obsidian text-ivory p-6 sm:p-8 border border-gold/40">
-            <span class="text-[10px] font-display font-bold tracking-[0.22em] uppercase text-gold">Intervenciones clave en las unidades</span>
-            <div class="flex flex-wrap gap-2.5 mt-4">
-              ${units.map(u => `<span class="px-3.5 py-1.5 rounded-full border border-gold/40 text-xs font-display tracking-wide text-ivory">${u}</span>`).join('')}
+            <div class="editorial-frame rounded-2xl bg-white/80 p-8 flex flex-col items-center justify-center text-center min-h-[210px] space-y-3">
+              <span class="text-gold text-2xl">✦</span>
+              <h3 class="font-display text-base font-bold text-obsidian">Testimonios y recuerdos</h3>
+              <p class="text-xs font-display uppercase tracking-[0.2em] text-warmgray">Próximamente · En construcción con la tripulación</p>
             </div>
           </div>
 
-          <div class="grid md:grid-cols-2 gap-6">
-            <div class="rounded-2xl border border-champagne bg-white/75 p-6">
-              <h3 class="font-display text-lg font-bold text-obsidian">Cultura en acción</h3>
-              <ul class="mt-3 space-y-2 text-sm text-obsidian/80">
-                <li>• Comité de alineación cultural</li>
-                <li>• Alineación estratégica en capital humano</li>
-                <li>• Narrativa: <em>Por qué somos como somos</em></li>
-              </ul>
-            </div>
-            <div class="rounded-2xl border border-champagne bg-white/75 p-6">
-              <h3 class="font-display text-lg font-bold text-obsidian">Evolución del rol del área</h3>
-              <ul class="mt-3 space-y-2 text-sm text-obsidian/80">
-                <li>• Del diseño a la transformación</li>
-                <li>• De consultores a guardianes de la cultura</li>
-                <li>• Mayor posicionamiento e influencia</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-dashed border-warmgray bg-champagne/25 p-6 text-center text-xs text-obsidian/65 font-display uppercase tracking-widest">
-            Espacio modular reservado para galería fotográfica de Grandes Logros
+          <div class="rounded-2xl border border-dashed border-gold/50 bg-champagne/25 p-10 text-center space-y-2">
+            <p class="font-display text-xs font-bold uppercase tracking-[0.22em] text-gold">Memorias visuales</p>
+            <p class="text-sm text-obsidian/70">Próximamente · En construcción con la tripulación</p>
           </div>
         </div>
       `;
@@ -1043,121 +1095,292 @@
       panelContent.innerHTML = `
         <div class="space-y-8">
           <div>
-            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Valle · III. Aprendizajes</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Lo que nos dejó huella</h2>
+            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Valle · Aprendizajes</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Lo que nos dejó huella · Lo que aprendimos de verdad</h2>
+            <p class="text-sm text-obsidian/75 mt-3 max-w-2xl">
+              Las travesías más retadoras son las que mejor nos enseñan a leer la brújula y a navegar unidos.
+            </p>
           </div>
 
           <div class="grid md:grid-cols-2 gap-6">
-            <div class="editorial-frame rounded-2xl bg-white/80 p-6 sm:p-7">
-              <span class="text-[10px] font-display font-bold tracking-[0.2em] uppercase text-warmgray">Reflexión honesta</span>
-              <h3 class="font-display text-xl font-bold mt-2">Lo que no salió como esperábamos</h3>
-              <ul class="mt-4 space-y-3 text-sm text-obsidian/80">
-                <li><strong>• Planeación presupuestal</strong></li>
-                <li><strong>• Proyectos y entregables abandonados:</strong> Modelos de gestión de los responsables de unidades; newsletter, glosario, manual de identidad; syndags de lealtad.</li>
-                <li><strong>• Cobertura de vacantes en el equipo</strong></li>
-              </ul>
+            <div class="editorial-frame rounded-2xl bg-white/80 p-8 flex flex-col items-center justify-center text-center min-h-[210px] space-y-3">
+              <span class="text-gold text-2xl">✦</span>
+              <h3 class="font-display text-base font-bold text-obsidian">Reflexiones de la tripulación</h3>
+              <p class="text-xs font-display uppercase tracking-[0.2em] text-warmgray">Próximamente · En construcción con la tripulación</p>
             </div>
-            <div class="editorial-frame rounded-2xl bg-obsidian text-ivory p-6 sm:p-7 border-gold/40">
-              <span class="text-[10px] font-display font-bold tracking-[0.2em] uppercase text-gold">Crecimiento real</span>
-              <h3 class="font-display text-xl font-bold mt-2">Lo que aprendimos (de verdad)</h3>
-              <ul class="mt-4 space-y-3 text-sm text-ivory/85">
-                <li><strong>• Sobre la cultura:</strong> La cultura es responsabilidad de TODOS.</li>
-                <li><strong>• Sobre la organización:</strong> Grupo Salinas está bajo ataque; debemos defenderlo.</li>
-                <li><strong>• Sobre nosotros como equipo:</strong> Diagnosticar de forma integral, conocer al cliente y a las unidades, dominar el modelo de gestión, dar seguimiento puntual, trabajar como frente común y mantener comunicación clara y transparente.</li>
-              </ul>
+            <div class="editorial-frame rounded-2xl bg-obsidian text-ivory p-8 flex flex-col items-center justify-center text-center min-h-[210px] space-y-3 border-gold/40">
+              <span class="text-gold text-2xl">✦</span>
+              <h3 class="font-display text-base font-bold text-gold">Postales de aprendizaje</h3>
+              <p class="text-xs font-display uppercase tracking-[0.2em] text-warmgray">Próximamente · En construcción con la tripulación</p>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-dashed border-warmgray bg-champagne/25 p-6 text-center text-xs text-obsidian/65 font-display uppercase tracking-widest">
-            Espacio modular para fotografías y testimonios de Aprendizajes
+          <div class="rounded-2xl border border-dashed border-gold/50 bg-champagne/25 p-10 text-center space-y-2">
+            <p class="font-display text-xs font-bold uppercase tracking-[0.22em] text-gold">Bitácora compartida</p>
+            <p class="text-sm text-obsidian/70">Próximamente · En construcción con la tripulación</p>
           </div>
         </div>
       `;
     }
 
-    // 4. NUESTRA GENTE
+    // 4. NUESTRA GENTE (ESTILO NAVÍO)
+    function renderCrewCard(person, dark = false) {
+      return `
+        <article class="rounded-2xl border ${dark ? 'border-gold/40 bg-obsidian text-ivory' : 'border-champagne bg-white/85 text-obsidian'} p-5 flex flex-col items-center text-center gap-3 shadow-sm">
+          <div class="w-20 h-20 rounded-full ${dark ? 'bg-gold/15 border-gold/50' : 'bg-champagne/40 border-warmgray/70'} border border-dashed flex items-center justify-center shrink-0">
+            <span class="text-[9px] font-display uppercase tracking-wider ${dark ? 'text-gold' : 'text-obsidian/55'}">Retrato</span>
+          </div>
+          <div class="space-y-1">
+            <h4 class="font-display text-sm font-bold leading-snug ${dark ? 'text-gold' : 'text-obsidian'}">${escapeHTML(person.name)}</h4>
+            <p class="text-[11px] font-display font-semibold tracking-wide ${dark ? 'text-champagne' : 'text-gold'}">${escapeHTML(person.rank)}</p>
+          </div>
+          <p class="text-xs italic leading-relaxed ${dark ? 'text-warmgray' : 'text-obsidian/75'}">“${escapeHTML(person.quote)}”</p>
+        </article>
+      `;
+    }
+
     function renderNuestraGente() {
-      const llegaron = ['Michell Villaseñor', 'Daniel Hernández', 'Adrián Noriega', 'Emilio Carbajal'];
-      const promovidos = ['José Antonio Dávila', 'María Mora', 'Regina Morfin', 'Carlos Guerra', 'Marcela Sarro', 'Erick Quiroz'];
+      const cadetes = [
+        { name: 'María Fernanda Tavarez Grajeda', rank: 'Cadete de Rumbo Fijo · Cultura', quote: 'Subió a bordo con la brújula bien calibrada y cero miedo al oleaje.' },
+        { name: 'Iván Javier Martín Villanueva', rank: 'Cadete de Mando · Transformación', quote: 'Estrenando bitácora con rango de mando y la mira puesta en el atlas.' },
+        { name: 'Mauricio Zermeño Martín', rank: 'Cadete de Mando', quote: 'Se sumó al puente de navegación con criterio firme y listo para trazar ruta.' },
+        { name: 'Ricardo Morfín Navarrete', rank: 'Cadete Explorador · Transformación', quote: 'Donde otros ven mar abierto, él ya está buscando la siguiente isla.' },
+        { name: 'Daniela González De Santiago', rank: 'Cadete Cartógrafa · Transformación', quote: 'Trazando sus primeras líneas con pulso firme y buen ojo.' },
+        { name: 'José Luis Ibañez Policarpio', rank: 'Cadete Navegante · Gestión Org.', quote: 'Aprendió el nombre de las estrellas de la flota en tiempo récord.' },
+        { name: 'Ana Gabriela Ramírez Vergara', rank: 'Cadete Vigía · Gestión Org.', quote: 'Siempre atenta a lo que asoma antes de que toque cubierta.' },
+        { name: 'Sasha Ximena Sariñana Polania', rank: 'Cadete de Puerto Norte · Transformación EUA', quote: 'Llegó a sumar marea fresca y a conectar rutas hasta Estados Unidos.' },
+        { name: 'Natanael Manuel López', rank: 'Cadete Timonel · Gestión Org.', quote: 'Manos listas para tomar el giro cuando la ruta lo pide.' }
+      ];
+
+      const almirante = [
+        { name: 'Lucila Galán Alcántara', rank: 'Almirante de la Flota', quote: 'La que lee el atlas entero y mantiene el rumbo aun cuando el cielo cambia.' }
+      ];
+
+      const capitanes = [
+        { name: 'José Antonio Dávila Ortiz', rank: 'Capitán de Navío · Transformación', quote: 'Convierte la cultura de la flota en un faro que todos reconocen.' },
+        { name: 'Mayra Daniela Moreno Osornio', rank: 'Capitán de Navío · Rutas Internacionales', quote: 'Señala el norte exacto en cada país donde toca echar ancla.' },
+        { name: 'María del Carmen Mora Dosal', rank: 'Capitán de Navío · Transformación Org.', quote: 'Cuida que cada cambio encuentre puerto seguro en la organización.' },
+        { name: 'Luis Felipe León Ramos', rank: 'Capitán de Navío · Gestión Organizacional', quote: 'Redibuja la estructura del mapa sin perder de vista a la tripulación.' }
+      ];
+
+      const tenientes = [
+        { name: 'Erick Antonio Quiroz González', rank: 'Teniente de Navío · Cultura', quote: 'Mantiene vivo el pulso y el espíritu de toda la cubierta.' },
+        { name: 'Carlos Guerra Pineda', rank: 'Teniente de Navío · Rutas de EUA', quote: 'Calcula la corriente del norte antes de que el barco sienta el golpe.' },
+        { name: 'Diana Carolina Botero Silva', rank: 'Teniente de Fragata · Transformación Org.', quote: 'Traduce la visión en acciones claras para que la flota avance junta.' },
+        { name: 'Alejandra Rafael Chacón', rank: 'Teniente de Fragata · Transformación', quote: 'El enlace que evita que cualquier señal se pierda en alta mar.' },
+        { name: 'Daniel Hernández Barajas', rank: 'Teniente de Fragata · Gestión Org.', quote: 'Traduce la estrategia en pasos claros antes de zarpar.' },
+        { name: 'Mayra Kahory Aguas Urrutia', rank: 'Teniente de Corbeta · Gestión Org.', quote: 'Toma el latido de la tripulación y lo convierte en acción.' },
+        { name: 'Adrián Noriega Díaz', rank: 'Teniente de Corbeta · Gestión Org.', quote: 'Nada se le escapa en el horizonte cuando toca afinar puntería.' },
+        { name: 'Samuel Ramos Pérez', rank: 'Teniente de Corbeta · Gestión Org.', quote: 'La potencia silenciosa que mantiene viva la sala de máquinas.' },
+        { name: 'Doménica Maureen Regina Morfín Monroy', rank: 'Teniente de Corbeta · Transformación Org.', quote: 'Aporta criterio de mando y precisión en cada tramo de la carta.' }
+      ];
+
+      const maestres = [
+        { name: 'Juan Pablo González Alejandre', rank: 'Primer Maestre de Maniobras', quote: 'Resuelve el nudo más difícil sin soltar el ritmo de cubierta.' },
+        { name: 'Fernanda Michell Villaseñor Ortega', rank: 'Maestre de Comunicación y Vela', quote: 'Hace que el mensaje llegue claro hasta el último mástil.' },
+        { name: 'Enrique César Sosa Manzur', rank: 'Timonel de Estrategia', quote: 'Alinea el detalle fino con la gran ruta del norte.' },
+        { name: 'Nicole Irene Elizalde Balderas', rank: 'Cartógrafa de Detalle', quote: 'Donde hay un matiz escondido, ella ya lo puso en el mapa.' },
+        { name: 'Kevin Uriel Reyeros Cervantes', rank: 'Navegante de Ejecución', quote: 'Convierte cada coordenada pendiente en milla recorrida.' },
+        { name: 'Sofía Fernández De La Torre', rank: 'Maestre de Brújula y Conexión', quote: 'Une puntos distantes del mapa con calidez y oficio.' }
+      ];
+
       panelContent.innerHTML = `
-        <div class="space-y-10">
+        <div class="space-y-12">
           <div>
-            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Archipiélago · IV. Nuestra Gente</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Quienes hicieron posible el año</h2>
-            <p class="text-xs text-warmgray mt-2">Nota: Se conserva únicamente “Los que llegaron” y “Los que fueron promovidos”.</p>
+            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Tripulación · Nuestra Gente</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">La tripulación de nuestra flota</h2>
+            <p class="text-sm text-obsidian/75 mt-2">Cada rol, cada rango y cada talento hacen posible que el navío mantenga el rumbo.</p>
           </div>
 
-          <div>
-            <h3 class="font-display text-lg font-bold tracking-wide uppercase border-b border-champagne pb-2 mb-5">Los que llegaron</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              ${llegaron.map(name => `
-                <div class="rounded-xl border border-champagne bg-white/80 p-4 text-center flex flex-col items-center">
-                  <div class="w-20 h-20 rounded-full bg-champagne/40 border border-dashed border-warmgray flex items-center justify-center mb-3">
-                    <span class="text-[9px] font-display uppercase text-obsidian/50">Retrato</span>
-                  </div>
-                  <p class="font-display text-xs font-bold text-obsidian">${name}</p>
-                  <p class="text-[10px] text-warmgray mt-1">Espacio para bio breve</p>
-                </div>
-              `).join('')}
+          <!-- 1. Los que llegaron -->
+          <section class="space-y-5">
+            <div class="border-b border-champagne pb-2">
+              <span class="text-[10px] font-display font-bold tracking-[0.22em] uppercase text-gold">Cadetes</span>
+              <h3 class="font-display text-2xl font-bold text-obsidian">Los que llegaron</h3>
             </div>
-          </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${cadetes.map(p => renderCrewCard(p, false)).join('')}
+            </div>
+          </section>
 
-          <div>
-            <h3 class="font-display text-lg font-bold tracking-wide uppercase border-b border-champagne pb-2 mb-5">Los que fueron promovidos</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-              ${promovidos.map(name => `
-                <div class="rounded-xl border border-gold/40 bg-obsidian text-ivory p-4 text-center flex flex-col items-center">
-                  <div class="w-16 h-16 rounded-full bg-gold/15 border border-gold/50 flex items-center justify-center mb-3">
-                    <span class="text-[9px] font-display uppercase text-gold">Foto</span>
-                  </div>
-                  <p class="font-display text-[11px] font-bold text-gold">${name}</p>
-                </div>
-              `).join('')}
+          <!-- 2. Los que mantuvieron la flota -->
+          <section class="space-y-8">
+            <div class="border-b border-champagne pb-2">
+              <span class="text-[10px] font-display font-bold tracking-[0.22em] uppercase text-gold">Rangos de navegación</span>
+              <h3 class="font-display text-2xl font-bold text-obsidian">Los que mantuvieron la flota</h3>
             </div>
-          </div>
+
+            <div class="space-y-3">
+              <h4 class="font-display text-xs font-bold tracking-[0.2em] uppercase text-gold">Dirección General · Almirante</h4>
+              <div class="max-w-md mx-auto">
+                ${almirante.map(p => renderCrewCard(p, true)).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h4 class="font-display text-xs font-bold tracking-[0.2em] uppercase text-gold">Formadores · Capitanes</h4>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${capitanes.map(p => renderCrewCard(p, true)).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h4 class="font-display text-xs font-bold tracking-[0.2em] uppercase text-gold">Gerentes · Tenientes</h4>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${tenientes.map(p => renderCrewCard(p, false)).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h4 class="font-display text-xs font-bold tracking-[0.2em] uppercase text-gold">Consultores · Maestres / Marineros</h4>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${maestres.map(p => renderCrewCard(p, false)).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Huella Imborrable -->
+          <section class="rounded-2xl bg-obsidian text-ivory border border-gold p-6 sm:p-10 space-y-6">
+            <div class="text-center space-y-2">
+              <span class="text-[11px] font-display font-bold tracking-[0.28em] uppercase text-gold">✦ Huella Imborrable</span>
+              <div class="w-28 h-28 mx-auto rounded-full bg-gold/15 border-2 border-dashed border-gold/60 flex items-center justify-center my-4">
+                <span class="text-[10px] font-display uppercase tracking-widest text-gold">Retrato</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-gold">Aida Araceli Alvarado Araiza</h3>
+              <p class="text-xs sm:text-sm font-display font-semibold tracking-wider uppercase text-champagne">
+                Vicealmirante Honoraria · Faro Mayor de la Flota
+              </p>
+              <p class="text-sm sm:text-base italic text-ivory/90 max-w-2xl mx-auto pt-2">
+                “Su luz acompañó tantas travesías que, aunque baje a tierra, sigue guiando el puerto.”
+              </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto border-t border-gold/30 pt-6 text-center text-sm text-warmgray leading-relaxed">
+              Hay personas cuya presencia se convierte en brújula silenciosa para todo un equipo. Gracias por tu entrega, tu criterio y tu calidez en cada milla compartida. Este puerto siempre llevará tu nombre.
+            </div>
+
+            <!-- Cajita interactiva para dejarle mensajes -->
+            <div class="max-w-2xl mx-auto pt-4 space-y-4">
+              <form id="aida-form" class="rounded-xl border border-gold/40 bg-white/5 p-5 space-y-3">
+                <h4 class="font-display text-xs font-bold uppercase tracking-[0.18em] text-gold">Déjale un mensaje a Aida</h4>
+                <input id="aida-from" type="text" required placeholder="Tu nombre"
+                  class="w-full rounded-xl border border-gold/40 bg-obsidian px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold" />
+                <textarea id="aida-msg" rows="2" required placeholder="Escribe unas palabras para ella..."
+                  class="w-full rounded-xl border border-gold/40 bg-obsidian px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-gold"></textarea>
+                <button type="submit"
+                  class="px-5 py-2.5 rounded-full bg-gold text-obsidian font-display text-xs font-semibold tracking-[0.16em] uppercase hover:bg-champagne transition-colors cursor-pointer">
+                  Dejar mensaje
+                </button>
+              </form>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                ${state.aidaMessages.map(m => `
+                  <article class="rounded-xl border border-gold/25 bg-white/5 p-4 space-y-2">
+                    <p class="text-xs text-ivory/90 leading-relaxed">“${escapeHTML(m.message)}”</p>
+                    <p class="text-[10px] font-display font-semibold uppercase tracking-wider text-gold">— ${escapeHTML(m.from)}</p>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </section>
         </div>
       `;
+
+      document.getElementById('aida-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const from = document.getElementById('aida-from').value.trim();
+        const message = document.getElementById('aida-msg').value.trim();
+        if (!from || !message) return;
+        state.aidaMessages.unshift({ from, message });
+        renderNuestraGente();
+        showToast('¡Tu mensaje para Aida quedó guardado en el muro!');
+      });
     }
 
     // 5. LO QUE SIGUE
     function renderLoQueSigue() {
+      const topics = [
+        'Modelo global',
+        'Modelo de Gestión',
+        'Evolución de Rol',
+        'Calidad de Datos',
+        'IA',
+        'Ser estratégicos',
+        'Batalla cultural',
+        'Todos somos cultura'
+      ];
       panelContent.innerHTML = `
-        <div class="max-w-3xl mx-auto text-center space-y-6 py-6">
-          <p class="text-[11px] font-display font-semibold tracking-[0.28em] uppercase text-gold">Horizonte · V. Lo que sigue</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">El próximo tramo de nuestra ruta</h2>
-          <div class="w-16 h-[1.5px] bg-gold mx-auto"></div>
-          <p class="text-sm sm:text-base text-obsidian/75 leading-relaxed">
-            Este territorio permanece abierto para integrar las metas, prioridades y el cierre editorial de <strong>V. Lo que sigue</strong> en cuanto nos compartas el material definitivo.
-          </p>
-          <div class="editorial-frame rounded-2xl bg-white/80 p-8 mt-6">
-            <p class="text-xs font-display uppercase tracking-[0.2em] text-warmgray">Próxima integración</p>
-            <p class="text-sm text-obsidian/80 mt-2">Conectado directamente con el <strong>Navegador Cultural de Grupo Salinas</strong>: Filosofía y Gestión como una misma moneda.</p>
+        <div class="space-y-8">
+          <div>
+            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Horizonte · Lo que sigue</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Los ocho frentes de nuestra próxima travesía</h2>
+            <p class="text-sm text-obsidian/75 mt-2 max-w-2xl">
+              Rutas clave que guiarán nuestra evolución y nuestro impacto estratégico durante el próximo año.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${topics.map((topic, idx) => `
+              <article class="editorial-frame rounded-2xl bg-white/85 p-6 flex flex-col justify-between gap-4 min-h-[175px]">
+                <div class="space-y-2">
+                  <span class="text-[10px] font-display font-bold tracking-[0.2em] uppercase text-gold">0${idx + 1}</span>
+                  <h3 class="font-display text-lg font-bold text-obsidian leading-snug">${escapeHTML(topic)}</h3>
+                </div>
+                <p class="text-[10px] font-display uppercase tracking-[0.16em] text-warmgray border-t border-champagne pt-3">
+                  Próximamente · En construcción con la tripulación
+                </p>
+              </article>
+            `).join('')}
           </div>
         </div>
       `;
     }
 
-    // 6. RECONOCIMIENTOS (INTERACTIVA - MODO PROTOTIPO)
+    // 6. RECOMENDACIONES DE LIBROS
+    function renderLibros() {
+      panelContent.innerHTML = `
+        <div class="space-y-8">
+          <div>
+            <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Biblioteca del Navío · Lecturas</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Recomendaciones de libros</h2>
+            <p class="text-sm text-obsidian/75 mt-2 max-w-2xl">
+              Lecturas que han inspirado conversaciones, ideas y nuevas formas de mirar nuestro trabajo.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${[1, 2, 3].map(() => `
+              <article class="editorial-frame rounded-2xl bg-white/85 p-6 flex flex-col items-center text-center justify-center min-h-[220px] gap-3">
+                <span class="text-gold text-2xl">✦</span>
+                <h3 class="font-display text-sm font-bold text-obsidian">Título destacado</h3>
+                <p class="text-[11px] font-display uppercase tracking-[0.18em] text-warmgray">Próximamente · En construcción con la tripulación</p>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 7. RECONOCIMIENTOS
     function renderReconocimientos() {
       panelContent.innerHTML = `
         <div class="space-y-8">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Faro · Nueva Sección Interactiva</p>
+              <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Faro · Sección Interactiva</p>
               <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Muro de Reconocimientos</h2>
             </div>
-            <span class="text-[10px] font-display font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full bg-champagne/60 text-obsidian">
-              Modo prototipo local
+            <span class="text-[10px] font-display font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-obsidian text-gold border border-gold">
+              ✦ Participa
             </span>
           </div>
 
-          <!-- Formulario integrado -->
           <form id="rec-form" class="editorial-frame rounded-2xl bg-white/85 p-6 space-y-4">
             <h3 class="font-display text-sm font-bold uppercase tracking-wider text-obsidian">Escribir un reconocimiento</h3>
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-[11px] font-display font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Nombre de quien reconoce</label>
-                <input id="rec-from" type="text" required placeholder="Ej. Ana García (Formador)" class="w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm focus:outline-none focus:border-gold" />
+                <input id="rec-from" type="text" required placeholder="Ej. Ana García" class="w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm focus:outline-none focus:border-gold" />
               </div>
               <div>
                 <label class="block text-[11px] font-display font-semibold uppercase tracking-wider text-obsidian/70 mb-1.5">Para quién</label>
@@ -1169,11 +1392,10 @@
               <textarea id="rec-msg" rows="3" required placeholder="Destaca sus aportaciones, cualidades o acciones durante el año..." class="w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm focus:outline-none focus:border-gold"></textarea>
             </div>
             <button type="submit" class="px-6 py-3 rounded-full bg-obsidian text-ivory font-display text-xs font-semibold tracking-[0.18em] uppercase hover:bg-gold hover:text-obsidian transition-colors cursor-pointer">
-              Publicar en el muro (Demo)
+              Publicar en el muro
             </button>
           </form>
 
-          <!-- Muro de tarjetas -->
           <div id="rec-wall" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             ${state.recognitions.map(r => `
               <article class="rounded-2xl border border-champagne bg-white p-5 shadow-sm flex flex-col justify-between gap-4">
@@ -1198,39 +1420,21 @@
         if (!from || !to || !message) return;
         state.recognitions.unshift({ from, to, message });
         renderReconocimientos();
-        showToast('Reconocimiento agregado en modo prototipo local.');
+        showToast('Reconocimiento publicado en el muro.');
       });
     }
 
-    // 7. PREMIOS CTO (IDENTIDAD PROPIA EN NEGRO/DORADO/MARFIL)
-    const ctoNomineesByCategory = {
-      'el-mas-puntual': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-de-mejor-estilo': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-google-humano': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-adicto-a-la-ia': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mejor-imitador': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-rapido-en-responder': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-salvavidas-ultimo-minuto': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-dueno-microfono-apagado': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-fan-del-cafecito': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-experto-en-snacks': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-tetris-con-el-calendario': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-maestro-del-emoji': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-buena-onda': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-plot-twist-del-ano': ['Persona 1', 'Persona 2', 'Persona 3'],
-      'el-mas-alma-de-la-dinamica': ['Persona 1', 'Persona 2', 'Persona 3']
-    };
-
+    // 8. PREMIOS CTO (22 CATEGORÍAS)
     function renderPremiosCTO() {
       const fb = window.ctoFirebase;
-      const categories = (fb && fb.categories) ? fb.categories : state.awards;
+      const categories = (fb && fb.categories) ? fb.categories : ctoAwardsCatalog;
 
       panelContent.innerHTML = `
         <div class="space-y-8">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div class="text-center sm:text-left space-y-2">
               <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">
-                Gala Interna · 15 Categorías · Firestore
+                Gala Interna · 22 Categorías
               </p>
               <h2 class="font-display text-3xl font-bold text-ivory">Premios CTO 2026</h2>
               <p class="text-xs sm:text-sm text-warmgray max-w-2xl">
@@ -1256,9 +1460,9 @@
             </div>
           </div>
 
-          <div class="grid md:grid-cols-3 gap-5">
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             ${categories.map(cat => {
-              const nominees = ctoNomineesByCategory[cat.id] || ['Nominado 1', 'Nominado 2', 'Nominado 3'];
+              const nominees = ctoNomineesByCategory[cat.id] || cat.nominees || [];
               return `
                 <div class="rounded-2xl border border-gold/40 bg-[#0D0D0D] p-5 flex flex-col justify-between gap-4">
                   <h3 class="font-display text-sm font-bold text-gold">${escapeHTML(cat.title)}</h3>
@@ -1297,7 +1501,7 @@
           try {
             await window.ctoFirebase.submitAwardVote({ name, pin4, categoryId, nomineeIndex });
             btn.classList.add('border-gold', 'bg-gold/20', 'text-gold');
-            showToast('¡Voto guardado en Firestore!');
+            showToast('¡Voto registrado!');
           } catch (err) {
             btn.disabled = false;
             showToast(err.message || 'No se pudo guardar el voto.');
@@ -1312,13 +1516,13 @@
       }
     }
 
-    // 7B. GANADORES CTO (REVELACIÓN EN VIVO DESDE FIRESTORE)
+    // 8B. GANADORES CTO
     function computeAwardStandings(votesList) {
       const fb = window.ctoFirebase;
-      const categories = (fb && fb.categories) ? fb.categories : state.awards.map(a => ({ id: a.id, title: a.title }));
+      const categories = (fb && fb.categories) ? fb.categories : ctoAwardsCatalog;
 
       return categories.map(cat => {
-        const nominees = ctoNomineesByCategory[cat.id] || ['Nominado 1', 'Nominado 2', 'Nominado 3'];
+        const nominees = ctoNomineesByCategory[cat.id] || cat.nominees || [];
         const counts = nominees.map(() => 0);
 
         votesList.forEach(v => {
@@ -1327,7 +1531,7 @@
           }
         });
 
-        const maxVotes = Math.max(...counts);
+        const maxVotes = counts.length ? Math.max(...counts) : 0;
         const topIndices = counts
           .map((c, idx) => (c === maxVotes ? idx : -1))
           .filter(idx => idx !== -1);
@@ -1360,7 +1564,7 @@
               </p>
               <h2 class="font-display text-3xl font-bold text-ivory mt-1">Ganadores Premios CTO 2026</h2>
               <p class="text-xs sm:text-sm text-warmgray mt-1">
-                Destapa cada categoría en vivo o consulta los votos acumulados en Firestore.
+                Destapa cada categoría en vivo o consulta los votos acumulados.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
@@ -1375,9 +1579,9 @@
             </div>
           </div>
 
-          <div id="winners-grid" class="grid md:grid-cols-3 gap-5">
+          <div id="winners-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             <div class="md:col-span-3 rounded-2xl border border-gold/30 bg-[#0D0D0D] p-8 text-center text-xs text-warmgray font-display uppercase tracking-widest">
-              Cargando votos desde Firestore...
+              Cargando resultados...
             </div>
           </div>
         </div>
@@ -1390,7 +1594,7 @@
         if (!window.ctoFirebase || !window.ctoFirebase.fetchAwardResults) {
           grid.innerHTML = `
             <div class="md:col-span-3 rounded-2xl border border-gold/30 bg-[#0D0D0D] p-8 text-center text-xs text-warmgray">
-              Conectando con Firestore...
+              Conectando con la base de datos...
             </div>
           `;
           return;
@@ -1474,7 +1678,7 @@
           grid.innerHTML = `
             <div class="md:col-span-3 rounded-2xl border border-red-500/40 bg-[#180A0A] p-6 text-center space-y-2">
               <p class="font-display text-xs font-bold uppercase tracking-wider text-red-300">No se pudieron leer los votos</p>
-              <p class="text-xs text-warmgray">${escapeHTML(err.message || 'Revisa los permisos de lectura en Reglas de Firestore.')}</p>
+              <p class="text-xs text-warmgray">${escapeHTML(err.message || 'Verifica los permisos de lectura.')}</p>
             </div>
           `;
         }
@@ -1482,7 +1686,7 @@
 
       document.getElementById('btn-refresh-winners')?.addEventListener('click', () => {
         loadAndPaint(true);
-        showToast('Resultados actualizados desde Firestore.');
+        showToast('Resultados actualizados.');
       });
 
       document.getElementById('btn-reveal-all-winners')?.addEventListener('click', () => {
@@ -1502,17 +1706,23 @@
       }
     }
 
-    // 8. ANECDOTARIO (INTERACTIVA - MODO PROTOTIPO)
+    // 9. ANECDOTARIO + PALABRAS CÉLEBRES
     function renderAnecdotario() {
+      const celebratedQuotes = [
+        'Hoy haremos un reflejeo profundo con enfoque apoyativo para llegar al implementamiento... y lo que falte, me lo llevo.',
+        'Con total completitud y agendamiento, ya quedó hacido el resumen más resumidor de la flota.',
+        'Antes de replicar la replicación, hagamos un breve reflejeo y, si urge, me lo llevo.'
+      ];
+
       panelContent.innerHTML = `
-        <div class="space-y-8">
+        <div class="space-y-10">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Cuaderno de Rutas · Nueva Sección</p>
+              <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Cuaderno de Rutas · Bitácora</p>
               <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Anecdotario</h2>
             </div>
-            <span class="text-[10px] font-display font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full bg-champagne/60 text-obsidian">
-              Modo prototipo local
+            <span class="text-[10px] font-display font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-obsidian text-gold border border-gold">
+              ✦ Participa
             </span>
           </div>
 
@@ -1533,7 +1743,7 @@
               <textarea id="anec-story" rows="3" required placeholder="Cuéntanos esa anécdota divertida o memorable del año..." class="w-full rounded-xl border border-champagne bg-ivory/60 px-4 py-2.5 text-sm focus:outline-none focus:border-gold"></textarea>
             </div>
             <button type="submit" class="px-6 py-3 rounded-full bg-obsidian text-ivory font-display text-xs font-semibold tracking-[0.18em] uppercase hover:bg-gold hover:text-obsidian transition-colors cursor-pointer">
-              Añadir a la bitácora (Demo)
+              Añadir a la bitácora
             </button>
           </form>
 
@@ -1541,7 +1751,7 @@
             ${state.anecdotes.map(a => `
               <article class="rounded-2xl border border-champagne bg-white p-6 flex flex-col gap-4">
                 <div class="w-full h-36 rounded-xl bg-champagne/30 border border-dashed border-warmgray flex items-center justify-center text-[10px] font-display uppercase tracking-widest text-obsidian/55">
-                  Espacio para fotografía real
+                  Próximamente · En construcción con la tripulación
                 </div>
                 <div>
                   <span class="text-[10px] font-display font-bold tracking-[0.18em] uppercase text-gold">${escapeHTML(a.tag || 'Bitácora 2026')}</span>
@@ -1554,6 +1764,21 @@
               </article>
             `).join('')}
           </div>
+
+          <!-- Subsección Palabras célebres -->
+          <section class="rounded-2xl bg-obsidian text-ivory border border-gold/50 p-6 sm:p-8 space-y-5">
+            <div>
+              <span class="text-[10px] font-display font-bold tracking-[0.24em] uppercase text-gold">✦ Diccionario oficial del navío</span>
+              <h3 class="font-display text-2xl font-bold text-ivory mt-1">Palabras célebres</h3>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+              ${celebratedQuotes.map(q => `
+                <blockquote class="rounded-xl border border-gold/30 bg-white/5 p-5 text-sm italic text-champagne leading-relaxed">
+                  “${escapeHTML(q)}”
+                </blockquote>
+              `).join('')}
+            </div>
+          </section>
         </div>
       `;
 
@@ -1565,7 +1790,7 @@
         if (!title || !author || !story) return;
         state.anecdotes.unshift({ title, author, story, tag: 'Recién añadida' });
         renderAnecdotario();
-        showToast('Anécdota añadida en modo prototipo local.');
+        showToast('Anécdota añadida a la bitácora.');
       });
     }
   </script>
@@ -1596,26 +1821,32 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // 15 categorías de Premios CTO
+    // 22 categorías de Premios CTO
     export const CTO_AWARD_CATEGORIES = [
-      { id: "el-mas-puntual", title: "El más puntual" },
-      { id: "el-de-mejor-estilo", title: "El de mejor estilo" },
-      { id: "el-mas-google-humano", title: "El más Google humano" },
       { id: "el-mas-adicto-a-la-ia", title: "El más adicto a la IA" },
-      { id: "el-mejor-imitador", title: "El mejor imitador" },
-      { id: "el-mas-rapido-en-responder", title: "El más rápido en responder" },
-      { id: "el-mas-salvavidas-ultimo-minuto", title: "El más salvavidas de último minuto" },
-      { id: "el-mas-dueno-microfono-apagado", title: "El más dueño del micrófono apagado" },
-      { id: "el-mas-fan-del-cafecito", title: "El más fan del cafecito" },
-      { id: "el-mas-experto-en-snacks", title: "El más experto en snacks" },
-      { id: "el-mas-tetris-con-el-calendario", title: "El más tetris con el calendario" },
-      { id: "el-mas-maestro-del-emoji", title: "El más maestro del emoji" },
-      { id: "el-mas-buena-onda", title: "El más buena onda" },
-      { id: "el-mas-plot-twist-del-ano", title: "El más plot twist del año" },
-      { id: "el-mas-alma-de-la-dinamica", title: "El más alma de la dinámica" }
+      { id: "el-que-tiene-juntitis", title: "El que tiene juntitis" },
+      { id: "el-mas-fashion-icon", title: "El más fashion icon" },
+      { id: "el-mas-tecnologico", title: "El más tecnológico" },
+      { id: "el-mas-fifas", title: "El más fifas" },
+      { id: "la-girly-pop-del-ano", title: "La girly pop del año" },
+      { id: "la-top-model-del-ano", title: "La top model del año" },
+      { id: "la-duena-de-los-tacones", title: "La dueña de los tacones" },
+      { id: "el-deportista-del-ano", title: "El deportista del año" },
+      { id: "la-risa-mas-contagiosa", title: "La risa más contagiosa" },
+      { id: "el-comediante-del-ano", title: "El comediante del año" },
+      { id: "el-mas-intrepido", title: "El más intrépido" },
+      { id: "palabra-dominguera-del-ano", title: "Palabra dominguera del año" },
+      { id: "el-mas-lector", title: "El más lector" },
+      { id: "el-proveedor-de-stickers-del-ano", title: "El proveedor de stickers del año" },
+      { id: "la-pareja-mas-dispareja", title: "La pareja más dispareja" },
+      { id: "la-muletilla-del-ano", title: "La muletilla del año" },
+      { id: "el-artista-del-ano", title: "El artista del año" },
+      { id: "el-mas-p", title: "El más P" },
+      { id: "el-mas-a", title: "El más A" },
+      { id: "el-mas-e", title: "El más E" },
+      { id: "el-mas-i", title: "El más I" }
     ];
 
-    // Valida nombre + código numérico exacto de 4 dígitos
     export function buildParticipantKey(name, pin4) {
       const cleanName = String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
       const cleanPin = String(pin4 || "").trim();
@@ -1624,7 +1855,6 @@
       return `${cleanName}_${cleanPin}`;
     }
 
-    // Reconocimiento: mensaje de un formador hacia alguien de su equipo (entra como "pending")
     export async function submitTrainerRecognition({ trainerName, pin4, teamMember, message, tag = "Orgullo del equipo" }) {
       const authorKey = buildParticipantKey(trainerName, pin4);
       return addDoc(collection(db, "recognitions"), {
@@ -1639,7 +1869,6 @@
       });
     }
 
-    // Anécdota (entra como "pending")
     export async function submitAnecdote({ name, pin4, title, story, tag = "Bitácora 2026" }) {
       const authorKey = buildParticipantKey(name, pin4);
       return addDoc(collection(db, "anecdotes"), {
@@ -1653,7 +1882,6 @@
       });
     }
 
-    // Voto único por categoría y participante en Premios CTO
     export async function submitAwardVote({ name, pin4, categoryId, nomineeIndex }) {
       const voterKey = buildParticipantKey(name, pin4);
       const voteDocId = `${categoryId}_${voterKey}`;
@@ -1670,7 +1898,6 @@
       });
     }
 
-    // Lee todos los votos de Premios CTO para calcular ganadores
     export async function fetchAwardResults() {
       const snap = await getDocs(collection(db, "awardVotes"));
       return snap.docs.map(d => d.data());
