@@ -757,8 +757,8 @@
     }
 
     function photoSrc(filename) {
-      return encodeURI(`Nuestra gente /${filename}`);
-    }
+  return `Nuestra gente /${encodeURIComponent(filename)}`;
+}
 
     document.getElementById('btn-explore').addEventListener('click', () => {
       coverOverlay.classList.add('view-hidden');
