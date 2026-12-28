@@ -916,15 +916,42 @@
     }
 
     /* ---------- Retratos ----------
-       Carpeta: nuestra gente/ (ruta relativa). Se busca cada foto por el nombre de la persona.
-       Si nada carga, se muestra el marcador con iniciales. */
-    const PHOTO_BASES = ['nuestra%20gente/'];
-    const PHOTO_EXTS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+       Carpeta en GitHub: img/grandeslogros/Nuestra gente/
+       Cada persona usa el nombre exacto de su archivo (sin buscar variantes). */
+    const PHOTO_BASE = 'img/grandeslogros/Nuestra%20gente/';
     const PHOTO_REGISTRY = {};
-    /* Si alguna foto nueva tiene un nombre distinto al nombre de la persona,
-       escribe aquí el nombre exacto del archivo. Ejemplo:
-       'Lucila Galán Alcántara': 'LGA.jpg' */
-    const PHOTO_FILES = {};
+    const PHOTO_FILES = {
+      'María Fernanda Tavarez Grajeda': ['MARIA FERNANDA TAVAREZ GRAJEDA - 1241613.jpeg'],
+      'Iván Javier Martín Villanueva': ['IVAN MARTIN .jpeg'],
+      'Mauricio Zermeño Martín': ['MAURICIO ZERMENO.jpeg'],
+      'Ricardo Morfín Navarrete': ['RICARDO MORFIN NAVARRETE.jpg'],
+      'Daniela González De Santiago': ['DANIELA GONZALEZ SANTIAGO.jpeg'],
+      'José Luis Ibañez Policarpio': ['Jose Luis Ibañez Policarpio - 1233231.JPEG'],
+      'Ana Gabriela Ramírez Vergara': ['Ana Gabriela Ramirez Vergara - 1231166.JPEG'],
+      'Sasha Ximena Sariñana Polania': ['SASHA SARINANA POLANIA.jpeg'],
+      'Natanael Manuel López': ['NATANAEL MANUEL LOPEZ - 1221897.JPEG'],
+      'Lucila Galán Alcántara': ['LGA1.jpg.jpeg'],
+      'José Antonio Dávila Ortiz': ['JOSE ANTONIO DAVILA ORTIZ - 57388.jpg.jpeg'],
+      'Mayra Daniela Moreno Osornio': ['MAYRA DANIELA MORENO OSORNIO .png'],
+      'María del Carmen Mora Dosal': ['MARIA DEL CARMEN MORA DOSAL - 787221.jpeg'],
+      'Luis Felipe León Ramos': ['LUIS FELIPE LEON RAMOS - 669280.jpg.jpeg'],
+      'Erick Antonio Quiroz González': ['ERICK ANTONIO QUIROZ GONZÁLEZ - 73958.jpg.jpeg'],
+      'Carlos Guerra Pineda': ['CARLOS GUERRA PINEDA - 1057479.jpg.jpeg'],
+      'Diana Carolina Botero Silva': ['DIANA CAROLINA BOTERO SILVA - 1044864.jpg.jpeg'],
+      'Alejandra Rafael Chacón': ['ALEJANDRA RAFAEL CHACON - 648779.jpg.jpeg'],
+      'Daniel Hernández Barajas': ['DANIEL HERNANDEZ BARAJAS - 1107994.jpg.jpeg'],
+      'Mayra Kahory Aguas Urrutia': ['MAYRA KAHORY AGUAS URRUTIA - 708652.jpg.jpeg'],
+      'Adrián Noriega Díaz': ['ADRIAN NORIEGA DIAZ - 64031.jpg.jpeg'],
+      'Samuel Ramos Pérez': ['SAMUEL RAMOS PEREZ - 1039018.jpg.jpeg'],
+      'Doménica Maureen Regina Morfín Monroy': ['DOMENICA MAUREEN REGINA MORFIN MONROY - 1088683.jpeg', 'DOMENICA MAUREEN REGINA MORFIN MONROY - 1088683.jpg.jpeg'],
+      'Juan Pablo González Alejandre': ['JUAN PABLO ALEJANDRE GONZALEZ - 1190101.jpeg'],
+      'Fernanda Michell Villaseñor Ortega': ['FERNANDA MICHELL VILLASEÑOR ORTEGA - 1168984.jpg.jpeg'],
+      'Enrique César Sosa Manzur': ['ENRIQUE CESAR SOSA MANZUR - 1200771.jpeg'],
+      'Nicole Irene Elizalde Balderas': ['NICOLE IRENE ELIZALDE BALDERAS - 1197837.jpeg'],
+      'Kevin Uriel Reyeros Cervantes': ['KEVIN URIEL REYEROS CERVANTES - 1061024.jpg.jpeg'],
+      'Sofía Fernández De La Torre': ['SOFIA FERNANDEZ DE LA TORRE - 1191004.jpg.jpeg'],
+      'Aida Araceli Alvarado Araiza': ['AIDA ARACELI ALVARADO.JPG.jpeg']
+    };
 
     function slugify(text) {
       return String(text || '')
@@ -932,12 +959,14 @@
         .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     }
 
-    function photoCandidates(slug, name) {
+    // Rutas posibles: nombre exacto en dos formas de acento (NFC y NFD). Máximo 4 intentos por foto.
+    function photoCandidates(name) {
+      const files = PHOTO_FILES[name] || [];
       const list = [];
-      if (PHOTO_FILES[name]) PHOTO_BASES.forEach(b => list.push(b + encodeURIComponent(PHOTO_FILES[name])));
-      const plain = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const variants = [slug, plain.toUpperCase(), plain, String(name || '')];
-      PHOTO_BASES.forEach(b => variants.forEach(v => PHOTO_EXTS.forEach(ext => list.push(b + encodeURIComponent(v) + '.' + ext))));
+      files.forEach(f => {
+        list.push(PHOTO_BASE + encodeURIComponent(f.normalize('NFC')));
+        list.push(PHOTO_BASE + encodeURIComponent(f.normalize('NFD')));
+      });
       return Array.from(new Set(list));
     }
 
@@ -962,8 +991,11 @@
 
     function renderAvatar(person, fallbackClass) {
       const slug = slugify(person.name);
-      PHOTO_REGISTRY[slug] = photoCandidates(slug, person.name);
-      return `<img src="${PHOTO_REGISTRY[slug][0]}" data-slug="${slug}" data-step="0" alt="${escapeHTML(person.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover" onerror="photoRetry(this)" /><span class="hidden ${fallbackClass}">${initialsOf(person.name)}</span>`;
+      const list = photoCandidates(person.name);
+      PHOTO_REGISTRY[slug] = list;
+      const fallback = `<span class="${list.length ? 'hidden ' : ''}${fallbackClass}">${initialsOf(person.name)}</span>`;
+      if (!list.length) return fallback;
+      return `<img src="${list[0]}" data-slug="${slug}" data-step="0" alt="${escapeHTML(person.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover" onerror="photoRetry(this)" />${fallback}`;
     }
 
     document.getElementById('btn-explore').addEventListener('click', () => {
