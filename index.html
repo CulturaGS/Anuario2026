@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#3A2314" />
   <title>Anuario CTO 2026 | Atlas cultural interactivo — Grupo Salinas</title>
   <!-- Tipografías geométricas sans serif (Montserrat + Plus Jakarta Sans) -->
@@ -389,7 +389,37 @@
 
     .legend-title { font-family: var(--font-title); font-weight: 700; letter-spacing: 0.08em; color: var(--ink); font-size: 0.95rem; }
 
+    /* Descripciones: una línea en computadora, varias en celular */
+    #panel-content .desc-oneline { text-wrap: pretty; }
+    @media (min-width: 768px) { #panel-content .desc-oneline { white-space: nowrap; font-size: 0.92rem; } }
+
+    /* Carrusel de fotos */
+    .carrusel { height: clamp(300px, 78vw, 700px); }
+    .carrusel-progress { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: #CBA14A; z-index: 2; }
+    .carrusel-track { will-change: transform; }
+    .carrusel-slide { flex: 0 0 100%; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #0D0D0D; }
+    .carrusel-slide img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .carrusel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 2.75rem; height: 2.75rem; border-radius: 9999px; border: 1.5px solid #CBA14A; background: rgba(0,0,0,0.65); color: #CBA14A; font-size: 1.9rem; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; padding-bottom: 0.2rem; }
+    .carrusel-btn:hover { background: #CBA14A; color: #000; }
+    .carrusel-dot { width: 0.7rem; height: 0.7rem; border-radius: 9999px; border: 1.5px solid #7A5A2E; background: transparent; cursor: pointer; padding: 0; }
+    .carrusel-dot.is-active { background: #CBA14A; border-color: #CBA14A; }
+
     /* Portada */
+    #cover-overlay {
+      position: fixed; top: 0; right: 0; bottom: auto; left: 0;
+      height: 100vh; height: 100dvh;
+      overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding-top: max(1.25rem, env(safe-area-inset-top));
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    #cover-overlay .cover-card { margin-top: auto; margin-bottom: auto; flex-shrink: 0; }
+    @media (max-height: 760px) {
+      #cover-overlay .cover-compass { width: 8.5rem; height: 8.5rem; margin-bottom: 1rem; }
+      #cover-overlay .cover-card { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+      #cover-overlay #btn-explore { margin-top: 1.5rem; padding-top: 1rem; padding-bottom: 1rem; }
+    }
     .cover-wood {
       background-color: #3A2314;
       background-image:
@@ -414,6 +444,11 @@
     .route-list { position: relative; list-style: none; margin: 18px 0 0; padding: 0 0 0 46px; }
     .route-list::before { content: ""; position: absolute; left: 17px; top: 14px; bottom: 14px; border-left: 3px dashed #CBA14A; }
     .route-item { position: relative; margin-bottom: 16px; }
+    .route-sublist { list-style: none; margin: 10px 0 0 22px; padding: 0 0 0 16px; border-left: 3px dashed #CBA14A; }
+    .route-subcard { background: #1b1409 !important; border: 1.5px solid #CBA14A !important; }
+    .route-subcard .route-title { font-size: 1.25rem; color: #F6EFE0; }
+    .route-subcard .route-kicker { color: #CBA14A; }
+    .route-subcard .route-desc { color: #B9B2A7; }
     .route-pin {
       position: absolute; left: -39px; top: 26px; width: 24px; height: 24px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #F3D98D, #CBA14A 55%, #8A6A24);
@@ -478,7 +513,7 @@
   <!-- ========================================================
        1. PORTADA INTRODUCTORIA (OVERLAY ELEGANTE)
        ======================================================== -->
-  <div id="cover-overlay" class="view-layer cover-wood fixed inset-0 z-50 flex flex-col overflow-y-auto px-4 py-6 text-center">
+  <div id="cover-overlay" class="view-layer cover-wood fixed inset-0 z-50 flex flex-col overflow-y-auto text-center">
     <div class="cover-card relative z-10 w-full max-w-2xl m-auto flex flex-col items-center px-6 py-10 sm:px-12 sm:py-14">
       <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="#7A5A2E" stroke-width="0.8">
@@ -491,7 +526,7 @@
         </g>
       </svg>
 
-      <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-6">
+      <div class="cover-compass relative w-52 h-52 sm:w-60 sm:h-60 mb-6">
         <svg viewBox="-110 -110 220 220" class="w-full h-full" aria-hidden="true">
           <g class="compass-ambient"><circle r="104" fill="none" stroke="#7A5A2E" stroke-width="0.8" stroke-dasharray="2 6" opacity="0.7" /></g>
           <circle r="92" fill="#F6EFE0" stroke="#7A5A2E" stroke-width="1.6"/><circle r="80" fill="none" stroke="#7A5A2E" stroke-width="0.8" stroke-dasharray="2 4"/><path d="M0.0 -83.0 L0.0 -92.0 M11.4 -86.3 L12.0 -91.2 M22.5 -84.0 L23.8 -88.9 M33.3 -80.4 L35.2 -85.0 M43.5 -75.3 L46.0 -79.7 M53.0 -69.0 L56.0 -73.0 M58.7 -58.7 L65.1 -65.1 M69.0 -53.0 L73.0 -56.0 M75.3 -43.5 L79.7 -46.0 M80.4 -33.3 L85.0 -35.2 M84.0 -22.5 L88.9 -23.8 M86.3 -11.4 L91.2 -12.0 M83.0 -0.0 L92.0 -0.0 M86.3 11.4 L91.2 12.0 M84.0 22.5 L88.9 23.8 M80.4 33.3 L85.0 35.2 M75.3 43.5 L79.7 46.0 M69.0 53.0 L73.0 56.0 M58.7 58.7 L65.1 65.1 M53.0 69.0 L56.0 73.0 M43.5 75.3 L46.0 79.7 M33.3 80.4 L35.2 85.0 M22.5 84.0 L23.8 88.9 M11.4 86.3 L12.0 91.2 M0.0 83.0 L0.0 92.0 M-11.4 86.3 L-12.0 91.2 M-22.5 84.0 L-23.8 88.9 M-33.3 80.4 L-35.2 85.0 M-43.5 75.3 L-46.0 79.7 M-53.0 69.0 L-56.0 73.0 M-58.7 58.7 L-65.1 65.1 M-69.0 53.0 L-73.0 56.0 M-75.3 43.5 L-79.7 46.0 M-80.4 33.3 L-85.0 35.2 M-84.0 22.5 L-88.9 23.8 M-86.3 11.4 L-91.2 12.0 M-83.0 0.0 L-92.0 0.0 M-86.3 -11.4 L-91.2 -12.0 M-84.0 -22.5 L-88.9 -23.8 M-80.4 -33.3 L-85.0 -35.2 M-75.3 -43.5 L-79.7 -46.0 M-69.0 -53.0 L-73.0 -56.0 M-58.7 -58.7 L-65.1 -65.1 M-53.0 -69.0 L-56.0 -73.0 M-43.5 -75.3 L-46.0 -79.7 M-33.3 -80.4 L-35.2 -85.0 M-22.5 -84.0 L-23.8 -88.9 M-11.4 -86.3 L-12.0 -91.2" stroke="#7A5A2E" stroke-width="1" fill="none"/><path d="M39.6 -39.6 L0.0 -11.0 L0 0 Z" fill="#7A5A2E" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M39.6 -39.6 L11.0 -0.0 L0 0 Z" fill="#CBA14A" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M39.6 39.6 L11.0 -0.0 L0 0 Z" fill="#7A5A2E" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M39.6 39.6 L0.0 11.0 L0 0 Z" fill="#CBA14A" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M-39.6 39.6 L0.0 11.0 L0 0 Z" fill="#7A5A2E" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M-39.6 39.6 L-11.0 0.0 L0 0 Z" fill="#CBA14A" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M-39.6 -39.6 L-11.0 0.0 L0 0 Z" fill="#7A5A2E" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M-39.6 -39.6 L-0.0 -11.0 L0 0 Z" fill="#CBA14A" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M0.0 -82.0 L-12.0 -12.0 L0 0 Z" fill="#7A5A2E" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M0.0 -82.0 L12.0 -12.0 L0 0 Z" fill="#CBA14A" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M82.0 -0.0 L12.0 -12.0 L0 0 Z" fill="#7A5A2E" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M82.0 -0.0 L12.0 12.0 L0 0 Z" fill="#CBA14A" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M0.0 82.0 L12.0 12.0 L0 0 Z" fill="#7A5A2E" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M0.0 82.0 L-12.0 12.0 L0 0 Z" fill="#CBA14A" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M-82.0 0.0 L-12.0 12.0 L0 0 Z" fill="#7A5A2E" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><path d="M-82.0 0.0 L-12.0 -12.0 L0 0 Z" fill="#CBA14A" stroke="#5B4120" stroke-width="0.8" stroke-linejoin="round"/><circle r="13" fill="#F6EFE0" stroke="#CBA14A" stroke-width="2"/><circle r="5" fill="#5B4120"/>
@@ -678,7 +713,7 @@
               <path id="route-premios-cto" class="map-route" d="M600,360 Q745,485 875,580" />
               <path id="route-anecdotario" class="map-route" d="M600,360 Q575,495 555,610" />
               <path id="route-lo-que-sigue" class="map-route" d="M600,360 Q600,220 600,105" />
-              <path id="route-ganadores-cto" class="map-route" d="M600,360 Q820,455 1040,545" />
+              <path id="route-ganadores-cto" class="map-route" d="M875,580 Q965,555 1065,598" />
             </g>
 
             <g transform="translate(600,360)" pointer-events="none" stroke="#5B4120" stroke-width="0.8" opacity="0.35" fill="none"><path d="M0.0 -110.0 L0.0 -170.0"/><path d="M11.5 -109.4 L22.0 -208.8"/><path d="M22.9 -107.6 L35.3 -166.3"/><path d="M34.0 -104.6 L64.9 -199.7"/><path d="M44.7 -100.5 L69.1 -155.3"/><path d="M55.0 -95.3 L105.0 -181.9"/><path d="M64.7 -89.0 L99.9 -137.5"/><path d="M73.6 -81.7 L140.5 -156.1"/><path d="M81.7 -73.6 L126.3 -113.8"/><path d="M89.0 -64.7 L169.9 -123.4"/><path d="M95.3 -55.0 L147.2 -85.0"/><path d="M100.5 -44.7 L191.8 -85.4"/><path d="M104.6 -34.0 L161.7 -52.5"/><path d="M107.6 -22.9 L205.4 -43.7"/><path d="M109.4 -11.5 L169.1 -17.8"/><path d="M110.0 -0.0 L210.0 -0.0"/><path d="M109.4 11.5 L169.1 17.8"/><path d="M107.6 22.9 L205.4 43.7"/><path d="M104.6 34.0 L161.7 52.5"/><path d="M100.5 44.7 L191.8 85.4"/><path d="M95.3 55.0 L147.2 85.0"/><path d="M89.0 64.7 L169.9 123.4"/><path d="M81.7 73.6 L126.3 113.8"/><path d="M73.6 81.7 L140.5 156.1"/><path d="M64.7 89.0 L99.9 137.5"/><path d="M55.0 95.3 L105.0 181.9"/><path d="M44.7 100.5 L69.1 155.3"/><path d="M34.0 104.6 L64.9 199.7"/><path d="M22.9 107.6 L35.3 166.3"/><path d="M11.5 109.4 L22.0 208.8"/><path d="M0.0 110.0 L0.0 170.0"/><path d="M-11.5 109.4 L-22.0 208.8"/><path d="M-22.9 107.6 L-35.3 166.3"/><path d="M-34.0 104.6 L-64.9 199.7"/><path d="M-44.7 100.5 L-69.1 155.3"/><path d="M-55.0 95.3 L-105.0 181.9"/><path d="M-64.7 89.0 L-99.9 137.5"/><path d="M-73.6 81.7 L-140.5 156.1"/><path d="M-81.7 73.6 L-126.3 113.8"/><path d="M-89.0 64.7 L-169.9 123.4"/><path d="M-95.3 55.0 L-147.2 85.0"/><path d="M-100.5 44.7 L-191.8 85.4"/><path d="M-104.6 34.0 L-161.7 52.5"/><path d="M-107.6 22.9 L-205.4 43.7"/><path d="M-109.4 11.5 L-169.1 17.8"/><path d="M-110.0 0.0 L-210.0 0.0"/><path d="M-109.4 -11.5 L-169.1 -17.8"/><path d="M-107.6 -22.9 L-205.4 -43.7"/><path d="M-104.6 -34.0 L-161.7 -52.5"/><path d="M-100.5 -44.7 L-191.8 -85.4"/><path d="M-95.3 -55.0 L-147.2 -85.0"/><path d="M-89.0 -64.7 L-169.9 -123.4"/><path d="M-81.7 -73.6 L-126.3 -113.8"/><path d="M-73.6 -81.7 L-140.5 -156.1"/><path d="M-64.7 -89.0 L-99.9 -137.5"/><path d="M-55.0 -95.3 L-105.0 -181.9"/><path d="M-44.7 -100.5 L-69.1 -155.3"/><path d="M-34.0 -104.6 L-64.9 -199.7"/><path d="M-22.9 -107.6 L-35.3 -166.3"/><path d="M-11.5 -109.4 L-22.0 -208.8"/><circle r="150" stroke-dasharray="3 5"/></g>
@@ -772,12 +807,12 @@
               <circle class="node-ring" r="23" />
               <circle class="node-dot" r="7.5" />
               <g transform="translate(0, 46)">
-                <rect class="territory-label-bg" x="-100" y="-20" width="200" height="40" rx="20" />
-                <text class="territory-label-text" text-anchor="middle" y="-1" font-family="Montserrat" font-size="12.5" font-weight="700" letter-spacing="1">ANECDOTARIO</text>
+                <rect class="territory-label-bg" x="-135" y="-20" width="270" height="40" rx="20" />
+                <text class="territory-label-text" text-anchor="middle" y="-1" font-family="Montserrat" font-size="12.5" font-weight="700" letter-spacing="1">GALERÍAS Y ANECDOTARIO</text>
                 <text text-anchor="middle" y="13" font-family="Montserrat" font-size="9" font-weight="700" letter-spacing="1.4" fill="#CBA14A">✦ PARTICIPA</text>
               </g>
             </g>
-            <g class="territory-node" data-id="ganadores-cto" transform="translate(1040,545)">
+            <g class="territory-node" data-id="ganadores-cto" transform="translate(1065,598)">
               <circle class="node-halo" r="34" />
               <circle class="node-ring" r="21" />
               <circle class="node-dot" r="7" />
@@ -851,13 +886,13 @@
           <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">✦ Participa</span>
           <span class="block text-sm font-display font-bold mt-1">Premios CTO</span>
         </button>
+        <button type="button" data-open="ganadores-cto" class="quick-nav-btn text-left p-4 rounded-xl border border-gold bg-obsidian text-ivory hover:bg-obsidian/90 transition-all cursor-pointer">
+          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Subsección de premios</span>
+          <span class="block text-sm font-display font-bold mt-1">Ganadores</span>
+        </button>
         <button type="button" data-open="anecdotario" class="quick-nav-btn text-left p-4 rounded-xl border border-gold bg-obsidian text-ivory hover:bg-obsidian/90 transition-all cursor-pointer">
           <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">✦ Participa</span>
-          <span class="block text-sm font-display font-bold mt-1">Anecdotario</span>
-        </button>
-        <button type="button" data-open="ganadores-cto" class="quick-nav-btn text-left p-4 rounded-xl border border-gold/60 bg-gold/15 text-obsidian hover:bg-gold/30 transition-all cursor-pointer">
-          <span class="block text-[10px] font-display font-semibold tracking-[0.18em] uppercase text-gold">Gala</span>
-          <span class="block text-sm font-display font-bold mt-1">Ganadores CTO</span>
+          <span class="block text-sm font-display font-bold mt-1">Galerías y anecdotario</span>
         </button>
       </div>
     </main>
@@ -887,6 +922,19 @@
   <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-sm rounded-xl bg-obsidian text-ivory border border-gold px-5 py-3.5 shadow-2xl text-xs font-medium"></div>
 
   <script>
+    /* ==========================================================
+       CARRUSEL DE FOTOS: lista fácil de editar
+       1. Sube las fotos a la carpeta "carrusel de fotos" (junto a index.html).
+       2. Agrega el nombre exacto de cada archivo en esta lista, entre comillas y separado por coma.
+       3. Guarda y sube index.html. El orden de la lista es el orden del carrusel.
+       ========================================================== */
+    const CARRUSEL_CARPETA = 'carrusel de fotos';
+    const CARRUSEL_FOTOS = [
+      // 'foto 1.jpg',
+      // 'foto 2.jpg',
+      // 'foto 3.jpg'
+    ];
+
     const territoriesOrder = [
       'carta',
       'grandes-logros',
@@ -904,13 +952,13 @@
       'carta': { badge: 'Puerto de rumbo', kicker: 'Núcleo · Apertura', title: 'Carta editorial', desc: 'Mensaje de apertura que marca el rumbo, la unidad y la transformación de nuestra área en 2026.', theme: 'light' },
       'grandes-logros': { badge: 'Grandes logros', kicker: 'Cordillera · Gestión', title: 'Grandes logros', desc: 'Hitos estratégicos y evolución de nuestro camino durante el año.', theme: 'light' },
       'aprendizajes': { badge: 'Aprendizajes', kicker: 'Valle · Reflexión', title: 'Aprendizajes', desc: 'Lo que nos dejó huella y las lecciones que nos fortalecieron como equipo.', theme: 'light' },
-      'nuestra-gente': { badge: '✦ Participa · Tripulación', kicker: 'Tripulación · Flota CTO', title: 'Nuestra gente', desc: 'Los que llegaron, quienes mantuvieron la flota y una huella imborrable.', theme: 'light' },
+      'nuestra-gente': { badge: '✦ Participa · Tripulación', kicker: 'Tripulación · Flota CTO', title: 'Nuestra gente', desc: 'La tripulación por nivel y posición naval, con un cargo honorífico.', theme: 'light' },
       'lo-que-sigue': { badge: 'Lo que sigue', kicker: 'Horizonte · Futuro', title: 'Lo que sigue', desc: 'Ocho frentes estratégicos que guiarán nuestra travesía hacia el próximo año.', theme: 'light' },
       'libros': { badge: '✦ Participa · Biblioteca', kicker: 'Recomendaciones · Lecturas', title: 'Recomendaciones de libros', desc: 'Lecturas que inspiran nuestra visión, criterio y transformación.', theme: 'light' },
       'reconocimientos': { badge: '✦ Participa · Muro', kicker: 'Faro · Interactivo', title: 'Reconocimientos', desc: 'Espacio para reconocer aportaciones, cualidades y acciones del equipo.', theme: 'light' },
       'premios-cto': { badge: '✦ Participa · Gala', kicker: 'Cabo · Votación', title: 'Premios CTO', desc: 'Premiación interna con 23 categorías, votación única y revelación en vivo.', theme: 'dark' },
-      'ganadores-cto': { badge: 'Gala en vivo · Resultados', kicker: 'Cabo · Revelación', title: 'Ganadores CTO 2026', desc: 'Revelación categoría por categoría de los resultados registrados.', theme: 'dark' },
-      'anecdotario': { badge: '✦ Participa · Bitácora', kicker: 'Cuaderno de rutas', title: 'Anecdotario', desc: 'Historias memorables y palabras célebres de nuestra tripulación.', theme: 'light' }
+      'ganadores-cto': { badge: 'Gala en vivo · Resultados', kicker: 'Premios CTO · Subsección', title: 'Ganadores CTO 2026', desc: 'Revelación categoría por categoría de los resultados registrados.', theme: 'dark' },
+      'anecdotario': { badge: '✦ Participa · Bitácora', kicker: 'Cuaderno de rutas', title: 'Galerías y anecdotario', desc: 'Imágenes, historias y palabras célebres de nuestra tripulación.', theme: 'light' }
     };
 
     const state = {
@@ -1009,7 +1057,7 @@
     }
 
     function anecdoteWallHtml() {
-      if (!state.anecdotes.length) return emptyWall('md:col-span-2', 'Bitácora compartida');
+      if (!state.anecdotes.length) return '';
       return state.anecdotes.map(a => `
         <article class="rounded-2xl border border-champagne bg-white overflow-hidden shadow-sm flex flex-col">
           ${photoBlock(a.photo, 'h-56')}
@@ -1108,15 +1156,15 @@
       "Ana Gabriela Ramírez Vergara",
       "Carlos Guerra Pineda",
       "Daniel Hernández Barajas",
-      "Daniela González De Santiago",
+      "Daniela González de Santiago",
       "Diana Carolina Botero Silva",
-      "Doménica Maureen Regina Morfín Monroy",
+      "Doménica Maureen Regina Morfín",
       "Enrique César Sosa Manzur",
       "Erick Antonio Quiroz González",
       "Fernanda Michell Villaseñor Ortega",
       "José Antonio Dávila Ortiz",
       "José Luis Ibañez Policarpio",
-      "Juan Pablo González Alejandre",
+      "Juan Pablo Alejandre",
       "Kevin Uriel Reyeros Cervantes",
       "Lucila Galán Alcántara",
       "Luis Felipe León Ramos",
@@ -1130,7 +1178,7 @@
       "Ricardo Morfín Navarrete",
       "Samuel Ramos Pérez",
       "Sasha Ximena Sariñana Polania",
-      "Sofía Fernández De La Torre"
+      "Sofía Fernández de la Torre"
     ];
     const ctoClosedIds = ['la-pareja-mas-dispareja', 'la-top-model-del-ano', 'palabra-dominguera-del-ano'];
     const ctoOpenIds = new Set();
@@ -1240,8 +1288,9 @@
     }
 
     function renderAvatar(person, fallbackClass) {
-      const slug = slugify(person.name);
-      const list = photoCandidates(person.name);
+      const key = person.photoKey || person.name;
+      const slug = slugify(key);
+      const list = photoCandidates(key);
       PHOTO_REGISTRY[slug] = list;
       const fallback = `<span class="${list.length ? 'hidden ' : ''}${fallbackClass}">${initialsOf(person.name)}</span>`;
       if (!list.length) return fallback;
@@ -1303,7 +1352,7 @@
           <span class="route-desc">${escapeHTML(core.desc)}</span>
         </button>
         <ol class="route-list">
-          ${rest.map(id => {
+          ${rest.filter(id => id !== 'ganadores-cto').map(id => {
             const m = territoryMeta[id];
             const inter = m.badge.indexOf('✦') === 0;
             return `<li class="route-item ${inter ? 'is-interactive' : ''}">
@@ -1314,6 +1363,11 @@
                 <span class="route-desc">${escapeHTML(m.desc)}</span>
                 ${inter ? '<span class="route-flag">✦ Participa</span>' : ''}
               </button>
+              ${id === 'premios-cto' ? `<ul class="route-sublist"><li><button type="button" data-mobile-open="ganadores-cto" class="route-card route-subcard">
+                <span class="route-kicker">${escapeHTML(territoryMeta['ganadores-cto'].kicker)}</span>
+                <span class="route-title">${escapeHTML(territoryMeta['ganadores-cto'].title)}</span>
+                <span class="route-desc">${escapeHTML(territoryMeta['ganadores-cto'].desc)}</span>
+              </button></li></ul>` : ''}
             </li>`;
           }).join('')}
         </ol>`;
@@ -1418,7 +1472,16 @@
       else if (id === 'anecdotario') renderAnecdotario();
 
       sectionModal.classList.remove('view-hidden');
-      requestAnimationFrame(() => sectionPanel.classList.add('open'));
+      resetScrollTop();
+      requestAnimationFrame(() => { sectionPanel.classList.add('open'); resetScrollTop(); });
+      setTimeout(resetScrollTop, 60);
+    }
+
+    function resetScrollTop() {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      [sectionModal, sectionPanel, panelContent].forEach(el => { if (el) el.scrollTop = 0; });
     }
 
     function closeSection() {
@@ -1462,7 +1525,7 @@
           <div>
             <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Cordillera · Grandes logros</p>
             <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Hitos estratégicos y evolución</h2>
-            <p class="text-sm text-obsidian/75 mt-3 max-w-2xl">Un espacio dedicado a celebrar los momentos que impulsaron nuestro impacto y elevaron el vuelo de la flota.</p>
+            <p class="desc-oneline text-sm text-obsidian/75 mt-3">Un espacio dedicado a celebrar los momentos que impulsaron nuestro impacto y elevaron el vuelo de la flota.</p>
           </div>
           <div class="space-y-6">
             ${renderLogrosPersonas()}
@@ -1749,48 +1812,187 @@
     }
 
     function renderNuestraGente() {
-      const cadetes = [
-        { name: 'María Fernanda Tavarez Grajeda', rank: 'Cadete de rumbo fijo · Cultura', quote: 'Subió a bordo con la brújula bien calibrada y cero miedo al oleaje.', photo: 'MARIA FERNANDA TAVAREZ GRAJEDA - 1241613.jpeg' },
-        { name: 'Mauricio Zermeño Martín', rank: 'Cadete de mando', quote: 'Se sumó al puente de navegación con criterio firme y listo para trazar ruta.' },
-        { name: 'Ricardo Morfín Navarrete', rank: 'Cadete explorador · Transformación', quote: 'Donde otros ven mar abierto, él ya busca la siguiente isla.' },
-        { name: 'Daniela González De Santiago', rank: 'Cadete cartógrafa · Transformación', quote: 'Traza sus primeras líneas con pulso firme y buen ojo.' },
-        { name: 'José Luis Ibañez Policarpio', rank: 'Cadete navegante · Gestión organizacional', quote: 'Aprendió el nombre de las estrellas de la flota en tiempo récord.', photo: 'Jose Luis Ibañez Policarpio - 1233231.JPEG' },
-        { name: 'Ana Gabriela Ramírez Vergara', rank: 'Cadete vigía · Gestión organizacional', quote: 'Siempre atenta a lo que asoma antes de que toque cubierta.', photo: 'Ana Gabriela Ramirez Vergara - 1231166.JPEG' },
-        { name: 'Sasha Ximena Sariñana Polania', rank: 'Cadete de puerto norte · Transformación Estados Unidos', quote: 'Llegó a sumar marea fresca y a conectar rutas hasta Estados Unidos.' },
-        { name: 'Natanael Manuel López', rank: 'Cadete timonel · Gestión organizacional', quote: 'Manos listas para tomar el giro cuando la ruta lo pide.', photo: 'NATANAEL MANUEL LOPEZ - 1221897.JPEG' }
+      const niveles = [
+        {
+          "titulo": "Director general",
+          "dark": true,
+          "grid": "max-w-sm mx-auto",
+          "gente": [
+            {
+              "name": "Lucila Galán Alcántara",
+              "rank": "Armadora del barco",
+              "photoKey": "Lucila Galán Alcántara"
+            }
+          ]
+        },
+        {
+          "titulo": "Directores",
+          "dark": true,
+          "grid": "grid sm:grid-cols-2 lg:grid-cols-4 gap-5",
+          "gente": [
+            {
+              "name": "José Antonio Dávila Ortiz",
+              "rank": "Comandancia de transformación",
+              "photoKey": "José Antonio Dávila Ortiz"
+            },
+            {
+              "name": "María del Carmen Mora Dosal",
+              "rank": "Comandancia de transformación",
+              "photoKey": "María del Carmen Mora Dosal"
+            },
+            {
+              "name": "Mayra Daniela Moreno Osornio",
+              "rank": "Comandancia de transformación",
+              "photoKey": "Mayra Daniela Moreno Osornio"
+            },
+            {
+              "name": "Luis Felipe León Ramos",
+              "rank": "Comandancia de flotilla de gestión organizacional",
+              "photoKey": "Luis Felipe León Ramos"
+            }
+          ]
+        },
+        {
+          "titulo": "Gerentes",
+          "dark": false,
+          "grid": "grid sm:grid-cols-2 lg:grid-cols-3 gap-6",
+          "gente": [
+            {
+              "name": "Erick Antonio Quiroz González",
+              "rank": "Timonel de cultura",
+              "photoKey": "Erick Antonio Quiroz González"
+            },
+            {
+              "name": "Mauricio Zermeño Martín",
+              "rank": "Timonel de transformación",
+              "photoKey": "Mauricio Zermeño Martín"
+            },
+            {
+              "name": "Carlos Guerra Pineda",
+              "rank": "Timonel de transformación",
+              "photoKey": "Carlos Guerra Pineda"
+            },
+            {
+              "name": "Alejandra Rafael Chacón",
+              "rank": "Timonel de transformación",
+              "photoKey": "Alejandra Rafael Chacón"
+            },
+            {
+              "name": "Diana Carolina Botero Silva",
+              "rank": "Timonel de transformación",
+              "photoKey": "Diana Carolina Botero Silva"
+            },
+            {
+              "name": "Doménica Maureen Regina Morfín",
+              "rank": "Timonel de transformación",
+              "photoKey": "Doménica Maureen Regina Morfín Monroy"
+            },
+            {
+              "name": "Adrián Noriega Díaz",
+              "rank": "Timonel de gestión",
+              "photoKey": "Adrián Noriega Díaz"
+            },
+            {
+              "name": "Daniel Hernández Barajas",
+              "rank": "Timonel de gestión",
+              "photoKey": "Daniel Hernández Barajas"
+            },
+            {
+              "name": "Mayra Kahory Aguas Urrutia",
+              "rank": "Timonel de talento",
+              "photoKey": "Mayra Kahory Aguas Urrutia"
+            }
+          ]
+        },
+        {
+          "titulo": "Consultores",
+          "dark": false,
+          "grid": "grid sm:grid-cols-2 lg:grid-cols-3 gap-6",
+          "gente": [
+            {
+              "name": "Sofía Fernández de la Torre",
+              "rank": "Cadete de cultura",
+              "photoKey": "Sofía Fernández De La Torre"
+            },
+            {
+              "name": "María Fernanda Tavarez Grajeda",
+              "rank": "Cadete de cultura",
+              "photoKey": "María Fernanda Tavarez Grajeda"
+            },
+            {
+              "name": "Enrique César Sosa Manzur",
+              "rank": "Cadete de transformación",
+              "photoKey": "Enrique César Sosa Manzur"
+            },
+            {
+              "name": "Sasha Ximena Sariñana Polania",
+              "rank": "Cadete de transformación",
+              "photoKey": "Sasha Ximena Sariñana Polania"
+            },
+            {
+              "name": "Ricardo Morfín Navarrete",
+              "rank": "Cadete de transformación",
+              "photoKey": "Ricardo Morfín Navarrete"
+            },
+            {
+              "name": "Juan Pablo Alejandre",
+              "rank": "Cadete de transformación",
+              "photoKey": "Juan Pablo González Alejandre"
+            },
+            {
+              "name": "Daniela González de Santiago",
+              "rank": "Cadete de transformación",
+              "photoKey": "Daniela González De Santiago"
+            },
+            {
+              "name": "Fernanda Michell Villaseñor Ortega",
+              "rank": "Cadete de transformación",
+              "photoKey": "Fernanda Michell Villaseñor Ortega"
+            },
+            {
+              "name": "Nicole Irene Elizalde Balderas",
+              "rank": "Cadete de transformación",
+              "photoKey": "Nicole Irene Elizalde Balderas"
+            },
+            {
+              "name": "José Luis Ibañez Policarpio",
+              "rank": "Cadete de gestión",
+              "photoKey": "José Luis Ibañez Policarpio"
+            },
+            {
+              "name": "Natanael Manuel López",
+              "rank": "Cadete de gestión",
+              "photoKey": "Natanael Manuel López"
+            },
+            {
+              "name": "Ana Gabriela Ramírez Vergara",
+              "rank": "Cadete de gestión",
+              "photoKey": "Ana Gabriela Ramírez Vergara"
+            },
+            {
+              "name": "Kevin Uriel Reyeros Cervantes",
+              "rank": "Cadete de gestión",
+              "photoKey": "Kevin Uriel Reyeros Cervantes"
+            },
+            {
+              "name": "Samuel Ramos Pérez",
+              "rank": "Cadete de gestión",
+              "photoKey": "Samuel Ramos Pérez"
+            }
+          ]
+        }
       ];
+      // Quienes llegaron este año: se muestran aparte y primero, con su posición naval.
+      const NUEVOS_INGRESOS = ['María Fernanda Tavarez Grajeda', 'Mauricio Zermeño Martín', 'Ricardo Morfín Navarrete', 'Daniela González de Santiago', 'José Luis Ibañez Policarpio', 'Ana Gabriela Ramírez Vergara', 'Sasha Ximena Sariñana Polania', 'Natanael Manuel López'];
+      const nuevosIngresos = [];
+      niveles.forEach(n => {
+        n.gente = n.gente.filter(p => {
+          if (NUEVOS_INGRESOS.includes(p.name)) { nuevosIngresos.push({ ...p, dark: n.dark }); return false; }
+          return true;
+        });
+      });
+      nuevosIngresos.sort((x, y) => NUEVOS_INGRESOS.indexOf(x.name) - NUEVOS_INGRESOS.indexOf(y.name));
 
-      const almirante = [
-        { name: 'Lucila Galán Alcántara', rank: 'Almirante de la flota', quote: 'La que lee el atlas entero y mantiene el rumbo aun cuando el cielo cambia.', photo: 'LGA1.jpg.jpeg' }
-      ];
-
-      const capitanes = [
-        { name: 'José Antonio Dávila Ortiz', rank: 'Capitán de navío · Transformación', quote: 'Convierte la cultura de la flota en un faro que todos reconocen.', photo: 'JOSE ANTONIO DAVILA ORTIZ - 57388.jpg.jpeg' },
-        { name: 'Mayra Daniela Moreno Osornio', rank: 'Capitán de navío · Rutas internacionales', quote: 'Señala el norte exacto en cada país donde toca echar ancla.' },
-        { name: 'María del Carmen Mora Dosal', rank: 'Capitán de navío · Transformación organizacional', quote: 'Cuida que cada cambio encuentre puerto seguro en la organización.', photo: 'MARIA DEL CARMEN MORA DOSAL - 787221.jpeg' },
-        { name: 'Luis Felipe León Ramos', rank: 'Capitán de navío · Gestión organizacional', quote: 'Redibuja la estructura del mapa sin perder de vista a la tripulación.', photo: 'LUIS FELIPE LEON RAMOS - 669280.jpg.jpeg' }
-      ];
-
-      const tenientes = [
-        { name: 'Erick Antonio Quiroz González', rank: 'Teniente de navío · Cultura', quote: 'Mantiene vivo el pulso y el espíritu de toda la cubierta.', photo: 'ERICK ANTONIO QUIROZ GONZÁLEZ - 73958.jpg.jpeg' },
-        { name: 'Carlos Guerra Pineda', rank: 'Teniente de navío · Rutas de Estados Unidos', quote: 'Calcula la corriente del norte antes de que el barco sienta el golpe.', photo: 'CARLOS GUERRA PINEDA - 1057479.jpg.jpeg' },
-        { name: 'Diana Carolina Botero Silva', rank: 'Teniente de fragata · Transformación organizacional', quote: 'Traduce la visión en acciones claras para que la flota avance junta.', photo: 'DIANA CAROLINA BOTERO SILVA - 1044864.jpg.jpeg' },
-        { name: 'Alejandra Rafael Chacón', rank: 'Teniente de fragata · Transformación', quote: 'El enlace que evita que cualquier señal se pierda en alta mar.', photo: 'ALEJANDRA RAFAEL CHACON - 648779.jpg.jpeg' },
-        { name: 'Daniel Hernández Barajas', rank: 'Teniente de fragata · Gestión organizacional', quote: 'Traduce la estrategia en pasos claros antes de zarpar.', photo: 'DANIEL HERNANDEZ BARAJAS - 1107994.jpg.jpeg' },
-        { name: 'Mayra Kahory Aguas Urrutia', rank: 'Teniente de corbeta · Gestión organizacional', quote: 'Toma el latido de la tripulación y lo convierte en acción.', photo: 'MAYRA KAHORY AGUAS URRUTIA - 708652.jpg.jpeg' },
-        { name: 'Adrián Noriega Díaz', rank: 'Teniente de corbeta · Gestión organizacional', quote: 'Nada se le escapa en el horizonte cuando toca afinar puntería.', photo: 'ADRIAN NORIEGA DIAZ - 64031.jpg.jpeg' },
-        { name: 'Samuel Ramos Pérez', rank: 'Teniente de corbeta · Gestión organizacional', quote: 'La potencia silenciosa que mantiene viva la sala de máquinas.', photo: 'SAMUEL RAMOS PEREZ - 1039018.jpg.jpeg' },
-        { name: 'Doménica Maureen Regina Morfín Monroy', rank: 'Teniente de corbeta · Transformación organizacional', quote: 'Aporta criterio de mando y precisión en cada tramo de la carta.', photo: 'DOMENICA MAUREEN REGINA MORFIN MONROY - 1088683.jpeg' }
-      ];
-
-      const maestres = [
-        { name: 'Juan Pablo González Alejandre', rank: 'Primer maestre de maniobras', quote: 'Resuelve el nudo más difícil sin soltar el ritmo de cubierta.', photo: 'JUAN PABLO ALEJANDRE GONZALEZ - 1190101.jpeg' },
-        { name: 'Fernanda Michell Villaseñor Ortega', rank: 'Maestre de comunicación y vela', quote: 'Hace que el mensaje llegue claro hasta el último mástil.', photo: 'FERNANDA MICHELL VILLASEÑOR ORTEGA - 1168984.jpg.jpeg' },
-        { name: 'Enrique César Sosa Manzur', rank: 'Timonel de estrategia', quote: 'Alinea el detalle fino con la gran ruta del norte.', photo: 'ENRIQUE CESAR SOSA MANZUR - 1200771.jpeg' },
-        { name: 'Nicole Irene Elizalde Balderas', rank: 'Cartógrafa de detalle', quote: 'Donde hay un matiz escondido, ella ya lo puso en el mapa.', photo: 'NICOLE IRENE ELIZALDE BALDERAS - 1197837.jpeg' },
-        { name: 'Kevin Uriel Reyeros Cervantes', rank: 'Navegante de ejecución', quote: 'Convierte cada coordenada pendiente en milla recorrida.', photo: 'KEVIN URIEL REYEROS CERVANTES - 1061024.jpg.jpeg' },
-        { name: 'Sofía Fernández De La Torre', rank: 'Maestre de brújula y conexión', quote: 'Une puntos distantes del mapa con calidez y oficio.', photo: 'SOFIA FERNANDEZ DE LA TORRE - 1191004.jpg.jpeg' }
-      ];
 
       panelContent.innerHTML = `
         <div class="space-y-12">
@@ -1802,42 +2004,34 @@
 
           <section class="space-y-5">
             <div class="border-b border-champagne pb-2">
-              <span class="text-[10px] font-display font-bold tracking-[0.22em] uppercase text-gold">Cadetes</span>
+              <span class="text-[10px] font-display font-bold tracking-[0.22em] uppercase text-gold">Nuevos ingresos</span>
               <h3 class="font-display text-2xl font-bold text-obsidian">Los que llegaron</h3>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              ${cadetes.map(p => renderCrewCard(p, false)).join('')}
+              ${nuevosIngresos.map(p => renderCrewCard(p, false)).join('')}
             </div>
           </section>
 
-          <section class="space-y-8">
+          ${niveles.map(n => `
+          <section class="space-y-5">
             <div class="border-b border-champagne pb-2">
-              <span class="text-[10px] font-display font-bold tracking-[0.22em] uppercase text-gold">Rangos de navegación</span>
-              <h3 class="font-display text-2xl font-bold text-obsidian">Los que mantuvieron la flota</h3>
+              <span class="text-[10px] font-display font-bold tracking-[0.22em] uppercase text-gold">${escapeHTML(n.titulo)}</span>
             </div>
-            <div class="max-w-sm mx-auto">
-              ${almirante.map(p => renderCrewCard(p, true)).join('')}
+            <div class="${n.grid}">
+              ${n.gente.map(p => renderCrewCard(p, n.dark)).join('')}
             </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              ${capitanes.map(p => renderCrewCard(p, true)).join('')}
-            </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              ${tenientes.map(p => renderCrewCard(p, false)).join('')}
-            </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              ${maestres.map(p => renderCrewCard(p, false)).join('')}
-            </div>
-          </section>
+          </section>`).join('')}
+
 
           <section class="rounded-2xl bg-obsidian text-ivory border border-gold p-6 sm:p-10 space-y-6">
             <div class="text-center space-y-2">
-              <span class="text-[11px] font-display font-bold tracking-[0.28em] uppercase text-gold">✦ Huella imborrable</span>
+              <span class="text-[11px] font-display font-bold tracking-[0.28em] uppercase text-gold">✦ Cargo honorífico</span>
               <div class="relative mx-auto w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-2 border-gold/60 bg-gold/10 my-4">
                 ${renderAvatar({ name: 'Aida Araceli Alvarado Araiza', photo: true }, 'absolute inset-0 flex items-center justify-center font-display text-3xl font-bold tracking-wider text-gold')}
               </div>
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-gold">Aida Araceli Alvarado Araiza</h3>
               <p class="text-xs sm:text-sm font-display font-semibold tracking-wider uppercase text-champagne">
-                Vicealmirante honoraria · Faro mayor de la flota
+                Guardiana del faro
               </p>
               <p class="text-sm sm:text-base italic text-ivory/90 max-w-2xl mx-auto pt-2">
                 “Años de luz, rumbo y calidez que hoy brillan en cada rincón de la flota. Gracias por cada travesía compartida.”
@@ -1915,7 +2109,7 @@
           <div>
             <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">✦ Participa · Biblioteca del navío</p>
             <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Recomendaciones de libros</h2>
-            <p class="text-sm text-obsidian/75 mt-2 max-w-2xl">Lecturas que han inspirado conversaciones, ideas y nuevas formas de mirar nuestro trabajo. Comparte la tuya.</p>
+            <p class="desc-oneline text-sm text-obsidian/75 mt-2">Lecturas que han inspirado conversaciones, ideas y nuevas formas de mirar nuestro trabajo. Comparte la tuya.</p>
           </div>
 
           <form id="book-form" class="editorial-frame rounded-2xl bg-white/85 p-6 space-y-4">
@@ -2228,6 +2422,108 @@
       }
     }
 
+    function carruselUrl(nombre, nfd) {
+      const n = nfd ? nombre.normalize('NFD') : nombre.normalize('NFC');
+      return CARRUSEL_CARPETA.split('/').map(encodeURIComponent).join('/') + '/' + encodeURIComponent(n);
+    }
+
+    function carruselError(img) {
+      if (!img.dataset.nfd) {
+        img.dataset.nfd = '1';
+        img.src = carruselUrl(img.dataset.file, true);
+        return;
+      }
+      img.alt = 'No se pudo cargar la foto';
+      img.style.opacity = '0.25';
+    }
+
+    function carruselHtml() {
+      if (!CARRUSEL_FOTOS.length) {
+        return `<section class="rounded-2xl border border-dashed border-gold/50 bg-champagne/25 p-8 text-center space-y-1">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.22em] text-gold">Galería del año</p>
+          <p class="text-sm text-obsidian/70">Aquí aparecerán las fotos de lo que pasó en el año.</p>
+        </section>`;
+      }
+      return `<section class="space-y-3" aria-label="Galería del año">
+        <div class="border-b border-champagne pb-2">
+          <span class="text-[10px] font-display font-bold tracking-[0.22em] uppercase text-gold">Galería</span>
+          <h3 class="font-display text-2xl font-bold text-obsidian">Lo que pasó en el año</h3>
+        </div>
+        <div id="carrusel" class="carrusel relative rounded-2xl overflow-hidden border-2 border-gold/60 bg-obsidian select-none">
+          <div id="carrusel-track" class="carrusel-track flex h-full">
+            ${CARRUSEL_FOTOS.map((f, i) => `<div class="carrusel-slide"><img src="${carruselUrl(f, false)}" data-file="${escapeHTML(f)}" alt="Foto ${i + 1} de ${CARRUSEL_FOTOS.length}" draggable="false" ${i === 0 ? '' : 'loading="lazy"'} decoding="async" onerror="carruselError(this)" /></div>`).join('')}
+          </div>
+          <div id="carrusel-progress" class="carrusel-progress"></div>
+          <button type="button" id="carrusel-prev" class="carrusel-btn left-2" aria-label="Foto anterior">‹</button>
+          <button type="button" id="carrusel-next" class="carrusel-btn right-2" aria-label="Foto siguiente">›</button>
+        </div>
+        <div id="carrusel-dots" class="flex flex-wrap items-center justify-center gap-2 pt-1" role="tablist" aria-label="Indicadores de foto">
+          ${CARRUSEL_FOTOS.map((f, i) => `<button type="button" class="carrusel-dot" data-i="${i}" aria-label="Ir a la foto ${i + 1}"></button>`).join('')}
+        </div>
+      </section>`;
+    }
+
+    function initCarrusel() {
+      const root = document.getElementById('carrusel');
+      if (!root) return;
+      const track = document.getElementById('carrusel-track');
+      const dots = Array.from(document.querySelectorAll('.carrusel-dot'));
+      const total = CARRUSEL_FOTOS.length;
+      let idx = 0, startX = 0, dx = 0, drag = false;
+      const go = (n, animate = true) => {
+        idx = (n + total) % total;
+        track.style.transition = animate ? 'transform 0.4s ease' : 'none';
+        track.style.transform = `translateX(${-idx * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      };
+      document.getElementById('carrusel-prev').addEventListener('click', () => go(idx - 1));
+      document.getElementById('carrusel-next').addEventListener('click', () => go(idx + 1));
+      dots.forEach(d => d.addEventListener('click', () => go(Number(d.dataset.i))));
+      root.addEventListener('touchstart', e => { startX = e.touches[0].clientX; dx = 0; drag = true; }, { passive: true });
+      root.addEventListener('touchmove', e => {
+        if (!drag) return;
+        dx = e.touches[0].clientX - startX;
+        track.style.transition = 'none';
+        track.style.transform = `translateX(calc(${-idx * 100}% + ${dx}px))`;
+      }, { passive: true });
+      root.addEventListener('touchend', () => {
+        if (!drag) return;
+        drag = false;
+        if (Math.abs(dx) > 50) go(dx < 0 ? idx + 1 : idx - 1); else go(idx);
+      });
+      root.setAttribute('tabindex', '0');
+      root.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') go(idx - 1);
+        if (e.key === 'ArrowRight') go(idx + 1);
+      });
+      // Avance automático cada 4 segundos; se detiene al pasar el cursor o tocar la galería.
+      const TIEMPO = 4000;
+      const barra = document.getElementById('carrusel-progress');
+      let timer = null, pausado = false;
+      const reiniciarBarra = () => {
+        barra.style.transition = 'none'; barra.style.width = '0';
+        void barra.offsetWidth;
+        if (!pausado && total > 1) { barra.style.transition = `width ${TIEMPO}ms linear`; barra.style.width = '100%'; }
+      };
+      const programar = () => {
+        clearTimeout(timer);
+        reiniciarBarra();
+        if (pausado || total < 2) return;
+        timer = setTimeout(() => { go(idx + 1); programar(); }, TIEMPO);
+      };
+      const pausar = () => { pausado = true; clearTimeout(timer); barra.style.transition = 'none'; barra.style.width = '0'; };
+      const reanudar = () => { pausado = false; programar(); };
+      root.addEventListener('mouseenter', pausar);
+      root.addEventListener('mouseleave', reanudar);
+      root.addEventListener('touchstart', pausar, { passive: true });
+      root.addEventListener('touchend', () => setTimeout(reanudar, 2500));
+      ['carrusel-prev', 'carrusel-next'].forEach(id => document.getElementById(id).addEventListener('click', () => { if (!pausado) programar(); }));
+      dots.forEach(d => d.addEventListener('click', () => { if (!pausado) programar(); }));
+      go(0, false);
+      programar();
+      const vigilar = setInterval(() => { if (!document.getElementById('carrusel')) { clearTimeout(timer); clearInterval(vigilar); } }, 1000);
+    }
+
     function renderAnecdotario() {
       const palabrasDomingueras = [
         { term: 'Completitud', author: 'Luis Fe', def: 'Condición en la que una tarea se da por cumplida con el solo hecho de haber sido mencionada en voz alta.', how: 'Úsese al cierre de la junta, cuando el acuerdo flota en el aire y nadie quiere ser el primero en escribirlo.' },
@@ -2256,11 +2552,13 @@
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p class="text-[11px] font-display font-semibold tracking-[0.26em] uppercase text-gold">Cuaderno de rutas · Bitácora</p>
-              <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Anecdotario</h2>
-              <p class="text-sm text-obsidian/75 mt-2 max-w-2xl">Comparte una historia de la flota y, si quieres, una foto.</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">Galerías y anecdotario</h2>
+              <p class="text-sm text-obsidian/75 mt-2 max-w-2xl">Imágenes, historias y palabras célebres de nuestra tripulación.</p>
             </div>
             <span class="text-[10px] font-display font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-obsidian text-gold border border-gold">✦ Participa</span>
           </div>
+
+          ${carruselHtml()}
 
           <form id="anec-form" class="editorial-frame rounded-2xl bg-white/85 p-6 space-y-4">
             <h3 class="font-display text-sm font-bold uppercase tracking-wider text-obsidian">Agregar una anécdota a la bitácora</h3>
@@ -2298,6 +2596,8 @@
           </section>
         </div>
       `;
+
+      initCarrusel();
 
       document.getElementById('anec-form').addEventListener('submit', async (e) => {
         e.preventDefault();
