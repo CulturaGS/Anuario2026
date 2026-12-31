@@ -923,17 +923,43 @@
 
   <script>
     /* ==========================================================
-       CARRUSEL DE FOTOS: lista fácil de editar
-       1. Sube las fotos a la carpeta "carrusel de fotos" (junto a index.html).
-       2. Agrega el nombre exacto de cada archivo en esta lista, entre comillas y separado por coma.
-       3. Guarda y sube index.html. El orden de la lista es el orden del carrusel.
+       CARRUSEL DE FOTOS: lectura automática de la carpeta
+       1. Sube las fotos a la carpeta "carrusel" del repositorio (junto a index.html).
+       2. El sitio lee la carpeta solo: no hay que escribir los nombres. Si no existe "carrusel", usa las fotos que estén junto a index.html.
+       3. Formatos válidos: jpg, jpeg, png, webp y gif. Los archivos heic no se ven en todos los navegadores.
+       4. Si la lectura automática falla, escribe los nombres entre comillas en CARRUSEL_FOTOS_MANUAL.
        ========================================================== */
-    const CARRUSEL_CARPETA = 'carrusel de fotos';
-    const CARRUSEL_FOTOS = [
+    const CARRUSEL_CARPETAS = ['carrusel', ''];
+    const CARRUSEL_REPO = 'CulturaGS/Anuario2026';
+    const CARRUSEL_RAMA = 'main';
+    const CARRUSEL_FOTOS_MANUAL = [
       // 'foto 1.jpg',
-      // 'foto 2.jpg',
-      // 'foto 3.jpg'
+      // 'foto 2.jpg'
     ];
+    let CARRUSEL_CARPETA = CARRUSEL_CARPETAS[0];
+    let CARRUSEL_FOTOS = CARRUSEL_FOTOS_MANUAL.slice();
+    let carruselCargado = CARRUSEL_FOTOS.length > 0;
+    const carruselListo = carruselCargado ? Promise.resolve() : (async () => {
+      for (const carpeta of CARRUSEL_CARPETAS) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 8000);
+          const ruta = carpeta ? '/' + carpeta.split('/').map(encodeURIComponent).join('/') : '';
+          const r = await fetch(`https://api.github.com/repos/${CARRUSEL_REPO}/contents${ruta}?ref=${CARRUSEL_RAMA}`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!r.ok) continue;
+          const lista = await r.json();
+          const fotos = lista
+            .filter(f => f.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(f.name))
+            .map(f => f.name)
+            .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
+          if (fotos.length) { CARRUSEL_CARPETA = carpeta; CARRUSEL_FOTOS = fotos; break; }
+        } catch (e) {
+          console.warn('No se pudo leer la carpeta del carrusel', e);
+        }
+      }
+      carruselCargado = true;
+    })();
 
     const territoriesOrder = [
       'carta',
@@ -2428,7 +2454,7 @@
 
     function carruselUrl(nombre, nfd) {
       const n = nfd ? nombre.normalize('NFD') : nombre.normalize('NFC');
-      return CARRUSEL_CARPETA.split('/').map(encodeURIComponent).join('/') + '/' + encodeURIComponent(n);
+      return (CARRUSEL_CARPETA ? CARRUSEL_CARPETA.split('/').map(encodeURIComponent).join('/') + '/' : '') + encodeURIComponent(n);
     }
 
     function carruselError(img) {
@@ -2442,6 +2468,16 @@
     }
 
     function carruselHtml() {
+      return `<div id="carrusel-wrap">${carruselInner()}</div>`;
+    }
+
+    function carruselInner() {
+      if (!carruselCargado) {
+        return `<section class="rounded-2xl border border-dashed border-gold/50 bg-champagne/25 p-8 text-center space-y-1">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.22em] text-gold">Galería del año</p>
+          <p class="text-sm text-obsidian/70">Las fotos aparecen en un momento.</p>
+        </section>`;
+      }
       if (!CARRUSEL_FOTOS.length) {
         return `<section class="rounded-2xl border border-dashed border-gold/50 bg-champagne/25 p-8 text-center space-y-1">
           <p class="font-display text-xs font-bold uppercase tracking-[0.22em] text-gold">Galería del año</p>
@@ -2602,6 +2638,10 @@
       `;
 
       initCarrusel();
+      carruselListo.then(() => {
+        const w = document.getElementById('carrusel-wrap');
+        if (w && !w.querySelector('#carrusel')) { w.innerHTML = carruselInner(); initCarrusel(); }
+      });
 
       document.getElementById('anec-form').addEventListener('submit', async (e) => {
         e.preventDefault();
