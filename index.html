@@ -936,8 +936,17 @@
       // 'foto 1.jpg',
       // 'foto 2.jpg'
     ];
+    const CARRUSEL_ALEATORIO = true; // true = orden aleatorio en cada visita; false = orden por nombre
+    const carruselMezclar = (arr) => {
+      if (!CARRUSEL_ALEATORIO) return arr;
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    };
     let CARRUSEL_CARPETA = CARRUSEL_CARPETAS[0];
-    let CARRUSEL_FOTOS = CARRUSEL_FOTOS_MANUAL.slice();
+    let CARRUSEL_FOTOS = carruselMezclar(CARRUSEL_FOTOS_MANUAL.slice());
     let carruselCargado = CARRUSEL_FOTOS.length > 0;
     const carruselListo = carruselCargado ? Promise.resolve() : (async () => {
       for (const carpeta of CARRUSEL_CARPETAS) {
@@ -953,7 +962,7 @@
             .filter(f => f.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(f.name))
             .map(f => f.name)
             .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
-          if (fotos.length) { CARRUSEL_CARPETA = carpeta; CARRUSEL_FOTOS = fotos; break; }
+          if (fotos.length) { CARRUSEL_CARPETA = carpeta; CARRUSEL_FOTOS = carruselMezclar(fotos); break; }
         } catch (e) {
           console.warn('No se pudo leer la carpeta del carrusel', e);
         }
