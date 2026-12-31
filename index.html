@@ -584,7 +584,7 @@
               Anuario CTO 2026
             </div>
             <div class="text-[11px] tracking-[0.15em] uppercase text-warmgray hidden sm:block">
-              Mapa cultural · Grupo Salinas
+              Grupo Salinas
             </div>
           </div>
         </button>
@@ -609,7 +609,7 @@
       <div class="parchment-card flex flex-col md:flex-row md:items-end justify-between gap-4 px-5 sm:px-7 py-5">
         <div>
           <p class="text-xs font-display font-semibold tracking-[0.26em] uppercase text-gold">
-            Navegador cultural · Cartografía interactiva
+            Mapa interactivo
           </p>
           <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-obsidian mt-1">
             Explora los territorios de nuestro año
@@ -625,12 +625,12 @@
       <div class="parchment-card relative w-full overflow-hidden">
         <div class="hidden sm:flex items-center justify-between px-6 py-3 border-b border-champagne/70 bg-ivory/80 text-[11px] font-display font-semibold tracking-[0.2em] uppercase">
           <span class="text-obsidian/75">← FILOSOFÍA · En qué creemos</span>
-          <span class="text-gold">19.4326° N · 99.1332° O</span>
+          <span class="text-gold">19.304° N · 99.208° O</span>
           <span class="text-obsidian/75">GESTIÓN · Cómo operamos →</span>
         </div>
 
         <div class="map-scroll"><div class="map-stage relative aspect-[16/9]">
-          <svg id="atlas-svg" viewBox="0 0 1200 720" class="w-full h-full select-none block" role="img" aria-label="Mapa cultural interactivo del Anuario CTO 2026">
+          <svg id="atlas-svg" viewBox="0 0 1200 720" class="w-full h-full select-none block" role="img" aria-label="Mapa interactivo del Anuario CTO 2026">
             <defs>
               <radialGradient id="sea" cx="50%" cy="48%" r="78%">
                 <stop offset="0%" stop-color="#EBDDB5"/><stop offset="70%" stop-color="#DCC48F"/><stop offset="100%" stop-color="#BE9F62"/>
@@ -1158,7 +1158,7 @@
       "Daniel Hernández Barajas",
       "Daniela González de Santiago",
       "Diana Carolina Botero Silva",
-      "Doménica Maureen Regina Morfín",
+      "Doménica Maureen Regina Morfin Monroy",
       "Enrique César Sosa Manzur",
       "Erick Antonio Quiroz González",
       "Fernanda Michell Villaseñor Ortega",
@@ -1883,7 +1883,7 @@
               "photoKey": "Diana Carolina Botero Silva"
             },
             {
-              "name": "Doménica Maureen Regina Morfín",
+              "name": "Doménica Maureen Regina Morfin Monroy",
               "rank": "Timonel de transformación",
               "photoKey": "Doménica Maureen Regina Morfín Monroy"
             },
@@ -2076,8 +2076,14 @@
 
     function renderLoQueSigue() {
       const topics = [
-        'Modelo global', 'Modelo de gestión', 'Evolución de rol', 'Calidad de datos',
-        'Mentalidad digital', 'Ser estratégicos', 'Batalla cultural', 'Todos somos cultura'
+        { t: 'Modelo global', d: 'Asegurar que se entienda, documente y ejecute en todos los países.' },
+        { t: 'Modelo de gestión', d: 'Impulsar que todas las unidades lo tengan, lo implementen y lo vivan en el día a día.' },
+        { t: 'Evolución de rol', d: 'Desarrollar nuevas capacidades, aumentar nuestro alcance y volvernos más efectivos y eficientes.' },
+        { t: 'Calidad de datos', d: 'Garantizar información confiable para decidir y actuar mejor (Cero errores).' },
+        { t: 'Mentalidad digital', d: 'Acelerar la adopción y desarrollo de IA/agentes para automatizar procesos; las personas aportan criterio e ingenio.' },
+        { t: 'Ser estratégicos', d: 'Planear con anticipación y demostrar nuestro valor con resultados.' },
+        { t: 'Batalla cultural', d: 'Inspirar pasión para que la cultura se conozca, se entienda, se adopte y se viva por convicción.' },
+        { t: 'Un solo equipo', d: 'Cultura, transformación y gestión somos guardianes de la cultura, con resultados homologados.' }
       ];
       panelContent.innerHTML = `
         <div class="space-y-8">
@@ -2089,13 +2095,11 @@
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             ${topics.map((topic, idx) => `
               <article class="editorial-frame rounded-2xl bg-white/85 p-6 flex flex-col justify-between gap-4 min-h-[175px]">
-                <div class="space-y-2">
+                <div class="space-y-3">
                   <span class="text-[10px] font-display font-bold tracking-[0.2em] uppercase text-gold">0${idx + 1}</span>
-                  <h3 class="font-display text-lg font-bold text-obsidian leading-snug">${escapeHTML(topic)}</h3>
+                  <h3 class="font-display text-lg font-bold text-obsidian leading-snug">${escapeHTML(topic.t)}</h3>
+                  ${topic.d ? `<p class="text-sm text-obsidian/80 leading-relaxed">${escapeHTML(topic.d)}</p>` : ''}
                 </div>
-                <p class="text-[10px] font-display uppercase tracking-[0.16em] text-warmgray border-t border-champagne pt-3">
-                  Próximamente · En construcción con la tripulación
-                </p>
               </article>
             `).join('')}
           </div>
